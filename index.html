@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>GOLDEN CLUB 遊戲大廳</title>
+<style>
+:root {
+  --bg:#10131d;
+  --panel:#1b2030;
+  --panel2:#252c3e;
+  --gold:#e9bd62;
+  --gold2:#ffdf91;
+  --muted:#9ba4b8;
+  --green:#38c98a;
+  --red:#f16c75;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding-bottom:90px}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;background:#171c29;border-bottom:1px solid #30384b;
+  position:sticky;top:0;z-index:10;
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.logo small{display:block;font-size:9px;color:#aeb5c5;letter-spacing:3px}
+.coins{
+  background:#292638;border:1px solid #655333;border-radius:30px;
+  padding:8px 13px;color:var(--gold2);font-weight:bold;font-size:13px;
+}
+main{padding:16px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:21px;margin:8px 0 16px}
+h3{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:12px}
+.hero{
+  background:linear-gradient(120deg,#49351d,#25243b 65%,#182c3b);
+  border:1px solid #695536;border-radius:18px;padding:23px;
+  min-height:150px;display:flex;justify-content:space-between;align-items:center;
+  overflow:hidden;margin-bottom:20px;
+}
+.hero strong{font-size:24px;color:var(--gold2)}
+.hero p{color:#d3c9b4;font-size:13px;line-height:1.7}
+.hero .symbol{font-size:65px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{
+  border:1px solid #343d50;border-radius:16px;overflow:hidden;
+  background:var(--panel);cursor:pointer;transition:.15s;
+}
+.game-card:active{transform:scale(.98)}
+.game-art{
+  height:110px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;background:linear-gradient(145deg,#30374c,#202638);
+}
+.game-info{padding:12px}
+.game-info strong{display:block;margin-bottom:5px}
+.tag{font-size:10px;color:var(--gold);border:1px solid #655333;padding:3px 7px;border-radius:20px}
+.card{
+  background:var(--panel);border:1px solid #30394b;border-radius:15px;
+  padding:15px;margin-bottom:13px;
+}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{
+  border:0;border-radius:10px;padding:11px 15px;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),#c58b36);color:#261b0b;
+}
+.btn.secondary{background:#30394d;color:white;border:1px solid #46516a}
+.btn.danger{background:#71343d;color:white}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input{
+  width:100%;background:#111724;border:1px solid #3b465d;
+  border-radius:10px;padding:12px;color:white;margin:8px 0;
+  outline:none;
+}
+input:focus{border-color:var(--gold)}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:20;
+  background:#171c29;border-top:1px solid #343b4d;
+  display:flex;justify-content:center;
+}
+.nav{
+  width:100%;max-width:700px;display:grid;grid-template-columns:repeat(5,1fr);
+}
+.nav button{
+  border:0;background:transparent;color:#8e98ad;padding:10px 2px 12px;
+  font-size:11px;
+}
+.nav button span{display:block;font-size:20px;margin-bottom:3px}
+.nav button.active{color:var(--gold2)}
+.invite{
+  border:1px solid #4b5366;background:#20283a;border-radius:12px;
+  padding:12px;margin-top:10px;
+}
+.game-table{
+  background:radial-gradient(ellipse,#23664d,#123b32 75%);
+  border:7px solid #70502b;border-radius:45% / 18%;
+  padding:25px 13px;margin:18px 0;min-height:270px;
+  box-shadow:inset 0 0 25px #061b16,0 8px 25px #0008;
+}
+.dealer{text-align:center;color:#ffe3a1;font-weight:bold;margin-bottom:22px}
+.bet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bet-zone{
+  min-height:120px;border:2px solid #d8bd7b;border-radius:13px;
+  background:#ffffff13;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:8px;
+}
+.bet-zone.selected{background:#e9bd6230;border-color:#fff0b0;box-shadow:0 0 12px #e9bd6266}
+.bet-zone strong{font-size:13px}
+.bet-zone .amount{font-size:12px;color:#ffe3a1;margin-top:8px}
+.bet-zone .players{font-size:10px;color:#d7e9df;margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{
+  border:1px solid #d5b56e;background:#383044;color:#ffe1a0;
+  border-radius:30px;padding:9px 13px;
+}
+.chip.active{background:#e9bd62;color:#20180d}
+.notice{
+  padding:12px;border-radius:10px;background:#283348;
+  color:#cbd5e5;font-size:12px;line-height:1.7;
+}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#252d40;border-radius:12px;padding:14px}
+.stat b{display:block;color:var(--gold2);font-size:20px;margin-top:7px}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+footer{text-align:center;color:#657087;font-size:10px;padding:20px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .game-art{height:145px}
+ main{padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">GOLDEN CLUB<small>ENTERTAINMENT PLATFORM</small></div>
+  <div class="coins">🪙 <span id="coinDisplay">10000</span></div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <strong>歡迎來到遊戲大廳</strong>
+      <p>與朋友相聚，享受多人休閒遊戲。<br>所有金幣僅供遊戲娛樂使用。</p>
+      <button class="btn" onclick="showPage('games')">進入遊戲</button>
+    </div>
+    <div class="symbol">🏛️</div>
+  </div>
+  <div class="section-title"><h2>熱門遊戲</h2><span class="sub">4 款遊戲</span></div>
+  <div class="grid" id="homeGames"></div>
+  <div class="section-title"><h2>我的俱樂部</h2></div>
+  <div class="card">
+    <div class="row"><strong>🏆 黃金聯盟</strong><span class="tag">示範俱樂部</span></div>
+    <p class="sub">與俱樂部成員一起進入遊戲房間。</p>
+    <button class="btn secondary" onclick="showPage('club')">查看俱樂部</button>
+  </div>
+</section>
+
+<section class="page" id="games">
+  <h2>遊戲大廳</h2>
+  <p class="sub">選擇遊戲，進入多人房間示範桌。</p>
+  <div class="grid" id="allGames"></div>
+</section>
+
+<section class="page" id="club">
+  <h2>俱樂部</h2>
+  <div class="card">
+    <div class="row"><strong>🏆 黃金聯盟</strong><span class="tag">已加入</span></div>
+    <p class="sub">俱樂部 ID：826315</p>
+    <div class="stat-grid">
+      <div class="stat"><span class="sub">俱樂部成員</span><b id="memberCount">3</b></div>
+      <div class="stat"><span class="sub">今日遊戲局數</span><b>28</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>邀請玩家加入俱樂部</h3>
+    <p class="sub">輸入朋友的玩家 ID，送出邀請。</p>
+    <input id="inviteId" placeholder="輸入玩家 ID">
+    <button class="btn" onclick="sendInvite()">發送邀請</button>
+    <div id="inviteMessage" class="sub"></div>
+  </div>
+  <div class="card">
+    <h3>俱樂部成員</h3>
+    <div id="members"></div>
+  </div>
+  <div class="card">
+    <h3>俱樂部統計</h3>
+    <div class="stat-grid">
+      <div class="stat"><span class="sub">今日參與人次</span><b>16</b></div>
+      <div class="stat"><span class="sub">本週遊戲局數</span><b>126</b></div>
+    </div>
+    <p class="sub">以上為示範統計資料。</p>
+  </div>
+</section>
+
+<section class="page" id="notifications">
+  <h2>邀請通知</h2>
+  <div id="notificationsList"></div>
+</section>
+
+<section class="page" id="profile">
+  <h2>個人中心</h2>
+  <div class="card">
+    <div class="row"><strong>👤 示範玩家</strong><span class="tag">一般會員</span></div>
+    <p class="sub">玩家 ID：100001</p>
+    <div class="stat-grid">
+      <div class="stat"><span class="sub">目前金幣</span><b id="profileCoins">10000</b></div>
+      <div class="stat"><span class="sub">遊戲局數</span><b id="roundCount">0</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>遊戲紀錄</h3>
+    <div id="history" class="sub">目前沒有遊戲紀錄。</div>
+  </div>
+  <div class="notice">本原型不提供真實貨幣交易、兌現或玩家間轉讓。金幣僅為本機測試資料。</div>
+</section>
+
+<section class="page" id="tablePage">
+  <div class="row">
+    <button class="btn secondary" onclick="showPage('games')">← 返回遊戲</button>
+    <span class="tag">多人房間示範</span>
+  </div>
+  <h2 id="tableTitle">遊戲房間</h2>
+  <div class="notice">系統莊家 · 全桌共用三格下注區 · 每位玩家獨立選擇下注格。本畫面目前為本機示範，尚未連線其他真人玩家。</div>
+  <div class="game-table">
+    <div class="dealer">🤖 電腦系統莊家<br><small>等待本局開始</small></div>
+    <div class="bet-grid" id="betZones"></div>
+  </div>
+  <h3>選擇下注金額</h3>
+  <div class="chips" id="chips">
+    <button class="chip active" onclick="chooseChip(100,this)">100</button>
+    <button class="chip" onclick="chooseChip(500,this)">500</button>
+    <button class="chip" onclick="chooseChip(1000,this)">1,000</button>
+    <button class="chip" onclick="chooseChip(5000,this)">5,000</button>
+  </div>
+  <div class="row">
+    <span class="sub">已選擇 <b id="selectedCount">0</b> 格</span>
+    <span class="sub">本次下注 <b id="totalBet">0</b></span>
+  </div>
+  <button class="btn" style="width:100%;margin-top:14px" onclick="placeBet()">確認下注</button>
+  <button class="btn secondary" style="width:100%;margin-top:9px" onclick="playRound()">進行示範局</button>
+  <div id="gameResult" class="notice" style="margin-top:14px">請選擇下注區，再確認下注。</div>
+  <h3 style="margin-top:22px">同桌玩家（示範）</h3>
+  <div class="card" id="tablePlayers"></div>
+</section>
+</main>
+
+<footer>GOLDEN CLUB · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
+</div>
+
+<nav class="bottom">
+ <div class="nav">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>大廳</button>
+  <button data-page="games" onclick="showPage('games')"><span>🎮</span>遊戲</button>
+  <button data-page="club" onclick="showPage('club')"><span>🏆</span>俱樂部</button>
+  <button data-page="notifications" onclick="showPage('notifications')"><span>🔔</span>通知</button>
+  <button data-page="profile" onclick="showPage('profile')"><span>👤</span>我的</button>
+ </div>
+</nav>
+
+<script>
+const games = [
+ {id:"niu",name:"妞妞",icon:"🐮",desc:"多人同桌 · 三格共用下注"},
+ {id:"baccarat",name:"百家樂",icon:"🃏",desc:"系統莊家 · 三格共用下注"},
+ {id:"push",name:"推筒子",icon:"🀄",desc:"多人同桌 · 三格共用下注"},
+ {id:"three",name:"三寶",icon:"🎴",desc:"多人同桌 · 三格共用下注"}
+];
+
+let coins=10000;
+let currentGame=null;
+let selectedChip=100;
+let selectedZones=[];
+let bets=[0,0,0];
+let rounds=0;
+let history=[];
+let invites=[
+ {id:"100888",club:"黃金聯盟",status:"pending"}
+];
+let members=[
+ {id:"100001",name:"示範玩家",role:"會長"},
+ {id:"100002",name:"玩家小明",role:"成員"},
+ {id:"100003",name:"玩家小美",role:"成員"}
+];
+
+function gameCard(g){
+ return `<div class="game-card" onclick="openGame('${g.id}')">
+ <div class="game-art">${g.icon}</div>
+ <div class="game-info"><strong>${g.name}</strong><span class="sub">${g.desc}</span></div>
+ </div>`;
+}
+document.getElementById("homeGames").innerHTML=games.map(gameCard).join("");
+document.getElementById("allGames").innerHTML=games.map(gameCard).join("");
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="club")renderMembers();
+ if(id==="notifications")renderNotifications();
+ if(id==="profile")renderProfile();
+ window.scrollTo(0,0);
+}
+
+function openGame(id){
+ currentGame=games.find(g=>g.id===id);
+ selectedZones=[];bets=[0,0,0];
+ document.getElementById("tableTitle").textContent=currentGame.name+" · 多人遊戲房間";
+ document.getElementById("gameResult").textContent="請選擇下注區，再確認下注。";
+ renderZones();renderTablePlayers();updateBetInfo();
+ showPage("tablePage");
+}
+
+function renderZones(){
+ document.getElementById("betZones").innerHTML=[1,2,3].map((n,i)=>`
+ <div class="bet-zone ${selectedZones.includes(i)?'selected':''}" onclick="toggleZone(${i})">
+ <strong>下注區 ${n}</strong>
+ <div class="amount">你的下注：${bets[i].toLocaleString()}</div>
+ <div class="players">全桌共用區域</div>
+ </div>`).join("");
+}
+function toggleZone(i){
+ if(selectedZones.includes(i))selectedZones=selectedZones.filter(x=>x!==i);
+ else selectedZones.push(i);
+ renderZones();updateBetInfo();
+}
+function chooseChip(n,el){
+ selectedChip=n;
+ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+}
+function updateBetInfo(){
+ document.getElementById("selectedCount").textContent=selectedZones.length;
+ document.getElementById("totalBet").textContent=(selectedZones.length*selectedChip).toLocaleString();
+}
+function placeBet(){
+ if(!selectedZones.length){alert("請至少選擇一個下注區");return}
+ let cost=selectedZones.length*selectedChip;
+ if(cost>coins){alert("虛擬金幣不足");return}
+ selectedZones.forEach(i=>bets[i]+=selectedChip);
+ coins-=cost;updateCoins();renderZones();updateBetInfo();
+ document.getElementById("gameResult").textContent="已記錄本機示範下注："+cost.toLocaleString()+" 金幣。";
+}
+function playRound(){
+ if(!currentGame)return;
+ if(!bets.some(x=>x>0)){alert("請先下注");return}
+ rounds++;
+ let total=bets.reduce((a,b)=>a+b,0);
+ // 僅供前端操作展示的隨機示範結果，不代表正式遊戲規則或機率。
+ let win=Math.random()>.5;
+ let payout=win?total*2:0;
+ coins+=payout;
+ let result=win?"示範結果：本局獲得虛擬金幣 "+payout.toLocaleString():"示範結果：本局未獲得虛擬金幣";
+ history.unshift(currentGame.name+"｜下注 "+total.toLocaleString()+"｜"+result);
+ document.getElementById("gameResult").textContent=result+"。此結果僅為本機原型展示。";
+ bets=[0,0,0];selectedZones=[];
+ updateCoins();renderZones();updateBetInfo();renderProfile();
+}
+function updateCoins(){
+ document.getElementById("coinDisplay").textContent=coins.toLocaleString();
+ document.getElementById("profileCoins").textContent=coins.toLocaleString();
+}
+function renderTablePlayers(){
+ document.getElementById("tablePlayers").innerHTML=
+ `<p>👤 你（玩家 100001）</p><p>👤 玩家小明（示範）</p><p>👤 玩家小美（示範）</p>`;
+}
+function sendInvite(){
+ let id=document.getElementById("inviteId").value.trim();
+ if(!id){alert("請輸入玩家 ID");return}
+ if(!/^[a-zA-Z0-9_-]{3,24}$/.test(id)){alert("玩家 ID 格式需為 3 至 24 個英數字或 _ -");return}
+ if(id==="100001"){alert("不能邀請自己");return}
+ if(invites.some(x=>x.id===id&&x.status==="pending")){alert("已經邀請過這位玩家");return}
+ invites.unshift({id,club:"黃金聯盟",status:"pending"});
+ document.getElementById("inviteId").value="";
+ document.getElementById("inviteMessage").textContent="已建立示範邀請通知。";
+ renderNotifications();
+}
+function renderNotifications(){
+ let el=document.getElementById("notificationsList");
+ if(!invites.length){el.innerHTML='<div class="empty">目前沒有邀請通知。</div>';return}
+ el.innerHTML=invites.map((x,i)=>`
+ <div class="invite">
+ <strong>🏆 ${x.club}</strong>
+ <p class="sub">玩家 ID ${x.id} 邀請你加入俱樂部</p>
+ ${x.status==="pending"?`
+ <div class="row">
+ <button class="btn" onclick="answerInvite(${i},true)">同意</button>
+ <button class="btn danger" onclick="answerInvite(${i},false)">拒絕</button>
+ </div>`:`<p class="sub">已${x.status==="accepted"?"同意加入":"拒絕邀請"}</p>`}
+ </div>`).join("");
+}
+function answerInvite(i,accepted){
+ let x=invites[i];
+ if(x.status!=="pending")return;
+ x.status=accepted?"accepted":"rejected";
+ if(accepted&&!members.some(m=>m.id===x.id)){
+ members.push({id:x.id,name:"新加入成員",role:"成員"});
+ }
+ renderNotifications();renderMembers();
+}
+function renderMembers(){
+ document.getElementById("memberCount").textContent=members.length;
+ document.getElementById("members").innerHTML=members.map(m=>
+ `<div class="row" style="padding:9px 0;border-bottom:1px solid #30394b">
+ <span>👤 ${m.name}<small class="sub"> · ${m.id}</small></span><span class="tag">${m.role}</span></div>`
+ ).join("");
+}
+function renderProfile(){
+ updateCoins();
+ document.getElementById("roundCount").textContent=rounds;
+ document.getElementById("history").innerHTML=history.length?
+ history.slice(0,15).map(x=>`<p>• ${x}</p>`).join(""):"目前沒有遊戲紀錄。";
+}
+renderMembers();renderNotifications();updateCoins();
+</script>
+</body>
+</html>
