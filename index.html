@@ -745,6 +745,41 @@ h2{
   }
 }
 
+/* ==================================
+   財神歡樂城｜大廳圖片背景
+================================== */
+
+#home {
+  background-image:
+    linear-gradient(
+      rgba(15, 5, 12, 0.12),
+      rgba(15, 5, 12, 0.25)
+    ),
+    url("./lobby-bg.png");
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: #180b12;
+  min-height: 100%;
+}
+
+/* 手機橫向背景 */
+@media (orientation: landscape) {
+  #home {
+    background-position: center top;
+    background-size: cover;
+  }
+}
+
+/* 手機直向背景 */
+@media (orientation: portrait) {
+  #home {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
 </style>
 </head>
 
