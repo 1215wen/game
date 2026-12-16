@@ -1656,6 +1656,17 @@ body {
 
         <button id="authSubmit" class="auth-submit" type="submit">登入</button>
       </form>
+      
+      <!-- Google 登入 -->
+      <button
+        type="button"
+        class="google-login-btn"
+        onclick="loginWithGoogle()">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt="Google">
+        使用 Google 帳號登入
+      </button>
 
       <div id="authMessage" class="auth-message"></div>
     </div>
@@ -2471,6 +2482,30 @@ function showPage(id){
   if(id === "notifications") renderNotifications();
   if(id === "profile") renderProfile();
 
+}
+
+/* ==================================
+   Google 登入
+================================== */
+
+async function loginWithGoogle(){
+
+  if(!supabaseReady || !supabaseClient){
+    alert("目前無法連接 Supabase，請重新整理頁面後再試。");
+    return;
+  }
+
+  const { error } =
+    await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: "https://1215wen.github.io/game/"
+      }
+    });
+
+  if(error){
+    alert("Google 登入失敗：" + error.message);
+  }
 }
 
 
