@@ -954,15 +954,19 @@ footer {
   }
 }
 
+
 /* =========================================
-   財神歡樂城｜正式橫屏固定大廳
+   財神歡樂城｜橫屏布局修正版
+   修正高度、比例、底部導覽列及內容裁切
 ========================================= */
 
+/* 固定整個遊戲視窗 */
 html,
 body {
   width: 100%;
   height: 100%;
   margin: 0;
+  padding: 0;
   overflow: hidden !important;
   overscroll-behavior: none;
 }
@@ -972,345 +976,317 @@ body {
   inset: 0;
 }
 
-#gameApp {
+/* 登入畫面仍可正常顯示 */
+#authScreen {
   width: 100%;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-#gameApp .app {
-  width: 100%;
-  max-width: none;
   height: 100%;
   min-height: 0;
-  margin: 0;
-  padding: 0;
+  overflow-y: auto;
+}
+
+/* 遊戲主容器：header、main、bottom 正確排列 */
+#gameApp {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-#gameApp header.topbar {
-  flex: 0 0 68px;
-  height: 68px;
-  min-height: 68px;
-  padding: 8px 22px;
-  position: relative;
-  top: auto;
-  display: flex;
-  align-items: center;
-  gap: 20px;
+#gameApp.hidden {
+  display: none !important;
 }
 
-.player-info {
+/* app 只負責上方和中間內容 */
+#gameApp .app {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 頂部 */
+#gameApp header.topbar {
+  position: relative;
+  top: auto;
+  flex: 0 0 62px;
+  height: 62px;
+  min-height: 62px;
+  width: 100%;
+  padding: 6px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 10;
+}
+
+#gameApp .logo {
+  flex-shrink: 0;
+  font-size: clamp(15px, 2vw, 21px);
+}
+
+#gameApp .player-info {
+  flex-shrink: 0;
   margin-left: auto;
-  background: linear-gradient(180deg,#75501f,#35200e);
-  border: 1px solid var(--gold);
-  border-radius: 25px;
-  padding: 9px 16px;
-  color: var(--gold2);
   white-space: nowrap;
 }
 
-.top-actions {
+#gameApp .top-actions {
   display: flex;
-  align-items: center;
-  gap: 9px;
+  flex-shrink: 0;
+  gap: 7px;
 }
 
-.top-actions button {
-  position: relative;
-  min-width: 70px;
-  padding: 8px 10px;
-  border: 1px solid #c99a48;
-  border-radius: 10px;
-  color: #ffe5a0;
-  background: linear-gradient(180deg,#76502a,#32190e);
-  box-shadow: 0 3px 0 #160b05, inset 0 1px #ffffff33;
-  font-weight: 800;
+#gameApp .top-actions button {
+  min-width: 56px;
+  padding: 7px 9px;
+  white-space: nowrap;
+  font-size: 12px;
 }
 
-.top-actions button:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #160b05;
-}
-
-.mail-badge {
-  position: absolute;
-  top: -7px;
-  right: -5px;
-  min-width: 18px;
-  padding: 2px 5px;
-  border-radius: 20px;
-  background: #df3d32;
-  color: white;
-  font-size: 10px;
-  font-style: normal;
-}
-
-/* 主內容區固定，不可上下捲動 */
-
+/* 中間內容區 */
 #gameApp main {
-  flex: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
   min-height: 0;
-  height: 0;
   padding: 0;
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
+/* 頁面 */
 #gameApp .page {
   display: none;
   width: 100%;
   height: 100%;
   min-height: 0;
-  overflow: hidden !important;
+  margin: 0;
+  overflow: hidden;
 }
 
 #gameApp .page.active {
   display: block;
 }
 
-/* 橫屏大廳 */
-
-#home {
-  min-height: 0;
+/* 大廳 */
+#gameApp #home {
   height: 100%;
-  padding: 16px 20px;
+  min-height: 0;
+  padding: 10px 14px;
   border-radius: 0;
+  overflow: hidden;
   background-size: cover;
   background-position: center;
-  overflow: hidden !important;
 }
 
-.lobby-layout {
+/* 左右布局 */
+#gameApp .lobby-layout {
   width: 100%;
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(230px, 2fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
 }
 
 /* 左側遊戲區 */
-
-.lobby-games {
+#gameApp .lobby-games {
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px;
-  border: 1px solid #c99a48;
-  border-radius: 16px;
-  background: linear-gradient(145deg,#29140ee8,#160b08e8);
-  box-shadow: 0 8px 24px #0009, inset 0 1px #ffffff22;
+  padding: 10px;
+  overflow: hidden;
 }
 
-.lobby-heading {
+#gameApp .lobby-heading {
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
-.lobby-heading h2 {
-  margin: 0 0 4px;
-  font-size: clamp(18px,2vw,25px);
+#gameApp .lobby-heading h2 {
+  font-size: clamp(17px, 2.4vw, 24px);
+  margin: 0 0 3px;
 }
 
-.lobby-heading span:not(.tag) {
-  color: #d8bd98;
-  font-size: 11px;
+#gameApp .lobby-heading span:not(.tag) {
+  font-size: 10px;
 }
 
-.game-scroll {
-  flex: 1;
+/* 遊戲卡片只允許左右滑動 */
+#gameApp .game-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   display: flex;
   align-items: stretch;
-  gap: 13px;
+  gap: 10px;
+  padding: 4px 4px 10px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 5px 5px 12px;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x;
+  overscroll-behavior-x: contain;
 }
 
-.game-scroll .game-card {
-  flex: 0 0 clamp(155px,22%,220px);
+#gameApp .game-scroll .game-card {
+  flex: 0 0 clamp(135px, 34%, 190px);
   min-width: 0;
   display: flex;
   flex-direction: column;
-  scroll-snap-align: start;
 }
 
-.game-scroll .game-art {
-  flex: 1;
-  min-height: 90px;
+#gameApp .game-scroll .game-art {
+  flex: 1 1 auto;
+  min-height: 70px;
   height: auto;
-  font-size: clamp(42px,6vw,70px);
+  font-size: clamp(40px, 6vw, 65px);
 }
 
-.game-scroll .game-info {
+#gameApp .game-scroll .game-info {
   flex: 0 0 auto;
-  padding: 10px;
+  padding: 8px;
 }
 
-.game-scroll .game-info strong {
-  font-size: 15px;
+#gameApp .game-scroll .game-info strong {
+  font-size: 14px;
 }
 
-.scroll-hint {
-  flex: 0 0 auto;
-  padding-top: 5px;
-  text-align: center;
-  color: #e5c78d;
+#gameApp .game-scroll .game-info .sub {
   font-size: 10px;
 }
 
-/* 右側俱樂部大型入口 */
+#gameApp .scroll-hint {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  font-size: 9px;
+}
 
-.lobby-club {
-  position: relative;
+/* 右側俱樂部 */
+#gameApp .lobby-club {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border: 2px solid #e0b452;
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg,#2c1008a8,#170904eF),
-    url("./81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png")
-    center / cover;
-  box-shadow: 0 8px 25px #000b, inset 0 0 30px #e9bd6222;
+  background-position: center;
+  background-size: cover;
 }
 
-.club-decoration {
-  position: absolute;
-  top: 5%;
-  font-size: clamp(70px,12vw,150px);
-  opacity: .25;
-  filter: drop-shadow(0 5px 15px #000);
+#gameApp .club-content {
+  padding: 10px;
 }
 
-.club-content {
-  position: relative;
-  z-index: 1;
-  padding: 15px;
+#gameApp .club-content h2 {
+  font-size: clamp(23px, 3.5vw, 38px);
 }
 
-.club-label {
-  color: #e8c477;
-  font-size: 10px;
-  letter-spacing: 4px;
+#gameApp .club-content p {
+  font-size: 11px;
 }
 
-.club-content h2 {
-  font-size: clamp(25px,4vw,42px);
-  margin: 12px 0;
-  color: #ffe5a0;
-}
-
-.club-content p {
-  color: #f0d7b0;
-  font-size: 12px;
-}
-
-.club-content .btn {
-  margin-top: 12px;
-}
-
-/* 底部六個按鈕 */
-
+/* 底部導覽列：作為 gameApp 的正常區塊 */
 #gameApp .bottom {
   position: relative;
   inset: auto;
-  flex: 0 0 76px;
-  height: 76px;
-  min-height: 76px;
-  padding: 5px 12px;
+  z-index: 20;
+  flex: 0 0 70px;
+  width: 100%;
+  height: 70px;
+  min-height: 70px;
+  padding: 5px 10px;
+  padding-bottom: max(5px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
 }
 
 #gameApp .nav {
   width: 100%;
   max-width: none;
   height: 100%;
-  grid-template-columns: repeat(6,minmax(0,1fr));
-  gap: 10px;
-  padding: 3px 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 2px 0;
 }
 
 #gameApp .nav button {
   min-width: 0;
-  padding: 5px 2px;
-  font-size: clamp(10px,1.2vw,13px);
-  border: 1px solid #a87935;
-  border-radius: 10px;
-  background: linear-gradient(180deg,#70451f,#2b160c);
-  color: #ffe4a0;
-  box-shadow: 0 3px 0 #160b05, inset 0 1px #ffffff25;
+  height: 100%;
+  padding: 4px 2px;
+  font-size: clamp(9px, 1.2vw, 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
 }
 
 #gameApp .nav button span {
-  font-size: clamp(17px,2.2vw,24px);
-  margin-bottom: 2px;
+  font-size: clamp(17px, 2.3vw, 23px);
+  margin: 0;
 }
 
-#gameApp .nav button:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #160b05;
+/* 其他功能頁面 */
+#gameApp .page:not(#home) {
+  padding: 12px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
-
-/* 隱藏原本底部 footer，避免佔用畫面 */
 
 #gameApp footer {
   display: none;
 }
 
-/* 其他功能頁也禁止整頁上下捲動 */
+/* 避免原本電腦版 media query 影響遊戲大廳 */
+@media (min-width: 760px) {
+  #gameApp main {
+    padding: 0;
+  }
 
-#gameApp .page:not(#home) {
-  padding: 12px 18px;
+  #gameApp .game-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
 }
 
-#gameApp .page:not(#home) h2 {
-  margin: 4px 0 10px;
-  font-size: 20px;
-}
-
-#gameApp .page:not(#home) .card {
-  margin-bottom: 9px;
-  padding: 12px;
-}
-
-/* 小高度橫屏適配 */
-
+/* 小高度橫屏 */
 @media (orientation: landscape) and (max-height: 500px) {
   #gameApp header.topbar {
-    flex-basis: 54px;
-    height: 54px;
-    min-height: 54px;
-    padding: 5px 14px;
+    flex-basis: 52px;
+    height: 52px;
+    min-height: 52px;
+    padding: 4px 12px;
   }
 
-  .logo {
-    font-size: 16px;
+  #gameApp .logo {
+    font-size: 15px;
   }
 
-  .logo small {
+  #gameApp .logo small {
     font-size: 7px;
   }
 
-  .top-actions button {
-    min-width: 60px;
-    padding: 6px;
-    font-size: 11px;
+  #gameApp .top-actions button {
+    min-width: 48px;
+    padding: 5px;
+    font-size: 10px;
+  }
+
+  #gameApp .player-info {
+    padding: 6px 10px;
+    font-size: 12px;
   }
 
   #gameApp .bottom {
@@ -1319,25 +1295,20 @@ body {
     min-height: 62px;
   }
 
-  #home {
-    padding: 8px 12px;
+  #gameApp #home {
+    padding: 7px 10px;
   }
 
-  .lobby-games {
-    padding: 8px;
+  #gameApp .lobby-games {
+    padding: 7px;
   }
 
-  .lobby-heading {
-    margin-bottom: 5px;
-  }
-
-  .game-scroll .game-info {
+  #gameApp .game-scroll .game-info {
     padding: 6px;
   }
 }
 
-/* 直向時提示旋轉，不使用直屏大廳 */
-
+/* 直向提示 */
 @media (orientation: portrait) {
   #gameApp {
     display: none !important;
@@ -1351,7 +1322,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px;
+    padding: 25px;
     text-align: center;
     color: #ffe5a0;
     background: #160b08;
@@ -1422,8 +1393,6 @@ body {
 <!-- 登入成功後才顯示遊戲 -->
 <div id="gameApp" class="hidden">
 <div class="app">
-
-<header>
 
 <header class="topbar">
   <div class="logo">
@@ -1674,30 +1643,31 @@ body {
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
 </div>
 
+
 <nav class="bottom">
   <div class="nav">
 
-    <button onclick="showPage('createRoom')">
+    <button data-page="createRoom" onclick="showPage('createRoom')">
       <span>➕</span>創建房間
     </button>
 
-    <button onclick="showPage('joinRoom')">
+    <button data-page="joinRoom" onclick="showPage('joinRoom')">
       <span>🚪</span>加入房間
     </button>
 
-    <button onclick="showPage('ranking')">
+    <button data-page="ranking" onclick="showPage('ranking')">
       <span>🏆</span>排行榜
     </button>
 
-    <button onclick="showPage('announcements')">
+    <button data-page="announcements" onclick="showPage('announcements')">
       <span>📢</span>公告
     </button>
 
-    <button onclick="showPage('historyPage')">
+    <button data-page="historyPage" onclick="showPage('historyPage')">
       <span>📜</span>戰績
     </button>
 
-    <button onclick="showPage('checkin')">
+    <button data-page="checkin" onclick="showPage('checkin')">
       <span>🎁</span>簽到
     </button>
 
@@ -2163,6 +2133,7 @@ document.getElementById("homeGames").innerHTML = games.map(gameCard).join("");
 document.getElementById("allGames").innerHTML = games.map(gameCard).join("");
 
 
+
 function showPage(id){
 
   if(!currentUser){
@@ -2179,24 +2150,18 @@ function showPage(id){
 
   page.classList.add("active");
 
-  const navPageMap = {
-    createRoom: "createRoom",
-    joinRoom: "joinRoom",
-    ranking: "ranking",
-    announcements: "announcements",
-    historyPage: "historyPage",
-    checkin: "checkin"
-  };
-
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page === id);
+  document.querySelectorAll(".nav button").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.page === id
+    );
   });
 
   if(id === "club") renderMembers();
   if(id === "notifications") renderNotifications();
   if(id === "profile") renderProfile();
-
 }
+
 
 
 /* ==================================
