@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "caishen-v1";
+const CACHE_NAME = "caishen-v2";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
