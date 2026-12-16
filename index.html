@@ -865,7 +865,9 @@ async function loadPlayerData(){
    登入狀態與畫面
 ================================== */
 
-function enterGame(user){
+
+async function enterGame(user){
+
   if(!user) return;
 
   currentUser = user;
@@ -873,11 +875,16 @@ function enterGame(user){
   document.getElementById("authScreen").classList.add("hidden");
   document.getElementById("gameApp").classList.remove("hidden");
 
+  setConnectionStatus("正在連接玩家資料...");
+
+  await loadPlayerData();
+
   renderProfile();
 
-  // 每次登入後回到遊戲大廳
   showPage("home");
+
 }
+
 
 function returnToLogin(){
   currentUser = null;
@@ -1255,72 +1262,19 @@ function updateBetInfo(){
 
 }
 
+
 function placeBet(){
 
-  if(!selectedZones.length){
-    alert("請至少選擇一個下注區");
-    return;
-  }
-
-  const cost = selectedZones.length*selectedChip;
-
-  if(cost>coins){
-    alert("示範金幣不足");
-    return;
-  }
-
-  selectedZones.forEach(i=>{
-    bets[i]+=selectedChip;
-  });
-
-  coins-=cost;
-
-  updateCoins();
-  renderZones();
-  updateBetInfo();
-
-  document.getElementById("gameResult").textContent =
-    "已記錄本機示範下注："+cost.toLocaleString()+" 金幣。";
+  alert("正式下注功能尚在開發中，目前不會扣除正式錢包金幣。");
 
 }
 
 function playRound(){
 
-  if(!currentGame) return;
-
-  if(!bets.some(x=>x>0)){
-    alert("請先下注");
-    return;
-  }
-
-  rounds++;
-
-  const total = bets.reduce((a,b)=>a+b,0);
-  const win = Math.random()>.5;
-  const payout = win ? total*2 : 0;
-
-  coins+=payout;
-
-  const result = win
-    ? "示範結果：本局獲得虛擬金幣 "+payout.toLocaleString()
-    : "示範結果：本局未獲得虛擬金幣";
-
-  history.unshift(
-    currentGame.name+"｜下注 "+total.toLocaleString()+"｜"+result
-  );
-
-  document.getElementById("gameResult").textContent =
-    result+"。此結果僅為本機原型展示。";
-
-  bets = [0,0,0];
-  selectedZones = [];
-
-  updateCoins();
-  renderZones();
-  updateBetInfo();
-  renderProfile();
+  alert("正式遊戲結算功能尚在開發中，目前不會修改正式錢包。");
 
 }
+
 
 function updateCoins(){
 
