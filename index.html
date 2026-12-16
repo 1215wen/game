@@ -954,6 +954,412 @@ footer {
   }
 }
 
+/* =========================================
+   財神歡樂城｜正式橫屏固定大廳
+========================================= */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+#gameApp {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#gameApp .app {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#gameApp header.topbar {
+  flex: 0 0 68px;
+  height: 68px;
+  min-height: 68px;
+  padding: 8px 22px;
+  position: relative;
+  top: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.player-info {
+  margin-left: auto;
+  background: linear-gradient(180deg,#75501f,#35200e);
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  padding: 9px 16px;
+  color: var(--gold2);
+  white-space: nowrap;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.top-actions button {
+  position: relative;
+  min-width: 70px;
+  padding: 8px 10px;
+  border: 1px solid #c99a48;
+  border-radius: 10px;
+  color: #ffe5a0;
+  background: linear-gradient(180deg,#76502a,#32190e);
+  box-shadow: 0 3px 0 #160b05, inset 0 1px #ffffff33;
+  font-weight: 800;
+}
+
+.top-actions button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #160b05;
+}
+
+.mail-badge {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  min-width: 18px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  background: #df3d32;
+  color: white;
+  font-size: 10px;
+  font-style: normal;
+}
+
+/* 主內容區固定，不可上下捲動 */
+
+#gameApp main {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  padding: 0;
+  overflow: hidden !important;
+}
+
+#gameApp .page {
+  display: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden !important;
+}
+
+#gameApp .page.active {
+  display: block;
+}
+
+/* 橫屏大廳 */
+
+#home {
+  min-height: 0;
+  height: 100%;
+  padding: 16px 20px;
+  border-radius: 0;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden !important;
+}
+
+.lobby-layout {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(230px, 2fr);
+  gap: 16px;
+}
+
+/* 左側遊戲區 */
+
+.lobby-games {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid #c99a48;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#29140ee8,#160b08e8);
+  box-shadow: 0 8px 24px #0009, inset 0 1px #ffffff22;
+}
+
+.lobby-heading {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.lobby-heading h2 {
+  margin: 0 0 4px;
+  font-size: clamp(18px,2vw,25px);
+}
+
+.lobby-heading span:not(.tag) {
+  color: #d8bd98;
+  font-size: 11px;
+}
+
+.game-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 13px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 5px 12px;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.game-scroll .game-card {
+  flex: 0 0 clamp(155px,22%,220px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.game-scroll .game-art {
+  flex: 1;
+  min-height: 90px;
+  height: auto;
+  font-size: clamp(42px,6vw,70px);
+}
+
+.game-scroll .game-info {
+  flex: 0 0 auto;
+  padding: 10px;
+}
+
+.game-scroll .game-info strong {
+  font-size: 15px;
+}
+
+.scroll-hint {
+  flex: 0 0 auto;
+  padding-top: 5px;
+  text-align: center;
+  color: #e5c78d;
+  font-size: 10px;
+}
+
+/* 右側俱樂部大型入口 */
+
+.lobby-club {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 2px solid #e0b452;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg,#2c1008a8,#170904eF),
+    url("./81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png")
+    center / cover;
+  box-shadow: 0 8px 25px #000b, inset 0 0 30px #e9bd6222;
+}
+
+.club-decoration {
+  position: absolute;
+  top: 5%;
+  font-size: clamp(70px,12vw,150px);
+  opacity: .25;
+  filter: drop-shadow(0 5px 15px #000);
+}
+
+.club-content {
+  position: relative;
+  z-index: 1;
+  padding: 15px;
+}
+
+.club-label {
+  color: #e8c477;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.club-content h2 {
+  font-size: clamp(25px,4vw,42px);
+  margin: 12px 0;
+  color: #ffe5a0;
+}
+
+.club-content p {
+  color: #f0d7b0;
+  font-size: 12px;
+}
+
+.club-content .btn {
+  margin-top: 12px;
+}
+
+/* 底部六個按鈕 */
+
+#gameApp .bottom {
+  position: relative;
+  inset: auto;
+  flex: 0 0 76px;
+  height: 76px;
+  min-height: 76px;
+  padding: 5px 12px;
+}
+
+#gameApp .nav {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 10px;
+  padding: 3px 0;
+}
+
+#gameApp .nav button {
+  min-width: 0;
+  padding: 5px 2px;
+  font-size: clamp(10px,1.2vw,13px);
+  border: 1px solid #a87935;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#70451f,#2b160c);
+  color: #ffe4a0;
+  box-shadow: 0 3px 0 #160b05, inset 0 1px #ffffff25;
+}
+
+#gameApp .nav button span {
+  font-size: clamp(17px,2.2vw,24px);
+  margin-bottom: 2px;
+}
+
+#gameApp .nav button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #160b05;
+}
+
+/* 隱藏原本底部 footer，避免佔用畫面 */
+
+#gameApp footer {
+  display: none;
+}
+
+/* 其他功能頁也禁止整頁上下捲動 */
+
+#gameApp .page:not(#home) {
+  padding: 12px 18px;
+}
+
+#gameApp .page:not(#home) h2 {
+  margin: 4px 0 10px;
+  font-size: 20px;
+}
+
+#gameApp .page:not(#home) .card {
+  margin-bottom: 9px;
+  padding: 12px;
+}
+
+/* 小高度橫屏適配 */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameApp header.topbar {
+    flex-basis: 54px;
+    height: 54px;
+    min-height: 54px;
+    padding: 5px 14px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .logo small {
+    font-size: 7px;
+  }
+
+  .top-actions button {
+    min-width: 60px;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  #gameApp .bottom {
+    flex-basis: 62px;
+    height: 62px;
+    min-height: 62px;
+  }
+
+  #home {
+    padding: 8px 12px;
+  }
+
+  .lobby-games {
+    padding: 8px;
+  }
+
+  .lobby-heading {
+    margin-bottom: 5px;
+  }
+
+  .game-scroll .game-info {
+    padding: 6px;
+  }
+}
+
+/* 直向時提示旋轉，不使用直屏大廳 */
+
+@media (orientation: portrait) {
+  #gameApp {
+    display: none !important;
+  }
+
+  body::after {
+    content: "請將手機旋轉為橫向使用財神歡樂城";
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+    color: #ffe5a0;
+    background: #160b08;
+    font-size: 20px;
+    font-weight: 900;
+  }
+}
+
 </style>
 </head>
 
@@ -1018,39 +1424,67 @@ footer {
 <div class="app">
 
 <header>
+
+<header class="topbar">
   <div class="logo">
     財神歡樂城
     <small>CAISHEN ENTERTAINMENT</small>
   </div>
-  <div class="coins">🪙 <span id="coinDisplay">10000</span></div>
+
+  <div class="player-info">
+    <span>🪙 <b id="coinDisplay">0</b></span>
+  </div>
+
+  <div class="top-actions">
+    <button onclick="showPage('profile')" aria-label="設定">
+      ⚙️ <span>設定</span>
+    </button>
+    <button onclick="showPage('notifications')" aria-label="信件">
+      ✉️ <span>信件</span>
+      <i id="mailBadge" class="mail-badge hidden">0</i>
+    </button>
+    <button onclick="openCustomerService()" aria-label="客服">
+      🎧 <span>客服</span>
+    </button>
+  </div>
+
 </header>
 
 <main>
 
+
 <section class="page active" id="home">
-  <div class="hero">
-    <div>
-      <strong>歡迎來到財神歡樂城</strong>
-      <p>與朋友相聚，享受多人休閒遊戲。<br>所有金幣僅供遊戲娛樂使用。</p>
-      <button class="btn" onclick="showPage('games')">進入遊戲</button>
-    </div>
-    <div class="symbol">🧧</div>
-  </div>
 
-  <div class="section-title">
-    <h2>熱門遊戲</h2>
-    <span class="sub">4 款遊戲</span>
-  </div>
-  <div class="grid" id="homeGames"></div>
+  <div class="lobby-layout">
 
-  <div class="section-title"><h2>我的俱樂部</h2></div>
-  <div class="card">
-    <div class="row">
-      <strong>🏆 俱樂部</strong>
-      <span class="tag">連線準備中</span>
+    <!-- 左側：可左右滑動的遊戲入口 -->
+    <div class="lobby-games">
+      <div class="lobby-heading">
+        <div>
+          <h2>遊戲大廳</h2>
+          <span>選擇喜愛的遊戲，開始娛樂</span>
+        </div>
+        <span class="tag">HOT GAMES</span>
+      </div>
+
+      <div class="game-scroll" id="homeGames"></div>
+
+      <div class="scroll-hint">← 左右滑動探索更多遊戲 →</div>
     </div>
-    <p class="sub">登入後將讀取你實際加入的俱樂部。</p>
-    <button class="btn secondary" onclick="showPage('club')">查看俱樂部</button>
+
+    <!-- 右側：大型俱樂部入口 -->
+    <div class="lobby-club">
+      <div class="club-decoration">🏯</div>
+      <div class="club-content">
+        <span class="club-label">CLUB CENTER</span>
+        <h2>俱樂部</h2>
+        <p>與好友建立專屬遊戲天地</p>
+        <button class="btn" onclick="showPage('club')">
+          進入俱樂部
+        </button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1184,6 +1618,57 @@ footer {
   <div class="card" id="tablePlayers"></div>
 </section>
 
+<section class="page" id="createRoom">
+  <h2>➕ 創建房間</h2>
+  <div class="card">
+    <p>建立專屬遊戲房間，邀請好友一起遊玩。</p>
+    <p class="sub">房間建立功能尚在開發中。</p>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
+<section class="page" id="joinRoom">
+  <h2>🚪 加入房間</h2>
+  <div class="card">
+    <p>輸入房間號碼，加入好友的遊戲。</p>
+    <input id="roomCodeInput" placeholder="請輸入房間號碼">
+    <button class="btn" onclick="alert('加入房間功能尚在開發中')">搜尋房間</button>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
+<section class="page" id="ranking">
+  <h2>🏆 排行榜</h2>
+  <div class="card">
+    <p class="sub">玩家排行榜功能尚在開發中。</p>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
+<section class="page" id="announcements">
+  <h2>📢 平台公告</h2>
+  <div class="card">
+    <p class="sub">平台最新公告將顯示於此。</p>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
+<section class="page" id="historyPage">
+  <h2>📜 遊戲戰績</h2>
+  <div class="card">
+    <p class="sub">正式遊戲紀錄接入後，將在這裡顯示。</p>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
+<section class="page" id="checkin">
+  <h2>🎁 每日簽到</h2>
+  <div class="card">
+    <p class="sub">每日簽到功能尚在開發中。</p>
+    <button class="btn secondary" onclick="showPage('home')">返回大廳</button>
+  </div>
+</section>
+
 </main>
 
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
@@ -1191,11 +1676,31 @@ footer {
 
 <nav class="bottom">
   <div class="nav">
-    <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>大廳</button>
-    <button data-page="games" onclick="showPage('games')"><span>🎮</span>遊戲</button>
-    <button data-page="club" onclick="showPage('club')"><span>🏆</span>俱樂部</button>
-    <button data-page="notifications" onclick="showPage('notifications')"><span>🔔</span>通知</button>
-    <button data-page="profile" onclick="showPage('profile')"><span>👤</span>我的</button>
+
+    <button onclick="showPage('createRoom')">
+      <span>➕</span>創建房間
+    </button>
+
+    <button onclick="showPage('joinRoom')">
+      <span>🚪</span>加入房間
+    </button>
+
+    <button onclick="showPage('ranking')">
+      <span>🏆</span>排行榜
+    </button>
+
+    <button onclick="showPage('announcements')">
+      <span>📢</span>公告
+    </button>
+
+    <button onclick="showPage('historyPage')">
+      <span>📜</span>戰績
+    </button>
+
+    <button onclick="showPage('checkin')">
+      <span>🎁</span>簽到
+    </button>
+
   </div>
 </nav>
 </div>
@@ -1657,6 +2162,7 @@ function gameCard(g){
 document.getElementById("homeGames").innerHTML = games.map(gameCard).join("");
 document.getElementById("allGames").innerHTML = games.map(gameCard).join("");
 
+
 function showPage(id){
 
   if(!currentUser){
@@ -1664,23 +2170,34 @@ function showPage(id){
     return;
   }
 
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
   const page = document.getElementById(id);
   if(!page) return;
 
-  page.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===id);
+  document.querySelectorAll(".page").forEach(p=>{
+    p.classList.remove("active");
   });
 
-  if(id==="club") renderMembers();
-  if(id==="notifications") renderNotifications();
-  if(id==="profile") renderProfile();
+  page.classList.add("active");
 
-  window.scrollTo(0,0);
+  const navPageMap = {
+    createRoom: "createRoom",
+    joinRoom: "joinRoom",
+    ranking: "ranking",
+    announcements: "announcements",
+    historyPage: "historyPage",
+    checkin: "checkin"
+  };
+
+  document.querySelectorAll(".nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page === id);
+  });
+
+  if(id === "club") renderMembers();
+  if(id === "notifications") renderNotifications();
+  if(id === "profile") renderProfile();
+
 }
+
 
 /* ==================================
    遊戲房間
