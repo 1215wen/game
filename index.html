@@ -1497,6 +1497,117 @@ body {
   min-height: 0;
   margin: 0 auto;
 }
+
+/* =========================================
+   財神歡樂城｜設定彈窗
+========================================= */
+
+.settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(5px);
+}
+
+.settings-panel {
+  position: relative;
+  width: min(480px, 90vw);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 2px solid #e9b84f;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top, #63321c, transparent 70%),
+    linear-gradient(145deg, #32170f, #160b08);
+  box-shadow:
+    0 15px 50px #000d,
+    inset 0 0 20px #e9b84f18;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #b88a3d;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.settings-header h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #ffe5a0;
+}
+
+.settings-header button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffe5a0;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#e9bd62,#8e511d);
+  color: #351707;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 5px;
+  border-bottom: 1px solid #ffffff20;
+  color: #ffe5c0;
+  font-size: 14px;
+}
+
+.settings-item button {
+  border: 1px solid #e9b84f;
+  border-radius: 8px;
+  padding: 7px 16px;
+  color: #351707;
+  background: linear-gradient(180deg,#fff0b0,#d99b36);
+  font-weight: 800;
+}
+
+.settings-close {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #ffe5a0;
+  border-radius: 10px;
+  color: #351707;
+  background: linear-gradient(180deg,#fff0b0,#d99b36);
+  font-weight: 900;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .settings-panel {
+    max-height: 90dvh;
+    padding: 14px 20px;
+  }
+
+  .settings-header {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .settings-item {
+    padding: 8px 5px;
+  }
+
+  .settings-close {
+    margin-top: 10px;
+    padding: 8px;
+  }
+}
+
 </style>
 </head>
 
@@ -2359,6 +2470,37 @@ function showPage(id){
   if(id === "club") renderMembers();
   if(id === "notifications") renderNotifications();
   if(id === "profile") renderProfile();
+
+}
+
+
+/* ==================================
+   設定彈窗開關
+================================== */
+
+function openSettings(){
+  const modal = document.getElementById("settingsModal");
+
+  if(!modal) return;
+
+  modal.classList.remove("hidden");
+}
+
+function closeSettings(){
+  const modal = document.getElementById("settingsModal");
+
+  if(!modal) return;
+
+  modal.classList.add("hidden");
+}
+
+
+/* ==================================
+   客服
+================================== */
+
+function openCustomerService(){
+  alert("客服功能目前正在開發中，敬請期待。");
 }
 
 
