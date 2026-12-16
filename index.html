@@ -1405,7 +1405,7 @@ body {
   </div>
 
   <div class="top-actions">
-    <button onclick="showPage('profile')" aria-label="設定">
+    <button onclick="openSettings()" aria-label="設定">
       ⚙️ <span>設定</span>
     </button>
     <button onclick="showPage('notifications')" aria-label="信件">
@@ -1673,6 +1673,39 @@ body {
 
   </div>
 </nav>
+<!-- 設定彈窗 -->
+<div id="settingsModal" class="settings-modal hidden">
+  <div class="settings-panel">
+
+    <div class="settings-header">
+      <h2>⚙️ 遊戲設定</h2>
+      <button onclick="closeSettings()">✕</button>
+    </div>
+
+    <div class="settings-body">
+      <div class="settings-item">
+        <span>🎵 音樂</span>
+        <span>設定中</span>
+      </div>
+
+      <div class="settings-item">
+        <span>🔊 音效</span>
+        <span>設定中</span>
+      </div>
+
+      <div class="settings-item">
+        <span>👤 個人資料</span>
+        <button onclick="closeSettings();showPage('profile')">
+          查看
+        </button>
+      </div>
+    </div>
+
+    <button class="settings-close" onclick="closeSettings()">
+      關閉
+    </button>
+
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
