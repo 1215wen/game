@@ -1480,7 +1480,23 @@ body {
     margin-top: 5px;
   }
 }
+/* 修正登入頁黑屏與背景顯示 */
+#authScreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
+  background: #100908;
+  z-index: 999;
+  overflow: hidden !important;
+}
 
+#authScreen .auth-wrap {
+  min-height: 0;
+  margin: 0 auto;
+}
 </style>
 </head>
 
