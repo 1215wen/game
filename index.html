@@ -458,6 +458,293 @@ footer{
   .auth-card input{padding:9px}
   .auth-submit{margin-top:12px;padding:11px}
 }
+
+/* ==================================
+   財神歡樂城 - 正式視覺改造
+   喜氣紅金 + 黑金中式風格
+================================== */
+
+:root{
+  --bg:#100908;
+  --panel:#21130f;
+  --panel2:#382017;
+  --gold:#e9b84f;
+  --gold2:#ffe5a0;
+  --muted:#c0a98d;
+  --green:#38c98a;
+  --red:#e84d43;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#63301c 0%,transparent 48%),
+    linear-gradient(145deg,#100908,#1b0e0a 55%,#100908);
+  color:#fff4dc;
+}
+
+.auth-screen{
+  background:
+    radial-gradient(ellipse at 50% 10%,#9d4522 0%,transparent 48%),
+    radial-gradient(ellipse at 10% 90%,#78320e 0%,transparent 45%),
+    linear-gradient(135deg,#1b0807,#42130d 48%,#150908);
+}
+
+.auth-card{
+  background:linear-gradient(145deg,#351a12f5,#1b100df5);
+  border:1px solid #d6a64e;
+  box-shadow:0 20px 70px #000b,
+    inset 0 1px #ffe5a033;
+}
+
+.auth-brand h1{
+  color:#ffe1a0;
+  text-shadow:0 0 20px #e9a83c77;
+}
+
+header{
+  background:linear-gradient(100deg,#1a0c09,#35180f,#1a0c09);
+  border-bottom:1px solid #a97832;
+  box-shadow:0 5px 20px #0008;
+}
+
+.logo{
+  color:#ffdc85;
+  text-shadow:0 0 12px #e9bd6244;
+}
+
+.coins{
+  background:linear-gradient(135deg,#493019,#21140d);
+  border:1px solid #d7a94d;
+  color:#ffe5a0;
+  box-shadow:inset 0 1px #ffffff22;
+}
+
+.hero{
+  position:relative;
+  min-height:210px;
+  border:1px solid #d4a64e;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 80% 50%,#9c4b20 0%,transparent 35%),
+    linear-gradient(115deg,#681c12,#32130e 55%,#17100d);
+  box-shadow:0 12px 35px #0008,
+    inset 0 1px #ffe5a044;
+  padding:25px;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #d9a64c55;
+  border-radius:14px;
+  pointer-events:none;
+}
+
+.hero strong{
+  color:#ffe4a0;
+  font-size:clamp(20px,3vw,30px);
+  text-shadow:0 3px 12px #0009;
+}
+
+.hero p{
+  color:#f2d6ad;
+}
+
+.hero .symbol{
+  font-size:clamp(65px,10vw,105px);
+  filter:drop-shadow(0 8px 18px #000b);
+}
+
+.btn{
+  background:linear-gradient(135deg,#fff0b0,#e7b34c 48%,#a96b20);
+  color:#351707;
+  border:1px solid #ffe4a0;
+  box-shadow:0 4px 12px #0006,inset 0 1px #fff9;
+}
+
+.btn.secondary{
+  background:linear-gradient(135deg,#493023,#251710);
+  color:#ffe2a0;
+  border:1px solid #98713e;
+}
+
+.card{
+  background:linear-gradient(145deg,#2b1912,#1b110e);
+  border:1px solid #805b32;
+  box-shadow:0 6px 18px #0004;
+}
+
+.section-title h2,
+h2{
+  color:#ffe0a0;
+}
+
+.tag{
+  color:#ffe1a0;
+  border-color:#a77b3b;
+  background:#3b2617;
+}
+
+.game-card{
+  background:linear-gradient(145deg,#321d14,#1a100d);
+  border:1px solid #a67b40;
+  box-shadow:0 8px 20px #0006;
+  transition:transform .18s,border-color .18s;
+}
+
+.game-card:active{
+  transform:scale(.97);
+}
+
+.game-card:hover{
+  border-color:#ffe0a0;
+}
+
+.game-art{
+  position:relative;
+  height:145px;
+  font-size:65px;
+  overflow:hidden;
+  border-bottom:1px solid #a67b40;
+  text-shadow:0 8px 18px #000b;
+}
+
+.game-art:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 55%,#0008);
+  pointer-events:none;
+}
+
+.game-art.niu{
+  background:
+    radial-gradient(circle at 50% 45%,#9b2920,#46120f 70%);
+}
+
+.game-art.baccarat{
+  background:
+    radial-gradient(circle at 50% 45%,#267b4e,#092b20 75%);
+}
+
+.game-art.push{
+  background:
+    radial-gradient(circle at 50% 45%,#9d6428,#3b1d10 75%);
+}
+
+.game-art.three{
+  background:
+    radial-gradient(circle at 50% 45%,#b44b24,#47120e 75%);
+}
+
+.game-info{
+  background:linear-gradient(145deg,#321d14,#21130f);
+}
+
+.game-info strong{
+  color:#ffe4a0;
+  font-size:16px;
+}
+
+.bottom{
+  background:linear-gradient(90deg,#180b08,#35180f,#180b08);
+  border-top:1px solid #a77b3b;
+  box-shadow:0 -5px 20px #0008;
+}
+
+.nav button.active{
+  color:#ffe4a0;
+}
+
+.nav button{
+  color:#c0a98d;
+}
+
+.game-table{
+  background:
+    radial-gradient(ellipse,#24744c,#0d3828 75%);
+  border:8px solid #a67537;
+  box-shadow:inset 0 0 30px #061b16,
+    0 8px 25px #0009,
+    inset 0 0 0 3px #e4bc6b55;
+}
+
+.bet-zone{
+  background:#ffffff0c;
+  border-color:#e2c27a;
+}
+
+.bet-zone.selected{
+  background:#e9bd6240;
+  border-color:#fff0b0;
+}
+
+.stat{
+  background:linear-gradient(145deg,#382319,#21140f);
+  border:1px solid #72502d;
+}
+
+.stat b{
+  color:#ffe0a0;
+}
+
+.notice{
+  background:#38251a;
+  border:1px solid #76502e;
+  color:#f0d9b7;
+}
+
+/* 桌面及橫屏優先 */
+.app{
+  max-width:1450px;
+}
+
+@media(min-width:760px){
+  .grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+  }
+
+  .game-art{
+    height:190px;
+  }
+
+  .hero{
+    min-height:240px;
+    padding:35px;
+  }
+}
+
+@media(orientation:landscape) and (min-height:501px){
+  main{
+    padding:22px 30px;
+  }
+
+  .hero{
+    min-height:190px;
+  }
+
+  .bottom .nav{
+    max-width:900px;
+  }
+}
+
+@media(max-width:650px){
+  .hero{
+    min-height:160px;
+    padding:17px;
+  }
+
+  .hero .symbol{
+    font-size:58px;
+  }
+
+  .game-art{
+    height:115px;
+  }
+}
+
 </style>
 </head>
 
@@ -1142,10 +1429,13 @@ let members = [
    遊戲大廳
 ================================== */
 
+
 function gameCard(g){
   return `
     <div class="game-card" onclick="openGame('${g.id}')">
-      <div class="game-art">${g.icon}</div>
+      <div class="game-art ${g.id}">
+        ${g.icon}
+      </div>
       <div class="game-info">
         <strong>${g.name}</strong>
         <span class="sub">${g.desc}</span>
@@ -1153,6 +1443,7 @@ function gameCard(g){
     </div>
   `;
 }
+
 
 document.getElementById("homeGames").innerHTML = games.map(gameCard).join("");
 document.getElementById("allGames").innerHTML = games.map(gameCard).join("");
@@ -1348,7 +1639,10 @@ function renderProfile(){
     const metadata = currentUser.user_metadata || {};
 
     const displayName =
-      metadata.display_name || email.split("@")[0] || "會員";
+      playerProfile?.display_name ||
+      metadata.display_name ||
+      email.split("@")[0] ||
+      "會員";
 
     document.getElementById("profileName").textContent =
       "👤 "+displayName;
