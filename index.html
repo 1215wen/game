@@ -8,476 +8,897 @@
 <title>財神歡樂城｜遊戲大廳</title>
 
 <style>
-:root{
-  --bg:#10131d;
-  --panel:#1b2030;
-  --panel2:#252c3e;
-  --gold:#e9bd62;
-  --gold2:#ffdf91;
-  --muted:#9ba4b8;
-  --green:#38c98a;
-  --red:#f16c75;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-button,input{font:inherit}
-button{cursor:pointer}
 
-/* 登入首頁 */
-.auth-screen{
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
+/* =========================================
+   財神歡樂城｜正式大廳視覺系統
+   3D 黑金・紅金中式宮殿風格
+========================================= */
+
+:root {
+  --bg: #100806;
+  --panel: #24140e;
+  --panel2: #382017;
+  --gold: #e9b84f;
+  --gold2: #ffe5a0;
+  --muted: #c0a98d;
+  --green: #38c98a;
+  --red: #e84d43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
   background:
-    radial-gradient(ellipse at 50% 15%,#36577b 0%,transparent 48%),
-    radial-gradient(ellipse at 10% 90%,#6c4825 0%,transparent 45%),
-    linear-gradient(135deg,#101b32,#182b43 48%,#111725);
-  position:relative;
-  overflow:hidden;
+    radial-gradient(ellipse at 50% 0%, #542716, transparent 55%),
+    linear-gradient(145deg, #100806, #21100b);
+  color: #fff4dc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-.auth-screen:before,
-.auth-screen:after{
-  content:"";
-  position:absolute;
-  width:360px;
-  height:360px;
-  border:1px solid #e9bd6230;
-  border-radius:50%;
-  pointer-events:none;
-}
-.auth-screen:before{top:-190px;left:-130px}
-.auth-screen:after{bottom:-210px;right:-120px}
-.auth-wrap{
-  width:100%;
-  max-width:430px;
-  position:relative;
-  z-index:1;
-}
-.auth-brand{
-  text-align:center;
-  margin-bottom:24px;
-}
-.auth-brand .god{
-  font-size:68px;
-  line-height:1.2;
-  filter:drop-shadow(0 8px 15px #0008);
-}
-.auth-brand h1{
-  margin:8px 0 5px;
-  font-size:30px;
-  letter-spacing:3px;
-  color:var(--gold2);
-  text-shadow:0 3px 15px #e9bd6240;
-}
-.auth-brand p{
-  margin:0;
-  color:#c4d0df;
-  font-size:10px;
-  letter-spacing:4px;
-}
-.auth-card{
-  background:linear-gradient(145deg,#202d43ee,#151e30f5);
-  border:1px solid #d8b66b88;
-  border-radius:22px;
-  padding:25px;
-  box-shadow:0 18px 60px #0008,inset 0 1px #ffffff12;
-}
-.auth-tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  padding:5px;
-  background:#101725;
-  border-radius:12px;
-  margin-bottom:22px;
-}
-.auth-tabs button{
-  border:0;
-  border-radius:9px;
-  padding:11px;
-  color:#9ba9bd;
-  background:transparent;
-  font-weight:700;
-}
-.auth-tabs button.active{
-  color:#271b0b;
-  background:linear-gradient(135deg,var(--gold2),#c58b36);
-}
-.auth-card h2{
-  text-align:center;
-  font-size:21px;
-  margin:0 0 7px;
-  color:var(--gold2);
-}
-.auth-desc{
-  text-align:center;
-  color:#aab7c9;
-  font-size:12px;
-  margin:0 0 18px;
-}
-.auth-card label{
-  display:block;
-  color:#d8dfeb;
-  font-size:12px;
-  margin-top:12px;
-}
-.auth-card input{
-  width:100%;
-  background:#101725;
-  border:1px solid #43516a;
-  border-radius:10px;
-  padding:13px;
-  color:white;
-  margin:7px 0 0;
-  outline:none;
-}
-.auth-card input:focus{border-color:var(--gold)}
-.auth-submit{
-  width:100%;
-  border:0;
-  border-radius:11px;
-  padding:14px;
-  margin-top:20px;
-  background:linear-gradient(135deg,var(--gold2),#c58b36);
-  color:#261b0b;
-  font-weight:900;
-  font-size:15px;
-}
-.auth-submit:disabled{opacity:.5}
-.auth-message{
-  display:none;
-  padding:11px;
-  margin-top:14px;
-  border-radius:9px;
-  background:#29364b;
-  color:#e1e9f5;
-  font-size:12px;
-  line-height:1.6;
-}
-.auth-message.error{
-  display:block;
-  background:#572d39;
-  color:#ffd9df;
-}
-.auth-message.success{
-  display:block;
-  background:#214b3c;
-  color:#c9ffe7;
-}
-.auth-foot{
-  text-align:center;
-  color:#8494aa;
-  font-size:11px;
-  line-height:1.7;
-  margin-top:18px;
-}
-.hidden{display:none!important}
 
-/* 遊戲介面 */
-.app{max-width:1100px;margin:auto;padding-bottom:90px}
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:16px;
-  background:#171c29;
-  border-bottom:1px solid #30384b;
-  position:sticky;
-  top:0;
-  z-index:10;
+button, input {
+  font: inherit;
 }
-.logo{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:var(--gold);
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.logo small{
-  display:block;
-  font-size:9px;
-  color:#aeb5c5;
-  letter-spacing:3px;
+
+.hidden {
+  display: none !important;
 }
-.coins{
-  background:#292638;
-  border:1px solid #655333;
-  border-radius:30px;
-  padding:8px 13px;
-  color:var(--gold2);
-  font-weight:bold;
-  font-size:13px;
+
+/* =========================================
+   登入首頁
+========================================= */
+
+.auth-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 10%, #9d4522, transparent 48%),
+    linear-gradient(135deg, #1b0807, #42130d 48%, #150908);
+  position: relative;
+  overflow: hidden;
 }
-main{padding:16px}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:21px;margin:8px 0 16px}
-h3{font-size:16px;margin:0 0 12px}
-.sub{color:var(--muted);font-size:12px}
-.hero{
-  background:linear-gradient(120deg,#49351d,#25243b 65%,#182c3b);
-  border:1px solid #695536;
-  border-radius:18px;
-  padding:23px;
-  min-height:150px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  overflow:hidden;
-  margin-bottom:20px;
+
+.auth-screen:before,
+.auth-screen:after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid #e9bd6230;
+  border-radius: 50%;
+  pointer-events: none;
 }
-.hero strong{font-size:24px;color:var(--gold2)}
-.hero p{color:#d3c9b4;font-size:13px;line-height:1.7}
-.hero .symbol{font-size:65px}
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:22px 0 12px;
+
+.auth-screen:before {
+  top: -190px;
+  left: -130px;
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+
+.auth-screen:after {
+  bottom: -210px;
+  right: -120px;
 }
-.game-card{
-  border:1px solid #343d50;
-  border-radius:16px;
-  overflow:hidden;
-  background:var(--panel);
-  cursor:pointer;
-  transition:.15s;
+
+.auth-wrap {
+  width: 100%;
+  max-width: 430px;
+  position: relative;
+  z-index: 1;
 }
-.game-card:active{transform:scale(.98)}
-.game-art{
-  height:110px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:52px;
-  background:linear-gradient(145deg,#30374c,#202638);
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 24px;
 }
-.game-info{padding:12px}
-.game-info strong{display:block;margin-bottom:5px}
-.tag{
-  font-size:10px;
-  color:var(--gold);
-  border:1px solid #655333;
-  padding:3px 7px;
-  border-radius:20px;
+
+.auth-brand .god {
+  font-size: 68px;
+  filter: drop-shadow(0 8px 15px #0008);
 }
-.card{
-  background:var(--panel);
-  border:1px solid #30394b;
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:13px;
+
+.auth-brand h1 {
+  margin: 8px 0 5px;
+  font-size: 30px;
+  letter-spacing: 3px;
+  color: var(--gold2);
+  text-shadow: 0 0 20px #e9a83c77;
 }
-.row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+
+.auth-brand p {
+  margin: 0;
+  color: #e4c9a2;
+  font-size: 10px;
+  letter-spacing: 4px;
 }
-.btn{
-  border:0;
-  border-radius:10px;
-  padding:11px 15px;
-  font-weight:700;
-  background:linear-gradient(135deg,var(--gold2),#c58b36);
-  color:#261b0b;
+
+.auth-card {
+  background: linear-gradient(145deg, #351a12f5, #1b100df5);
+  border: 1px solid #d6a64e;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow:
+    0 20px 70px #000b,
+    inset 0 1px #ffe5a033;
 }
-.btn.secondary{
-  background:#30394d;
-  color:white;
-  border:1px solid #46516a;
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  background: #160b08;
+  border-radius: 12px;
+  margin-bottom: 22px;
 }
-.btn.danger{background:#71343d;color:white}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-input{
-  width:100%;
-  background:#111724;
-  border:1px solid #3b465d;
-  border-radius:10px;
-  padding:12px;
-  color:white;
-  margin:8px 0;
-  outline:none;
+
+.auth-tabs button {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 11px;
+  color: #c0a98d;
+  background: transparent;
+  font-weight: 700;
 }
-input:focus{border-color:var(--gold)}
-.bottom{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:20;
-  background:#171c29;
-  border-top:1px solid #343b4d;
-  display:flex;
-  justify-content:center;
+
+.auth-tabs button.active {
+  color: #351707;
+  background: linear-gradient(180deg, #fff0b0, #d99b36);
+  box-shadow: 0 3px 0 #794817;
 }
-.nav{
-  width:100%;
-  max-width:700px;
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
+
+.auth-card h2 {
+  text-align: center;
+  font-size: 21px;
+  margin: 0 0 7px;
+  color: var(--gold2);
 }
-.nav button{
-  border:0;
-  background:transparent;
-  color:#8e98ad;
-  padding:10px 2px 12px;
-  font-size:11px;
+
+.auth-desc {
+  text-align: center;
+  color: #d1b99a;
+  font-size: 12px;
+  margin: 0 0 18px;
 }
-.nav button span{
-  display:block;
-  font-size:20px;
-  margin-bottom:3px;
+
+.auth-card label {
+  display: block;
+  color: #e9d8bd;
+  font-size: 12px;
+  margin-top: 12px;
 }
-.nav button.active{color:var(--gold2)}
-.invite{
-  border:1px solid #4b5366;
-  background:#20283a;
-  border-radius:12px;
-  padding:12px;
-  margin-top:10px;
+
+.auth-card input {
+  width: 100%;
+  background: #140b08;
+  border: 1px solid #72502d;
+  border-radius: 10px;
+  padding: 13px;
+  color: white;
+  margin: 7px 0 0;
+  outline: none;
 }
-.game-table{
-  background:radial-gradient(ellipse,#23664d,#123b32 75%);
-  border:7px solid #70502b;
-  border-radius:45% / 18%;
-  padding:25px 13px;
-  margin:18px 0;
-  min-height:270px;
-  box-shadow:inset 0 0 25px #061b16,0 8px 25px #0008;
+
+.auth-card input:focus {
+  border-color: var(--gold);
 }
-.dealer{
-  text-align:center;
-  color:#ffe3a1;
-  font-weight:bold;
-  margin-bottom:22px;
+
+.auth-submit {
+  width: 100%;
+  border: 1px solid #ffe7a5;
+  border-radius: 11px;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(180deg, #fff0b0, #e7b34c 55%, #a96b20);
+  color: #351707;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 0 5px 0 #6e3d13, 0 8px 18px #0008;
 }
-.bet-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+
+.auth-submit:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #6e3d13;
 }
-.bet-zone{
-  min-height:120px;
-  border:2px solid #d8bd7b;
-  border-radius:13px;
-  background:#ffffff13;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:8px;
+
+.auth-submit:disabled {
+  opacity: .5;
 }
-.bet-zone.selected{
-  background:#e9bd6230;
-  border-color:#fff0b0;
-  box-shadow:0 0 12px #e9bd6266;
+
+.auth-message {
+  display: none;
+  padding: 11px;
+  margin-top: 14px;
+  border-radius: 9px;
+  background: #29364b;
+  color: #e1e9f5;
+  font-size: 12px;
+  line-height: 1.6;
 }
-.bet-zone strong{font-size:13px}
-.bet-zone .amount{
-  font-size:12px;
-  color:#ffe3a1;
-  margin-top:8px;
+
+.auth-message.error {
+  display: block;
+  background: #572d39;
+  color: #ffd9df;
 }
-.bet-zone .players{
-  font-size:10px;
-  color:#d7e9df;
-  margin-top:4px;
+
+.auth-message.success {
+  display: block;
+  background: #214b3c;
+  color: #c9ffe7;
 }
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.chip{
-  border:1px solid #d5b56e;
-  background:#383044;
-  color:#ffe1a0;
-  border-radius:30px;
-  padding:9px 13px;
+
+.auth-foot {
+  text-align: center;
+  color: #c0a98d;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 18px;
 }
-.chip.active{background:#e9bd62;color:#20180d}
-.notice{
-  padding:12px;
-  border-radius:10px;
-  background:#283348;
-  color:#cbd5e5;
-  font-size:12px;
-  line-height:1.7;
+
+/* =========================================
+   遊戲主介面
+========================================= */
+
+#gameApp {
+  min-height: 100vh;
 }
-.stat-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+
+.app {
+  max-width: 1450px;
+  margin: auto;
+  padding-bottom: 100px;
 }
-.stat{
-  background:#252d40;
-  border-radius:12px;
-  padding:14px;
+
+/* 頂部標題列 */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(100deg, #180b08, #482116, #180b08);
+  border-bottom: 1px solid #c99a3d;
+  box-shadow: 0 5px 20px #0009;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.stat b{
-  display:block;
-  color:var(--gold2);
-  font-size:20px;
-  margin-top:7px;
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffdc85;
+  text-shadow: 0 0 12px #e9bd6266;
 }
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:25px 10px;
-  font-size:13px;
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  color: #d2b58a;
+  letter-spacing: 3px;
 }
-footer{
-  text-align:center;
-  color:#657087;
-  font-size:10px;
-  padding:20px;
+
+.coins {
+  background: linear-gradient(180deg, #75501f, #35200e 60%, #211108);
+  border: 1px solid #f1c76c;
+  border-radius: 30px;
+  padding: 9px 16px;
+  color: #ffe5a0;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow:
+    0 3px 0 #160b05,
+    inset 0 1px 0 #fff5c7aa,
+    0 0 12px #e9bd6233;
 }
-@media(min-width:650px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .game-art{height:145px}
-  main{padding:24px}
+
+/* 主要內容 */
+
+main {
+  padding: 20px;
 }
-@media(orientation:landscape) and (max-height:500px){
-  .auth-screen{padding:12px}
-  .auth-wrap{max-width:700px}
-  .auth-brand{margin-bottom:8px}
-  .auth-brand .god{font-size:42px}
-  .auth-brand h1{font-size:23px}
-  .auth-card{padding:16px}
-  .auth-card label{margin-top:7px}
-  .auth-card input{padding:9px}
-  .auth-submit{margin-top:12px;padding:11px}
+
+.page {
+  display: none;
 }
-/* ==================================
-   財神歡樂城｜大廳圖片背景
-================================== */
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 8px 0 16px;
+  color: #ffe2a0;
+  text-shadow: 0 2px 8px #0009;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: #ffe2a0;
+}
+
+.sub {
+  color: #d0b99a;
+  font-size: 12px;
+}
+
+/* =========================================
+   大廳背景圖片
+========================================= */
 
 #home {
+  position: relative;
+  isolation: isolate;
   background-image:
     linear-gradient(
-      rgba(15, 5, 12, 0.12),
-      rgba(15, 5, 12, 0.25)
+      rgba(15, 5, 12, 0.08),
+      rgba(15, 5, 12, 0.38)
     ),
     url("./81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png");
-
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
   background-color: #180b12;
-  min-height: 100%;
+  min-height: calc(100vh - 80px);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
-/* 手機橫向背景 */
+/* =========================================
+   大廳歡迎區
+========================================= */
+
+.hero {
+  position: relative;
+  min-height: 210px;
+  border: 1px solid #e2b65c;
+  border-radius: 18px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 25px;
+  background: linear-gradient(
+    110deg,
+    rgba(35, 12, 8, .88),
+    rgba(70, 28, 13, .55),
+    rgba(25, 10, 8, .72)
+  );
+  box-shadow:
+    0 10px 30px #0009,
+    inset 0 1px 0 #ffe5a055;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #e5b95766;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.hero strong {
+  font-size: clamp(21px, 3vw, 30px);
+  color: #ffe5a0;
+  text-shadow: 0 3px 12px #000;
+}
+
+.hero p {
+  color: #f4ddbd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.hero .symbol {
+  font-size: clamp(60px, 10vw, 100px);
+  filter: drop-shadow(0 8px 18px #000b);
+}
+
+/* =========================================
+   立體金色主按鈕
+========================================= */
+
+.btn {
+  position: relative;
+  border: 1px solid #ffe7a5;
+  border-radius: 11px;
+  padding: 12px 18px;
+  font-weight: 900;
+  color: #351707;
+  background: linear-gradient(
+    180deg,
+    #fff2bd 0%,
+    #edc15d 45%,
+    #bd7d27 100%
+  );
+  box-shadow:
+    0 4px 0 #704014,
+    0 7px 15px #0008,
+    inset 0 1px 0 #ffffffcc;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #704014,
+    inset 0 2px 5px #0004;
+  filter: brightness(.95);
+}
+
+.btn.secondary {
+  color: #ffe6a5;
+  border: 1px solid #c99a48;
+  background: linear-gradient(180deg, #604022, #32190e);
+  box-shadow:
+    0 4px 0 #160b05,
+    0 7px 13px #0008,
+    inset 0 1px 0 #ffffff25;
+}
+
+.btn.danger {
+  color: white;
+  border: 1px solid #e68a77;
+  background: linear-gradient(180deg, #a74436, #591a18);
+  box-shadow: 0 4px 0 #35100e, 0 7px 13px #0008;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   區塊標題
+========================================= */
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 14px;
+}
+
+.section-title h2 {
+  margin: 0;
+}
+
+.tag {
+  font-size: 10px;
+  color: #ffe1a0;
+  border: 1px solid #c99a48;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #57361b, #29150c);
+}
+
+/* =========================================
+   遊戲入口立體卡片
+========================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  position: relative;
+  border: 1px solid #d6a64e;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(145deg, #422316, #1c100c);
+  box-shadow:
+    0 6px 0 #170b06,
+    0 10px 20px #0009,
+    inset 0 1px 0 #fff3;
+  transition: transform .18s, box-shadow .18s;
+}
+
+.game-card:active {
+  transform: translateY(4px) scale(.985);
+  box-shadow:
+    0 2px 0 #170b06,
+    0 5px 10px #0008;
+}
+
+.game-art {
+  position: relative;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  overflow: hidden;
+  border-bottom: 1px solid #c99a48;
+  text-shadow: 0 8px 18px #000b;
+}
+
+.game-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(0,0,0,.55)
+  );
+  pointer-events: none;
+}
+
+.game-art.niu {
+  background: radial-gradient(circle at 50% 40%, #a63c28, #3d100c 78%);
+}
+
+.game-art.baccarat {
+  background: radial-gradient(circle at 50% 40%, #258051, #09281d 78%);
+}
+
+.game-art.push {
+  background: radial-gradient(circle at 50% 40%, #a66a2c, #38190d 78%);
+}
+
+.game-art.three {
+  background: radial-gradient(circle at 50% 40%, #b94e2a, #45120c 78%);
+}
+
+.game-info {
+  padding: 14px;
+  background: linear-gradient(145deg, #3b2115, #1e110c);
+}
+
+.game-info strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffe4a0;
+  font-size: 17px;
+  text-shadow: 0 2px 5px #000;
+}
+
+.game-info .sub {
+  color: #d5b993;
+  line-height: 1.6;
+}
+
+/* =========================================
+   一般資訊卡片
+========================================= */
+
+.card {
+  background: linear-gradient(145deg, #392116, #1e110c);
+  border: 1px solid #936936;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow:
+    0 6px 16px #0006,
+    inset 0 1px 0 #fff2;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  background: #140b08;
+  border: 1px solid #72502d;
+  border-radius: 10px;
+  padding: 12px;
+  color: white;
+  margin: 8px 0;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--gold);
+}
+
+.invite {
+  border: 1px solid #98713e;
+  background: #2a180f;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   底部五大功能立體導覽按鈕
+========================================= */
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: linear-gradient(
+    180deg,
+    #4b2a17,
+    #25130c 45%,
+    #120906
+  );
+  border-top: 1px solid #e0b452;
+  box-shadow:
+    0 -5px 20px #000b,
+    inset 0 1px 0 #ffe5a044;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 8px 7px;
+}
+
+.nav button {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: linear-gradient(
+    180deg,
+    rgba(104, 64, 29, .45),
+    rgba(30, 15, 9, .5)
+  );
+  color: #c8ad83;
+  padding: 8px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 #ffffff12;
+  transition: .15s;
+}
+
+.nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 2px 3px #0008);
+}
+
+.nav button.active {
+  color: #fff0b5;
+  border-color: #e4b653;
+  background: linear-gradient(
+    180deg,
+    #95642b,
+    #573315 55%,
+    #32190d
+  );
+  box-shadow:
+    0 3px 0 #170b06,
+    0 0 12px #e9bd6255,
+    inset 0 1px 0 #fff8;
+  text-shadow: 0 0 8px #ffdf91;
+}
+
+.nav button:active {
+  transform: translateY(2px);
+}
+
+/* =========================================
+   遊戲桌面
+========================================= */
+
+.game-table {
+  background: radial-gradient(ellipse, #26724d, #0d3828 75%);
+  border: 8px solid #a67537;
+  border-radius: 45% / 18%;
+  padding: 25px 13px;
+  margin: 18px 0;
+  min-height: 270px;
+  box-shadow:
+    inset 0 0 30px #061b16,
+    0 8px 25px #0009,
+    inset 0 0 0 3px #e4bc6b55;
+}
+
+.dealer {
+  text-align: center;
+  color: #ffe3a1;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.bet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.bet-zone {
+  min-height: 120px;
+  border: 2px solid #d8bd7b;
+  border-radius: 13px;
+  background: #ffffff13;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+
+.bet-zone.selected {
+  background: #e9bd6240;
+  border-color: #fff0b0;
+  box-shadow: 0 0 12px #e9bd6266;
+}
+
+.bet-zone strong {
+  font-size: 13px;
+}
+
+.bet-zone .amount {
+  font-size: 12px;
+  color: #ffe3a1;
+  margin-top: 8px;
+}
+
+.bet-zone .players {
+  font-size: 10px;
+  color: #d7e9df;
+  margin-top: 4px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.chip {
+  border: 1px solid #d5b56e;
+  background: linear-gradient(180deg, #50331d, #24140c);
+  color: #ffe1a0;
+  border-radius: 30px;
+  padding: 9px 13px;
+  box-shadow: 0 3px 0 #160b05;
+}
+
+.chip.active {
+  background: linear-gradient(180deg, #fff0b0, #d99b36);
+  color: #20180d;
+  box-shadow: 0 2px 0 #754313;
+}
+
+/* =========================================
+   提示、統計與空白狀態
+========================================= */
+
+.notice {
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #49301e, #25150d);
+  border: 1px solid #8a6237;
+  color: #f0d9b7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: linear-gradient(145deg, #43291a, #24150e);
+  border: 1px solid #806039;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.stat b {
+  display: block;
+  color: #ffe0a0;
+  font-size: 20px;
+  margin-top: 7px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px 10px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #a88c6a;
+  font-size: 10px;
+  padding: 20px;
+}
+
+/* =========================================
+   電腦版
+========================================= */
+
+@media (min-width: 760px) {
+  main {
+    padding: 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .game-art {
+    height: 190px;
+  }
+
+  .hero {
+    min-height: 240px;
+    padding: 35px;
+  }
+}
+
+/* =========================================
+   手機版
+========================================= */
+
+@media (max-width: 650px) {
+  main {
+    padding: 12px;
+  }
+
+  #home {
+    min-height: calc(100dvh - 75px);
+  }
+
+  .hero {
+    min-height: 165px;
+    padding: 17px;
+  }
+
+  .hero .symbol {
+    font-size: 58px;
+  }
+
+  .game-art {
+    height: 115px;
+  }
+
+  .game-info {
+    padding: 11px;
+  }
+
+  .game-info strong {
+    font-size: 15px;
+  }
+
+  .nav button {
+    font-size: 10px;
+  }
+}
+
+/* 手機橫向 */
 @media (orientation: landscape) {
   #home {
     background-position: center top;
@@ -485,296 +906,51 @@ footer{
   }
 }
 
-/* 手機直向背景 */
+/* 手機直向 */
 @media (orientation: portrait) {
   #home {
     background-position: center center;
     background-size: cover;
   }
 }
-/* ==================================
-   財神歡樂城 - 正式視覺改造
-   喜氣紅金 + 黑金中式風格
-================================== */
 
-:root{
-  --bg:#100908;
-  --panel:#21130f;
-  --panel2:#382017;
-  --gold:#e9b84f;
-  --gold2:#ffe5a0;
-  --muted:#c0a98d;
-  --green:#38c98a;
-  --red:#e84d43;
-}
-
-body{
-  background:
-    radial-gradient(ellipse at 50% 0%,#63301c 0%,transparent 48%),
-    linear-gradient(145deg,#100908,#1b0e0a 55%,#100908);
-  color:#fff4dc;
-}
-
-.auth-screen{
-  background:
-    radial-gradient(ellipse at 50% 10%,#9d4522 0%,transparent 48%),
-    radial-gradient(ellipse at 10% 90%,#78320e 0%,transparent 45%),
-    linear-gradient(135deg,#1b0807,#42130d 48%,#150908);
-}
-
-.auth-card{
-  background:linear-gradient(145deg,#351a12f5,#1b100df5);
-  border:1px solid #d6a64e;
-  box-shadow:0 20px 70px #000b,
-    inset 0 1px #ffe5a033;
-}
-
-.auth-brand h1{
-  color:#ffe1a0;
-  text-shadow:0 0 20px #e9a83c77;
-}
-
-header{
-  background:linear-gradient(100deg,#1a0c09,#35180f,#1a0c09);
-  border-bottom:1px solid #a97832;
-  box-shadow:0 5px 20px #0008;
-}
-
-.logo{
-  color:#ffdc85;
-  text-shadow:0 0 12px #e9bd6244;
-}
-
-.coins{
-  background:linear-gradient(135deg,#493019,#21140d);
-  border:1px solid #d7a94d;
-  color:#ffe5a0;
-  box-shadow:inset 0 1px #ffffff22;
-}
-
-.hero{
-  position:relative;
-  min-height:210px;
-  border:1px solid #d4a64e;
-  border-radius:20px;
-  background:
-    radial-gradient(circle at 80% 50%,#9c4b20 0%,transparent 35%),
-    linear-gradient(115deg,#681c12,#32130e 55%,#17100d);
-  box-shadow:0 12px 35px #0008,
-    inset 0 1px #ffe5a044;
-  padding:25px;
-}
-
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:8px;
-  border:1px solid #d9a64c55;
-  border-radius:14px;
-  pointer-events:none;
-}
-
-.hero strong{
-  color:#ffe4a0;
-  font-size:clamp(20px,3vw,30px);
-  text-shadow:0 3px 12px #0009;
-}
-
-.hero p{
-  color:#f2d6ad;
-}
-
-.hero .symbol{
-  font-size:clamp(65px,10vw,105px);
-  filter:drop-shadow(0 8px 18px #000b);
-}
-
-.btn{
-  background:linear-gradient(135deg,#fff0b0,#e7b34c 48%,#a96b20);
-  color:#351707;
-  border:1px solid #ffe4a0;
-  box-shadow:0 4px 12px #0006,inset 0 1px #fff9;
-}
-
-.btn.secondary{
-  background:linear-gradient(135deg,#493023,#251710);
-  color:#ffe2a0;
-  border:1px solid #98713e;
-}
-
-.card{
-  background:linear-gradient(145deg,#2b1912,#1b110e);
-  border:1px solid #805b32;
-  box-shadow:0 6px 18px #0004;
-}
-
-.section-title h2,
-h2{
-  color:#ffe0a0;
-}
-
-.tag{
-  color:#ffe1a0;
-  border-color:#a77b3b;
-  background:#3b2617;
-}
-
-.game-card{
-  background:linear-gradient(145deg,#321d14,#1a100d);
-  border:1px solid #a67b40;
-  box-shadow:0 8px 20px #0006;
-  transition:transform .18s,border-color .18s;
-}
-
-.game-card:active{
-  transform:scale(.97);
-}
-
-.game-card:hover{
-  border-color:#ffe0a0;
-}
-
-.game-art{
-  position:relative;
-  height:145px;
-  font-size:65px;
-  overflow:hidden;
-  border-bottom:1px solid #a67b40;
-  text-shadow:0 8px 18px #000b;
-}
-
-.game-art:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,transparent 55%,#0008);
-  pointer-events:none;
-}
-
-.game-art.niu{
-  background:
-    radial-gradient(circle at 50% 45%,#9b2920,#46120f 70%);
-}
-
-.game-art.baccarat{
-  background:
-    radial-gradient(circle at 50% 45%,#267b4e,#092b20 75%);
-}
-
-.game-art.push{
-  background:
-    radial-gradient(circle at 50% 45%,#9d6428,#3b1d10 75%);
-}
-
-.game-art.three{
-  background:
-    radial-gradient(circle at 50% 45%,#b44b24,#47120e 75%);
-}
-
-.game-info{
-  background:linear-gradient(145deg,#321d14,#21130f);
-}
-
-.game-info strong{
-  color:#ffe4a0;
-  font-size:16px;
-}
-
-.bottom{
-  background:linear-gradient(90deg,#180b08,#35180f,#180b08);
-  border-top:1px solid #a77b3b;
-  box-shadow:0 -5px 20px #0008;
-}
-
-.nav button.active{
-  color:#ffe4a0;
-}
-
-.nav button{
-  color:#c0a98d;
-}
-
-.game-table{
-  background:
-    radial-gradient(ellipse,#24744c,#0d3828 75%);
-  border:8px solid #a67537;
-  box-shadow:inset 0 0 30px #061b16,
-    0 8px 25px #0009,
-    inset 0 0 0 3px #e4bc6b55;
-}
-
-.bet-zone{
-  background:#ffffff0c;
-  border-color:#e2c27a;
-}
-
-.bet-zone.selected{
-  background:#e9bd6240;
-  border-color:#fff0b0;
-}
-
-.stat{
-  background:linear-gradient(145deg,#382319,#21140f);
-  border:1px solid #72502d;
-}
-
-.stat b{
-  color:#ffe0a0;
-}
-
-.notice{
-  background:#38251a;
-  border:1px solid #76502e;
-  color:#f0d9b7;
-}
-
-/* 桌面及橫屏優先 */
-.app{
-  max-width:1450px;
-}
-
-@media(min-width:760px){
-  .grid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:18px;
+/* 登入頁橫向小螢幕 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .auth-screen {
+    padding: 12px;
   }
 
-  .game-art{
-    height:190px;
+  .auth-wrap {
+    max-width: 700px;
   }
 
-  .hero{
-    min-height:240px;
-    padding:35px;
-  }
-}
-
-@media(orientation:landscape) and (min-height:501px){
-  main{
-    padding:22px 30px;
+  .auth-brand {
+    margin-bottom: 8px;
   }
 
-  .hero{
-    min-height:190px;
+  .auth-brand .god {
+    font-size: 42px;
   }
 
-  .bottom .nav{
-    max-width:900px;
-  }
-}
-
-@media(max-width:650px){
-  .hero{
-    min-height:160px;
-    padding:17px;
+  .auth-brand h1 {
+    font-size: 23px;
   }
 
-  .hero .symbol{
-    font-size:58px;
+  .auth-card {
+    padding: 16px;
   }
 
-  .game-art{
-    height:115px;
+  .auth-card label {
+    margin-top: 7px;
+  }
+
+  .auth-card input {
+    padding: 9px;
+  }
+
+  .auth-submit {
+    margin-top: 12px;
+    padding: 11px;
   }
 }
 
