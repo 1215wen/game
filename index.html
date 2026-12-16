@@ -775,6 +775,93 @@ function setAuthMode(mode){
 }
 
 /* ==================================
+   讀取 Supabase 正式玩家資料
+================================== */
+
+async function loadPlayerData(){
+
+  if(!currentUser || !supabaseClient) return;
+
+  walletLoaded = false;
+
+  setConnectionStatus("正在讀取玩家資料與錢包...");
+
+  document.getElementById("profilePlayerId").textContent = "讀取中...";
+  document.getElementById("profileRole").textContent = "讀取中...";
+
+  try{
+
+    // 讀取玩家基本資料
+    const {data:profile,error:profileError} =
+      await supabaseClient
+        .from("profiles")
+        .select("player_id,display_name,platform_role")
+        .eq("id",currentUser.id)
+        .maybeSingle();
+
+    if(profileError) throw profileError;
+
+    if(!profile){
+      throw new Error("找不到玩家資料，請檢查 profiles 資料表。");
+    }
+
+    playerProfile = profile;
+
+    // 讀取正式錢包
+    const {data:wallet,error:walletError} =
+      await supabaseClient
+        .from("wallets")
+        .select("balance")
+        .eq("user_id",currentUser.id)
+        .maybeSingle();
+
+    if(walletError) throw walletError;
+
+    if(!wallet){
+      throw new Error("找不到玩家錢包資料，請檢查 wallets 資料表。");
+    }
+
+    // 使用資料庫真實餘額
+    coins = Number(wallet.balance);
+
+    if(!Number.isSafeInteger(coins) || coins < 0){
+      throw new Error("錢包餘額資料格式異常。");
+    }
+
+    walletLoaded = true;
+
+    document.getElementById("profilePlayerId").textContent =
+      profile.player_id || "--";
+
+    document.getElementById("profileRole").textContent =
+      profile.platform_role || "member";
+
+    document.getElementById("profileName").textContent =
+      "👤 "+(profile.display_name || "會員");
+
+    setConnectionStatus("玩家資料及正式錢包讀取成功。");
+
+    updateCoins();
+
+  }catch(error){
+
+    console.error("讀取玩家資料失敗：",error);
+
+    walletLoaded = false;
+    coins = 0;
+
+    document.getElementById("profilePlayerId").textContent = "--";
+    document.getElementById("profileRole").textContent = "--";
+
+    setConnectionStatus("資料讀取失敗："+error.message);
+
+    updateCoins();
+
+  }
+
+}
+
+/* ==================================
    登入狀態與畫面
 ================================== */
 
