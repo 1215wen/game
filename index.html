@@ -2082,6 +2082,7 @@ async function initializeAuth(){
    登出
 ================================== */
 
+
 async function logout(){
 
   if(!supabaseClient){
@@ -2089,14 +2090,27 @@ async function logout(){
     return;
   }
 
-  const confirmed = confirm("確定要登出財神歡樂城嗎？");
+  const confirmed = confirm("確定要返回登入畫面嗎？");
   if(!confirmed) return;
 
   try{
 
-    const {error} = await supabaseClient.auth.signOut();
+    const {data, error} =
+      await supabaseClient.auth.getUser();
 
     if(error) throw error;
+
+    // 遊客：保留原本匿名帳號與登入 Session
+    if(data.user && data.user.is_anonymous){
+      returnToLogin();
+      return;
+    }
+
+    // 一般帳號：維持原本登出方式
+    const {error: signOutError} =
+      await supabaseClient.auth.signOut();
+
+    if(signOutError) throw signOutError;
 
     returnToLogin();
 
@@ -2107,6 +2121,7 @@ async function logout(){
   }
 
 }
+
 
 /* ==================================
    遊戲資料
