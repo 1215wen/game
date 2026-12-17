@@ -1723,6 +1723,7 @@ function openPhoneLogin(){
    財神歡樂城｜Supabase 遊客登入
 ================================== */
 
+
 async function guestLogin(button){
 
   if(!supabaseReady || !supabaseClient){
@@ -1734,6 +1735,29 @@ async function guestLogin(button){
 
   try{
 
+    // 先檢查目前是否保留原本的登入狀態
+    const {data: sessionData, error: sessionError} =
+      await supabaseClient.auth.getSession();
+
+    if(sessionError) throw sessionError;
+
+    // 已有匿名帳號：直接恢復，不建立新帳號
+    if(
+      sessionData.session &&
+      sessionData.session.user &&
+      sessionData.session.user.is_anonymous
+    ){
+
+      console.log(
+        "恢復原遊客帳號：",
+        sessionData.session.user.id
+      );
+
+      // 由登入狀態監聽器進入大廳
+      return;
+    }
+
+    // 沒有原本的匿名 Session，才建立新遊客帳號
     const {data,error} =
       await supabaseClient.auth.signInAnonymously({
         options:{
@@ -1751,8 +1775,6 @@ async function guestLogin(button){
 
     console.log("遊客登入成功：",data.user.id);
 
-    // 成功後由 Supabase 登入狀態監聽器進入大廳
-
   }catch(error){
 
     console.error("遊客登入失敗：",error);
@@ -1766,6 +1788,7 @@ async function guestLogin(button){
   }
 
 }
+
 
 /* ==================================
    財神歡樂城｜LINE 正式登入
