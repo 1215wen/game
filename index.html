@@ -66,8 +66,8 @@ button {
 
   box-sizing: border-box;
   display: flex;
-  align-items: stretch;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
 
   padding: 24px;
 
@@ -1351,6 +1351,7 @@ body {
 
 #authScreen .auth-wrap {
   width: 100%;
+  max-width: none;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1645,10 +1646,13 @@ body {
 
 /* 按鈕圖片：放大顯示 */
 #authScreen .auth-method img {
-  width: 100%;
-  height: 100%;
+  width: 140%;
+  height: 140%;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 /* 按下效果 */
