@@ -1356,7 +1356,7 @@ body {
 
       <!-- 遊客 -->
       <button class="auth-method" type="button"
-        onclick="alert('遊客登入功能尚待設定')">
+        onclick="guestLogin(this)">
         <img src="./IMG_2877_Guest.png" alt="遊客登入">
       </button>
 
@@ -1719,6 +1719,53 @@ function clearAuthMessage(){
 function openPhoneLogin(){
   alert("手機號碼登入功能尚待設定。");
 }
+/* ==================================
+   財神歡樂城｜Supabase 遊客登入
+================================== */
+
+async function guestLogin(button){
+
+  if(!supabaseReady || !supabaseClient){
+    alert("系統尚未連線，請稍後再試。");
+    return;
+  }
+
+  if(button) button.disabled = true;
+
+  try{
+
+    const {data,error} =
+      await supabaseClient.auth.signInAnonymously({
+        options:{
+          data:{
+            display_name:"遊客"
+          }
+        }
+      });
+
+    if(error) throw error;
+
+    if(!data || !data.user){
+      throw new Error("未能建立遊客帳號。");
+    }
+
+    console.log("遊客登入成功：",data.user.id);
+
+    // 成功後由 Supabase 登入狀態監聽器進入大廳
+
+  }catch(error){
+
+    console.error("遊客登入失敗：",error);
+
+    alert("遊客登入失敗："+error.message);
+
+  }finally{
+
+    if(button) button.disabled = false;
+
+  }
+
+}
 
 /* ==================================
    讀取 Supabase 正式玩家資料
@@ -1901,11 +1948,15 @@ async function initializeAuth(){
   // 監聽登入狀態變化
   supabaseClient.auth.onAuthStateChange((event,session)=>{
 
-    if(session && session.user){
-      enterGame(session.user);
-    }else if(event === "SIGNED_OUT"){
-      returnToLogin();
-    }
+    queueMicrotask(()=>{
+
+      if(session && session.user){
+        enterGame(session.user);
+      }else if(event === "SIGNED_OUT"){
+        returnToLogin();
+      }
+
+    });
 
   });
 
