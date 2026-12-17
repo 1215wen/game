@@ -1771,41 +1771,54 @@ async function guestLogin(button){
    財神歡樂城｜LINE 正式登入
 ================================== */
 
-async function lineLogin(button) {
 
-  if (!supabaseClient) {
+function lineLogin(button) {
+  if (!supabaseReady || !supabaseClient) {
     alert("系統尚未連線，請稍後再試。");
     return;
   }
 
   if (button) button.disabled = true;
 
-  try {
+  window.location.href =
+    "https://sxlaqmijiqfiotwcikqn.supabase.co/functions/v1/line-auth?action=start";
+}
 
-    const { data, error } =
-      await supabaseClient.auth.signInWithOAuth({
+/* LINE 登入成功後，完成 Supabase 驗證 */
 
-        provider: "custom:line-login",
+async function completeLineLogin() {
+  const params = new URLSearchParams(
+    window.location.hash.slice(1)
+  );
 
-        options: {
-          redirectTo: "https://1215wen.github.io/game/"
-        }
+  const tokenHash = params.get("line_token_hash");
 
-      });
+  if (!tokenHash) return false;
 
-    if (error) throw error;
+  // 先清除網址中的一次性登入憑證
+  window.history.replaceState(
+    null,
+    document.title,
+    window.location.pathname + window.location.search
+  );
 
-  } catch (error) {
+  const { data, error } =
+    await supabaseClient.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: "magiclink"
+    });
 
-    console.error("LINE 登入失敗：", error);
+  if (error) throw error;
 
-    alert("LINE 登入失敗：" + error.message);
-
-    if (button) button.disabled = false;
-
+  if (!data.session || !data.user) {
+    throw new Error("LINE 登入驗證未能建立登入狀態。");
   }
 
+  console.log("LINE 登入驗證成功：", data.user.id);
+
+  return true;
 }
+
 
 
 /* ==================================
@@ -2034,7 +2047,8 @@ async function initializeAuth(){
   }
 
   try{
-
+    // 如果是 LINE 登入回跳，先完成驗證
+    await completeLineLogin();
     // 先註冊監聽器，再讀取目前登入狀態
     const {data,error} =
       await supabaseClient.auth.getSession();
