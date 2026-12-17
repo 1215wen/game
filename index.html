@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -55,29 +54,23 @@ button {
    登入首頁
 ========================================= */
 
-/* 財神歡樂城｜登入首頁全螢幕背景 */
 .auth-screen {
   position: fixed;
   inset: 0;
-
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 24px;
-
-  background-image: url("https://1215wen.github.io/game/81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png") !important;
-  background-size: 100% 100% !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-
+  background-image: url("https://1215wen.github.io/game/81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
-  z-index: 1;
+  z-index: 999;
 }
 
 .auth-screen:before,
@@ -101,152 +94,55 @@ button {
   right: -120px;
 }
 
-.auth-wrap {
+/* 登入按鈕容器 */
+
+#authScreen .auth-wrap {
   width: 100%;
-  max-width: 430px;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 20px 20px;
+  box-sizing: border-box;
   position: relative;
   z-index: 1;
 }
 
-.auth-brand {
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-.auth-brand .god {
-  font-size: 68px;
-  filter: drop-shadow(0 8px 15px #0008);
-}
-
-.auth-brand h1 {
-  margin: 8px 0 5px;
-  font-size: 30px;
-  letter-spacing: 3px;
-  color: var(--gold2);
-  text-shadow: 0 0 20px #e9a83c77;
-}
-
-.auth-brand p {
-  margin: 0;
-  color: #e4c9a2;
-  font-size: 10px;
-  letter-spacing: 4px;
-}
-
-.auth-card {
-  background: linear-gradient(145deg, #351a12f5, #1b100df5);
-  border: 1px solid #d6a64e;
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow:
-    0 20px 70px #000b,
-    inset 0 1px #ffe5a033;
-}
-
-.auth-tabs {
+#authScreen .auth-methods {
+  width: min(900px, 100%);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 5px;
-  background: #160b08;
-  border-radius: 12px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
 }
 
-.auth-tabs button {
-  border: 1px solid transparent;
-  border-radius: 9px;
-  padding: 11px;
-  color: #c0a98d;
+#authScreen .auth-method {
+  width: 100%;
+  height: clamp(100px, 23vh, 160px);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
   background: transparent;
-  font-weight: 700;
+  cursor: pointer;
+  overflow: visible;
 }
 
-.auth-tabs button.active {
-  color: #351707;
-  background: linear-gradient(180deg, #fff0b0, #d99b36);
-  box-shadow: 0 3px 0 #794817;
-}
-
-.auth-card h2 {
-  text-align: center;
-  font-size: 21px;
-  margin: 0 0 7px;
-  color: var(--gold2);
-}
-
-.auth-desc {
-  text-align: center;
-  color: #d1b99a;
-  font-size: 12px;
-  margin: 0 0 18px;
-}
-
-.auth-card label {
-  display: block;
-  color: #e9d8bd;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.auth-card input {
+#authScreen .auth-method img {
   width: 100%;
-  background: #140b08;
-  border: 1px solid #72502d;
-  border-radius: 10px;
-  padding: 13px;
-  color: white;
-  margin: 7px 0 0;
-  outline: none;
-}
-
-.auth-card input:focus {
-  border-color: var(--gold);
-}
-
-.auth-submit {
-  width: 100%;
-  border: 1px solid #ffe7a5;
-  border-radius: 11px;
-  padding: 14px;
-  margin-top: 20px;
-  background: linear-gradient(180deg, #fff0b0, #e7b34c 55%, #a96b20);
-  color: #351707;
-  font-weight: 900;
-  font-size: 15px;
-  box-shadow: 0 5px 0 #6e3d13, 0 8px 18px #0008;
-}
-
-.auth-submit:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #6e3d13;
-}
-
-.auth-submit:disabled {
-  opacity: .5;
-}
-
-.auth-message {
-  display: none;
-  padding: 11px;
-  margin-top: 14px;
-  border-radius: 9px;
-  background: #29364b;
-  color: #e1e9f5;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.auth-message.error {
+  height: 100%;
+  object-fit: contain;
   display: block;
-  background: #572d39;
-  color: #ffd9df;
 }
 
-.auth-message.success {
-  display: block;
-  background: #214b3c;
-  color: #c9ffe7;
+#authScreen .auth-method:active {
+  transform: scale(0.97);
+  filter: brightness(1.2);
 }
 
 /* =========================================
@@ -626,7 +522,7 @@ input:focus {
 }
 
 /* =========================================
-   底部五大功能立體導覽按鈕
+   底部功能導覽按鈕
 ========================================= */
 
 .bottom {
@@ -902,6 +798,7 @@ footer {
 }
 
 /* 手機橫向 */
+
 @media (orientation: landscape) {
   #home {
     background-position: center top;
@@ -910,6 +807,7 @@ footer {
 }
 
 /* 手機直向 */
+
 @media (orientation: portrait) {
   #home {
     background-position: center center;
@@ -917,53 +815,10 @@ footer {
   }
 }
 
-/* 登入頁橫向小螢幕 */
-@media (orientation: landscape) and (max-height: 500px) {
-  .auth-screen {
-    padding: 12px;
-  }
-
-  .auth-wrap {
-    max-width: 700px;
-  }
-
-  .auth-brand {
-    margin-bottom: 8px;
-  }
-
-  .auth-brand .god {
-    font-size: 42px;
-  }
-
-  .auth-brand h1 {
-    font-size: 23px;
-  }
-
-  .auth-card {
-    padding: 16px;
-  }
-
-  .auth-card label {
-    margin-top: 7px;
-  }
-
-  .auth-card input {
-    padding: 9px;
-  }
-
-  .auth-submit {
-    margin-top: 12px;
-    padding: 11px;
-  }
-}
-
-
 /* =========================================
-   財神歡樂城｜橫屏布局修正版
-   修正高度、比例、底部導覽列及內容裁切
+   全站固定橫屏布局
 ========================================= */
 
-/* 固定整個遊戲視窗 */
 html,
 body {
   width: 100%;
@@ -979,7 +834,8 @@ body {
   inset: 0;
 }
 
-/* 登入畫面：固定全螢幕，不允許滑動 */
+/* 登入畫面固定全螢幕 */
+
 #authScreen {
   position: fixed;
   inset: 0;
@@ -995,7 +851,8 @@ body {
   overscroll-behavior: none;
 }
 
-/* 遊戲主容器：header、main、bottom 正確排列 */
+/* 遊戲主容器 */
+
 #gameApp {
   position: fixed;
   inset: 0;
@@ -1013,6 +870,7 @@ body {
 }
 
 /* app 只負責上方和中間內容 */
+
 #gameApp .app {
   display: flex;
   flex-direction: column;
@@ -1027,6 +885,7 @@ body {
 }
 
 /* 頂部 */
+
 #gameApp header.topbar {
   position: relative;
   top: auto;
@@ -1067,6 +926,7 @@ body {
 }
 
 /* 中間內容區 */
+
 #gameApp main {
   flex: 1 1 auto;
   width: 100%;
@@ -1077,6 +937,7 @@ body {
 }
 
 /* 頁面 */
+
 #gameApp .page {
   display: none;
   width: 100%;
@@ -1091,6 +952,7 @@ body {
 }
 
 /* 大廳 */
+
 #gameApp #home {
   height: 100%;
   min-height: 0;
@@ -1102,6 +964,7 @@ body {
 }
 
 /* 左右布局 */
+
 #gameApp .lobby-layout {
   width: 100%;
   height: 100%;
@@ -1112,6 +975,7 @@ body {
 }
 
 /* 左側遊戲區 */
+
 #gameApp .lobby-games {
   min-width: 0;
   min-height: 0;
@@ -1136,6 +1000,7 @@ body {
 }
 
 /* 遊戲卡片只允許左右滑動 */
+
 #gameApp .game-scroll {
   flex: 1 1 auto;
   min-width: 0;
@@ -1185,6 +1050,7 @@ body {
 }
 
 /* 右側俱樂部 */
+
 #gameApp .lobby-club {
   min-width: 0;
   min-height: 0;
@@ -1205,7 +1071,8 @@ body {
   font-size: 11px;
 }
 
-/* 底部導覽列：作為 gameApp 的正常區塊 */
+/* 底部導覽列 */
+
 #gameApp .bottom {
   position: relative;
   inset: auto;
@@ -1249,6 +1116,7 @@ body {
 }
 
 /* 其他功能頁面 */
+
 #gameApp .page:not(#home) {
   padding: 12px 16px;
   overflow-y: auto;
@@ -1260,7 +1128,8 @@ body {
   display: none;
 }
 
-/* 避免原本電腦版 media query 影響遊戲大廳 */
+/* 電腦版大廳修正 */
+
 @media (min-width: 760px) {
   #gameApp main {
     padding: 0;
@@ -1273,6 +1142,7 @@ body {
 }
 
 /* 小高度橫屏 */
+
 @media (orientation: landscape) and (max-height: 500px) {
   #gameApp header.topbar {
     flex-basis: 52px;
@@ -1320,6 +1190,7 @@ body {
 }
 
 /* 直向提示 */
+
 @media (orientation: portrait) {
   #gameApp {
     display: none !important;
@@ -1340,156 +1211,10 @@ body {
     font-size: 20px;
     font-weight: 900;
   }
-}
-/* =========================================
-   財神歡樂城｜登入頁全橫屏布局
-========================================= */
 
-#authScreen {
-  overflow: hidden !important;
-}
-
-#authScreen .auth-wrap {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0;
-  padding: 12px 20px 12px;
-  box-sizing: border-box;
-}
-
-/* 左側品牌區 */
-#authScreen .auth-brand {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  margin: 0;
-  text-align: center;
-}
-
-#authScreen .auth-brand .god {
-  font-size: clamp(65px, 10vw, 110px);
-}
-
-#authScreen .auth-brand h1 {
-  font-size: clamp(24px, 3vw, 34px);
-}
-
-#authScreen .auth-brand p {
-  font-size: 9px;
-}
-
-/* 右側登入卡片 */
-#authScreen .auth-card {
-  grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  padding: clamp(14px, 2.5vh, 24px);
-}
-
-#authScreen .auth-card h2 {
-  font-size: 20px;
-}
-
-#authScreen .auth-desc {
-  margin-bottom: 10px;
-}
-
-#authScreen .auth-card label {
-  margin-top: 8px;
-}
-
-#authScreen .auth-card input {
-  padding: 10px 12px;
-  margin-top: 5px;
-}
-
-#authScreen .auth-submit {
-  margin-top: 13px;
-  padding: 12px;
-}
-
-/* 直向時顯示旋轉提示 */
-@media (orientation: portrait) {
   #authScreen {
     display: none !important;
   }
-}
-
-/* 橫屏小高度 */
-@media (orientation: landscape) and (max-height: 500px) {
-  #authScreen {
-    padding: 5px 15px;
-  }
-
-  #authScreen .auth-wrap {
-    column-gap: 20px;
-    max-width: 760px;
-  }
-
-  #authScreen .auth-brand .god {
-    font-size: 48px;
-  }
-
-  #authScreen .auth-brand h1 {
-    font-size: 22px;
-    margin: 4px 0;
-  }
-
-  #authScreen .auth-card {
-    padding: 10px 16px;
-  }
-
-  #authScreen .auth-tabs {
-    margin-bottom: 9px;
-  }
-
-  #authScreen .auth-tabs button {
-    padding: 7px;
-  }
-
-  #authScreen .auth-card h2 {
-    font-size: 17px;
-    margin-bottom: 4px;
-  }
-
-  #authScreen .auth-desc {
-    margin-bottom: 5px;
-  }
-
-  #authScreen .auth-card label {
-    margin-top: 5px;
-  }
-
-  #authScreen .auth-card input {
-    padding: 7px 10px;
-    margin-top: 3px;
-  }
-
-  #authScreen .auth-submit {
-    margin-top: 9px;
-    padding: 9px;
-  }
-}
-/* 修正登入頁黑屏與背景顯示 */
-#authScreen {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 100dvh;
-  background: #100908;
-  z-index: 999;
-  overflow: hidden !important;
-}
-
-#authScreen .auth-wrap {
-  min-height: 0;
-  margin: 0;
 }
 
 /* =========================================
@@ -1602,62 +1327,13 @@ body {
   }
 }
 
-/* 財神歡樂城｜四個登入按鈕布局 */
-
-#authScreen .auth-wrap {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 12px 20px 20px;
-  box-sizing: border-box;
-}
-
-#authScreen .auth-methods {
-  width: min(900px, 100%);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  align-items: center;
-}
-
-#authScreen .auth-method {
-  width: 100%;
-  height: clamp(100px, 23vh, 160px);
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  overflow: visible;
-}
-
-#authScreen .auth-method img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-#authScreen .auth-method:active {
-  transform: scale(0.97);
-  filter: brightness(1.2);
-}
-
 </style>
 </head>
-
 <body>
 
 <!-- 財神歡樂城｜四種登入方式 -->
 <section id="authScreen" class="auth-screen">
   <div class="auth-wrap">
-
     <div class="auth-methods">
 
       <!-- Apple -->
@@ -1688,8 +1364,6 @@ body {
   </div>
 </section>
 
-
-
 <!-- 登入成功後才顯示遊戲 -->
 <div id="gameApp" class="hidden">
 <div class="app">
@@ -1716,14 +1390,11 @@ body {
       🎧 <span>客服</span>
     </button>
   </div>
-
 </header>
 
 <main>
 
-
 <section class="page active" id="home">
-
   <div class="lobby-layout">
 
     <!-- 左側：可左右滑動的遊戲入口 -->
@@ -1943,7 +1614,6 @@ body {
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
 </div>
 
-
 <nav class="bottom">
   <div class="nav">
 
@@ -1973,6 +1643,7 @@ body {
 
   </div>
 </nav>
+
 <!-- 設定彈窗 -->
 <div id="settingsModal" class="settings-modal hidden">
   <div class="settings-panel">
@@ -2023,7 +1694,6 @@ const SUPABASE_PUBLISHABLE_KEY =
 let supabaseClient = null;
 let supabaseReady = false;
 let currentUser = null;
-let authMode = "login";
 
 let playerProfile = null;
 let walletLoaded = false;
@@ -2034,48 +1704,20 @@ function setConnectionStatus(message){
   if(el) el.textContent = message;
 }
 
+/* 舊登入頁已沒有訊息欄位，改為安全處理 */
+
 function showAuthMessage(message,type="error"){
-  const el = document.getElementById("authMessage");
-  el.textContent = message;
-  el.className = "auth-message " + type;
+  console.warn("登入系統訊息：", message, type);
 }
 
 function clearAuthMessage(){
-  const el = document.getElementById("authMessage");
-  el.textContent = "";
-  el.className = "auth-message";
+  // 目前登入頁沒有舊的 authMessage 元素，保留函式避免其他程式呼叫出錯。
 }
 
-/* ==================================
-   登入與註冊畫面切換
-================================== */
+/* 手機登入入口暫用提示 */
 
-function setAuthMode(mode){
-  authMode = mode;
-  clearAuthMessage();
-
-  const isSignup = mode === "signup";
-
-  document.getElementById("loginTab").classList.toggle("active",!isSignup);
-  document.getElementById("signupTab").classList.toggle("active",isSignup);
-
-  document.getElementById("authTitle").textContent =
-    isSignup ? "建立新帳號" : "歡迎回來";
-
-  document.getElementById("authDesc").textContent =
-    isSignup ? "填寫資料，加入財神歡樂城" : "登入帳號，進入財神歡樂城";
-
-  document.getElementById("authSubmit").textContent =
-    isSignup ? "立即註冊" : "登入";
-
-  document.getElementById("nicknameField").classList.toggle("hidden",!isSignup);
-  document.getElementById("confirmPasswordField").classList.toggle("hidden",!isSignup);
-
-  document.getElementById("authNickname").required = isSignup;
-  document.getElementById("authPasswordConfirm").required = isSignup;
-
-  document.getElementById("authPassword").autocomplete =
-    isSignup ? "new-password" : "current-password";
+function openPhoneLogin(){
+  alert("手機號碼登入功能尚待設定。");
 }
 
 /* ==================================
@@ -2169,7 +1811,6 @@ async function loadPlayerData(){
    登入狀態與畫面
 ================================== */
 
-
 async function enterGame(user){
 
   if(!user) return;
@@ -2189,16 +1830,11 @@ async function enterGame(user){
 
 }
 
-
 function returnToLogin(){
   currentUser = null;
 
   document.getElementById("gameApp").classList.add("hidden");
   document.getElementById("authScreen").classList.remove("hidden");
-
-  document.getElementById("authForm").reset();
-  setAuthMode("login");
-  clearAuthMessage();
 }
 
 /* ==================================
@@ -2230,119 +1866,6 @@ try{
   console.error("Supabase 初始化失敗",error);
   showAuthMessage("系統連線初始化失敗："+error.message);
 }
-
-/* ==================================
-   註冊及登入
-================================== */
-
-document.getElementById("authForm").addEventListener("submit",async function(event){
-  event.preventDefault();
-
-  if(!supabaseReady || !supabaseClient){
-    showAuthMessage("目前無法連接 Supabase，請重新整理頁面後再試。");
-    return;
-  }
-
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const nickname = document.getElementById("authNickname").value.trim();
-  const confirmPassword = document.getElementById("authPasswordConfirm").value;
-
-  const submitButton = document.getElementById("authSubmit");
-
-  if(!email || !password){
-    showAuthMessage("請輸入 Email 和密碼。");
-    return;
-  }
-
-  if(password.length < 6){
-    showAuthMessage("密碼至少需要 6 個字元。");
-    return;
-  }
-
-  if(authMode === "signup"){
-    if(!nickname){
-      showAuthMessage("請輸入玩家暱稱。");
-      return;
-    }
-
-    if(password !== confirmPassword){
-      showAuthMessage("兩次輸入的密碼不一致。");
-      return;
-    }
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = authMode === "signup" ? "註冊中…" : "登入中…";
-
-  try{
-
-    if(authMode === "signup"){
-
-      const {data,error} = await supabaseClient.auth.signUp({
-        email:email,
-        password:password,
-        options:{
-          data:{
-            display_name:nickname
-          }
-        }
-      });
-
-      if(error) throw error;
-
-      if(data.session){
-        showAuthMessage("註冊成功！正在進入遊戲大廳。","success");
-        await enterGame(data.user);
-      }else{
-        showAuthMessage(
-          "帳號已建立，但目前尚未取得登入 Session。請確認 Supabase 的 Email 確認設定，並依系統提示完成驗證。",
-          "success"
-        );
-      }
-
-    }else{
-
-      const {data,error} = await supabaseClient.auth.signInWithPassword({
-        email:email,
-        password:password
-      });
-
-      if(error) throw error;
-
-      if(data.user){
-        showAuthMessage("登入成功，歡迎回來！","success");
-        await enterGame(data.user);
-      }else{
-        showAuthMessage("登入成功，但沒有取得使用者資料。");
-      }
-    }
-
-  }catch(error){
-
-    console.error("帳號操作失敗：",error);
-
-    let message = error.message || "操作失敗，請稍後再試。";
-
-    if(message.includes("Invalid login credentials")){
-      message = "Email 或密碼錯誤，請重新確認。";
-    }else if(message.includes("User already registered")){
-      message = "這個 Email 已經註冊過，請直接登入。";
-    }else if(message.includes("Password should be")){
-      message = "密碼長度不符合要求。";
-    }else if(message.includes("Email not confirmed")){
-      message = "Email 尚未完成驗證，請先完成信箱驗證。";
-    }
-
-    showAuthMessage(message);
-
-  }finally{
-
-    submitButton.disabled = false;
-    submitButton.textContent = authMode === "signup" ? "立即註冊" : "登入";
-
-  }
-});
 
 /* ==================================
    自動恢復登入狀態
@@ -2423,36 +1946,57 @@ async function logout(){
 ================================== */
 
 const games = [
-  {id:"niu",name:"妞妞",icon:"🐮",desc:"多人同桌 · 三格共用下注"},
-  {id:"baccarat",name:"百家樂",icon:"🃏",desc:"系統莊家 · 三格共用下注"},
-  {id:"push",name:"推筒子",icon:"🀄",desc:"多人同桌 · 三格共用下注"},
-  {id:"three",name:"三寶",icon:"🎴",desc:"多人同桌 · 三格共用下注"}
+  {
+    id: "niu",
+    name: "妞妞",
+    icon: "🐮",
+    desc: "多人同桌 · 三格共用下注"
+  },
+  {
+    id: "baccarat",
+    name: "百家樂",
+    icon: "🃏",
+    desc: "系統莊家 · 三格共用下注"
+  },
+  {
+    id: "push",
+    name: "推筒子",
+    icon: "🀄",
+    desc: "多人同桌 · 三格共用下注"
+  },
+  {
+    id: "three",
+    name: "三寶",
+    icon: "🎴",
+    desc: "多人同桌 · 三格共用下注"
+  }
 ];
 
 let currentGame = null;
 let selectedChip = 100;
 let selectedZones = [];
-let bets = [0,0,0];
+let bets = [0, 0, 0];
 let rounds = 0;
 let history = [];
 
 let members = [
-  {id:"100001",name:"示範玩家",role:"會長"},
-  {id:"100002",name:"玩家小明",role:"成員"},
-  {id:"100003",name:"玩家小美",role:"成員"}
+  { id: "100001", name: "示範玩家", role: "會長" },
+  { id: "100002", name: "玩家小明", role: "成員" },
+  { id: "100003", name: "玩家小美", role: "成員" }
 ];
+
 
 /* ==================================
    遊戲大廳
 ================================== */
 
-
-function gameCard(g){
+function gameCard(g) {
   return `
     <div class="game-card" onclick="openGame('${g.id}')">
       <div class="game-art ${g.id}">
         ${g.icon}
       </div>
+
       <div class="game-info">
         <strong>${g.name}</strong>
         <span class="sub">${g.desc}</span>
@@ -2461,63 +2005,39 @@ function gameCard(g){
   `;
 }
 
+document.getElementById("homeGames").innerHTML =
+  games.map(gameCard).join("");
 
-document.getElementById("homeGames").innerHTML = games.map(gameCard).join("");
-document.getElementById("allGames").innerHTML = games.map(gameCard).join("");
+document.getElementById("allGames").innerHTML =
+  games.map(gameCard).join("");
 
 
+function showPage(id) {
 
-function showPage(id){
-
-  if(!currentUser){
+  if (!currentUser) {
     returnToLogin();
     return;
   }
 
   const page = document.getElementById(id);
-  if(!page) return;
+  if (!page) return;
 
-  document.querySelectorAll(".page").forEach(p=>{
+  document.querySelectorAll(".page").forEach(p => {
     p.classList.remove("active");
   });
 
   page.classList.add("active");
 
-  document.querySelectorAll(".nav button").forEach(button=>{
+  document.querySelectorAll(".nav button").forEach(button => {
     button.classList.toggle(
       "active",
       button.dataset.page === id
     );
   });
 
-  if(id === "club") renderMembers();
-  if(id === "notifications") renderNotifications();
-  if(id === "profile") renderProfile();
-
-}
-
-/* ==================================
-   Google 登入
-================================== */
-
-async function loginWithGoogle(){
-
-  if(!supabaseReady || !supabaseClient){
-    alert("目前無法連接 Supabase，請重新整理頁面後再試。");
-    return;
-  }
-
-  const { error } =
-    await supabaseClient.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: "https://1215wen.github.io/game/"
-      }
-    });
-
-  if(error){
-    alert("Google 登入失敗：" + error.message);
-  }
+  if (id === "club") renderMembers();
+  if (id === "notifications") renderNotifications();
+  if (id === "profile") renderProfile();
 }
 
 
@@ -2525,18 +2045,19 @@ async function loginWithGoogle(){
    設定彈窗開關
 ================================== */
 
-function openSettings(){
-  const modal = document.getElementById("settingsModal");
+function openSettings() {
 
-  if(!modal) return;
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
 
   modal.classList.remove("hidden");
 }
 
-function closeSettings(){
-  const modal = document.getElementById("settingsModal");
 
-  if(!modal) return;
+function closeSettings() {
+
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
 
   modal.classList.add("hidden");
 }
@@ -2546,31 +2067,30 @@ function closeSettings(){
    客服
 ================================== */
 
-function openCustomerService(){
+function openCustomerService() {
   alert("客服功能目前正在開發中，敬請期待。");
 }
-
 
 
 /* ==================================
    遊戲房間
 ================================== */
 
-function openGame(id){
+function openGame(id) {
 
-  if(!currentUser){
+  if (!currentUser) {
     returnToLogin();
     return;
   }
 
-  currentGame = games.find(g=>g.id===id);
-  if(!currentGame) return;
+  currentGame = games.find(g => g.id === id);
+  if (!currentGame) return;
 
   selectedZones = [];
-  bets = [0,0,0];
+  bets = [0, 0, 0];
 
   document.getElementById("tableTitle").textContent =
-    currentGame.name+" · 多人遊戲房間";
+    currentGame.name + " · 多人遊戲房間";
 
   document.getElementById("gameResult").textContent =
     "請選擇下注區，再確認下注。";
@@ -2578,143 +2098,154 @@ function openGame(id){
   renderZones();
   renderTablePlayers();
   updateBetInfo();
+
   showPage("tablePage");
 }
 
-function renderZones(){
+
+function renderZones() {
 
   document.getElementById("betZones").innerHTML =
-    [1,2,3].map((n,i)=>`
-      <div class="bet-zone ${selectedZones.includes(i)?"selected":""}"
+    [1, 2, 3].map((n, i) => `
+      <div class="bet-zone ${selectedZones.includes(i) ? "selected" : ""}"
         onclick="toggleZone(${i})">
+
         <strong>下注區 ${n}</strong>
-        <div class="amount">你的下注：${bets[i].toLocaleString()}</div>
-        <div class="players">全桌共用區域</div>
+
+        <div class="amount">
+          你的下注：${bets[i].toLocaleString()}
+        </div>
+
+        <div class="players">
+          全桌共用區域
+        </div>
       </div>
     `).join("");
-
 }
 
-function toggleZone(i){
 
-  if(selectedZones.includes(i)){
-    selectedZones = selectedZones.filter(x=>x!==i);
-  }else{
+function toggleZone(i) {
+
+  if (selectedZones.includes(i)) {
+    selectedZones = selectedZones.filter(x => x !== i);
+  } else {
     selectedZones.push(i);
   }
 
   renderZones();
   updateBetInfo();
-
 }
 
-function chooseChip(n,el){
+
+function chooseChip(n, el) {
 
   selectedChip = n;
 
-  document.querySelectorAll(".chip").forEach(x=>{
+  document.querySelectorAll(".chip").forEach(x => {
     x.classList.remove("active");
   });
 
   el.classList.add("active");
 
   updateBetInfo();
-
 }
 
-function updateBetInfo(){
 
-  document.getElementById("selectedCount").textContent = selectedZones.length;
+function updateBetInfo() {
+
+  document.getElementById("selectedCount").textContent =
+    selectedZones.length;
 
   document.getElementById("totalBet").textContent =
-    (selectedZones.length*selectedChip).toLocaleString();
-
+    (selectedZones.length * selectedChip).toLocaleString();
 }
 
 
-function placeBet(){
-
+function placeBet() {
   alert("正式下注功能尚在開發中，目前不會扣除正式錢包金幣。");
-
 }
 
-function playRound(){
 
+function playRound() {
   alert("正式遊戲結算功能尚在開發中，目前不會修改正式錢包。");
-
 }
 
 
-function updateCoins(){
+function updateCoins() {
 
   document.getElementById("coinDisplay").textContent =
     coins.toLocaleString();
 
   document.getElementById("profileCoins").textContent =
     coins.toLocaleString();
-
 }
 
-function renderTablePlayers(){
+
+function renderTablePlayers() {
 
   document.getElementById("tablePlayers").innerHTML =
-    "<p>👤 你（目前登入玩家）</p>"+
-    "<p>👤 玩家小明（示範）</p>"+
+    "<p>👤 你（目前登入玩家）</p>" +
+    "<p>👤 玩家小明（示範）</p>" +
     "<p>👤 玩家小美（示範）</p>";
-
 }
+
 
 /* ==================================
    俱樂部與通知
 ================================== */
 
-function sendInvite(){
+function sendInvite() {
   alert("正式邀請功能將在登入與俱樂部權限接入後啟用。");
 }
 
-function renderNotifications(){
+
+function renderNotifications() {
 
   document.getElementById("notificationsList").innerHTML =
     '<div class="empty">正式通知功能完成後，這裡會顯示你的邀請。</div>';
-
 }
 
-function renderMembers(){
 
-  document.getElementById("memberCount").textContent = members.length;
+function renderMembers() {
+
+  document.getElementById("memberCount").textContent =
+    members.length;
 
   document.getElementById("members").innerHTML =
-    members.map(m=>`
-      <div class="row" style="padding:9px 0;border-bottom:1px solid #30394b">
+    members.map(m => `
+      <div class="row"
+        style="padding:9px 0;border-bottom:1px solid #30394b">
+
         <span>
           👤 ${m.name}
           <small class="sub"> · ${m.id}</small>
         </span>
+
         <span class="tag">${m.role}</span>
       </div>
     `).join("");
-
 }
+
 
 /* ==================================
    個人中心
 ================================== */
 
-function renderProfile(){
+function renderProfile() {
 
   updateCoins();
 
-  document.getElementById("roundCount").textContent = rounds;
+  document.getElementById("roundCount").textContent =
+    rounds;
 
   document.getElementById("history").innerHTML =
     history.length
-      ? history.slice(0,15).map(x=>`<p>• ${x}</p>`).join("")
+      ? history.slice(0, 15).map(x => `<p>• ${x}</p>`).join("")
       : "目前沒有遊戲紀錄。";
 
-  if(currentUser){
+  if (currentUser) {
 
     const email = currentUser.email || "未提供 Email";
-
     const metadata = currentUser.user_metadata || {};
 
     const displayName =
@@ -2724,7 +2255,7 @@ function renderProfile(){
       "會員";
 
     document.getElementById("profileName").textContent =
-      "👤 "+displayName;
+      "👤 " + displayName;
 
     document.getElementById("profileEmail").textContent =
       email;
@@ -2733,10 +2264,9 @@ function renderProfile(){
       email;
 
     setConnectionStatus("Supabase 已連線，帳號已登入。");
-
   }
-
 }
+
 
 /* ==================================
    啟動
@@ -2745,11 +2275,11 @@ function renderProfile(){
 renderMembers();
 renderNotifications();
 updateCoins();
-
-// 頁面啟動時檢查 Supabase 登入狀態
 initializeAuth();
 
 </script>
+
+
 <script>
 /* ==================================
    財神歡樂城｜PWA 自動更新
@@ -2769,7 +2299,6 @@ if ("serviceWorker" in navigator) {
       registration.addEventListener("updatefound", () => {
 
         const newWorker = registration.installing;
-
         if (!newWorker) return;
 
         newWorker.addEventListener("statechange", () => {
