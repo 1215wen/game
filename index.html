@@ -1857,51 +1857,24 @@ body {
     <!-- 五種登入方式：底部橫向排列 -->
     <div class="auth-methods">
 
-      <button class="auth-method email-method"
-        type="submit" form="authForm">
-        <img src="./IMG_2871.png" alt="">
-        <span>電子郵件登入</span>
-        <b>›</b>
-      </button>
-
-      <button class="auth-method"
-        type="button" onclick="loginWithGoogle()">
-        <img src="./IMG_2867.png" alt="">
-        <span>Google 登入</span>
-        <b>›</b>
-      </button>
-
-      <button class="auth-method"
+      <!-- Google 登入 -->
+      <button
+        class="auth-method"
         type="button"
-        onclick="alert('Apple 登入功能尚待設定')">
-        <img src="./IMG_2868.png" alt="">
-        <span>Apple 登入</span>
-        <b>›</b>
+        onclick="loginWithGoogle()"
+      >
+        <img
+          src="./IMG_2883.png"
+          alt="Google 登入"
+        >
       </button>
-
-      <button class="auth-method"
-        type="button"
-        onclick="alert('LINE 登入功能尚待設定')">
-        <img class="line-login-image" src="./IMG_2869.png" alt="">
-        <span>LINE 登入</span>
-        <b>›</b>
-      </button>
-
-      <button class="auth-method"
-        type="button"
-        onclick="alert('遊客登入功能下一步接入 Supabase')">
-        <img src="./IMG_2866.png" alt="">
-        <span>遊客登入</span>
-        <b>›</b>
-      </button>
-
+    
     </div>
-
+    
     <div class="auth-foot">
       財神歡樂城 · 虛擬娛樂遊戲平台<br>
       虛擬金幣僅供遊戲娛樂使用，不可兌現
     </div>
-
   </div>
 </section>
 
