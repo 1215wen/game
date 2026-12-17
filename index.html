@@ -1783,7 +1783,10 @@ body {
     font-size: 8px;
   }
 }
-
+/* LINE 登入圖片微幅放大 */
+#authScreen .auth-method img.line-login-image {
+  transform: scale(1.08);
+}
 
 </style>
 </head>
@@ -1879,7 +1882,7 @@ body {
       <button class="auth-method"
         type="button"
         onclick="alert('LINE 登入功能尚待設定')">
-        <img src="./IMG_2869.png" alt="">
+        <img class="line-login-image" src="./IMG_2869.png" alt="">
         <span>LINE 登入</span>
         <b>›</b>
       </button>
