@@ -1602,38 +1602,31 @@ body {
   }
 }
 
-/* =========================================
-   財神歡樂城｜五種登入按鈕橫向排列
-========================================= */
+/* 財神歡樂城｜四個登入按鈕布局 */
 
 #authScreen .auth-wrap {
   width: 100%;
+  max-width: none;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  gap: 0;
-  padding: 12px 20px 65px;
+  padding: 12px 20px 20px;
   box-sizing: border-box;
 }
 
-/* 五種登入按鈕區 */
 #authScreen .auth-methods {
-  width: 100%;
-  max-width: 850px;
+  width: min(900px, 100%);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  flex: 0 0 auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   align-items: center;
 }
 
-/* 五個登入圖片按鈕 */
 #authScreen .auth-method {
   width: 100%;
-  min-width: 0;
-  height: clamp(135px, 24vh, 185px);
+  height: clamp(100px, 23vh, 160px);
   padding: 0;
   display: flex;
   align-items: center;
@@ -1644,18 +1637,13 @@ body {
   overflow: visible;
 }
 
-/* 按鈕圖片：放大顯示 */
 #authScreen .auth-method img {
-  width: 140%;
-  height: 140%;
-  max-width: none;
-  max-height: none;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
-  flex-shrink: 0;
 }
 
-/* 按下效果 */
 #authScreen .auth-method:active {
   transform: scale(0.97);
   filter: brightness(1.2);
@@ -1666,47 +1654,40 @@ body {
 
 <body>
 
-
-<!-- 財神歡樂城｜獨立登入首頁 -->
+<!-- 財神歡樂城｜四種登入方式 -->
 <section id="authScreen" class="auth-screen">
   <div class="auth-wrap">
 
-    <!-- 五種登入方式：底部橫向排列 -->
     <div class="auth-methods">
 
-    <!-- LINE -->
-    <button class="auth-method" type="button"
-      onclick="alert('LINE 登入功能尚待設定')">
-      <img src="./IMG_2878_LINE.png" alt="LINE 登入">
-    </button>
-  
-    <!-- Apple -->
-    <button class="auth-method" type="button"
-      onclick="alert('Apple 登入功能尚待設定')">
-      <img src="./IMG_2880_Apple.png" alt="Apple 登入">
-    </button>
-  
-    <!-- Google -->
-    <button class="auth-method" type="button"
-      onclick="loginWithGoogle()">
-      <img src="./IMG_2881_Google.png" alt="Google 登入">
-    </button>
-  
-    <!-- Email -->
-    <button class="auth-method email-method"
-      type="button" onclick="openMemberLogin()">
-      <img src="./IMG_2879_Email.png" alt="電子郵件登入">
-    </button>
-  
-    <!-- 遊客 -->
-    <button class="auth-method" type="button"
-      onclick="alert('遊客登入功能尚待設定')">
-      <img src="./IMG_2877_Guest.png" alt="遊客登入">
-    </button>
-  
+      <!-- Apple -->
+      <button class="auth-method" type="button"
+        onclick="alert('Apple 登入功能尚待設定')">
+        <img src="./IMG_2880_Apple.png" alt="Apple 登入">
+      </button>
+
+      <!-- LINE -->
+      <button class="auth-method" type="button"
+        onclick="alert('LINE 登入功能尚待設定')">
+        <img src="./IMG_2878_LINE.png" alt="LINE 登入">
+      </button>
+
+      <!-- 手機號碼 -->
+      <button class="auth-method" type="button"
+        onclick="openPhoneLogin()">
+        <img src="./IMG_Phone_Login.png" alt="手機號碼登入">
+      </button>
+
+      <!-- 遊客 -->
+      <button class="auth-method" type="button"
+        onclick="alert('遊客登入功能尚待設定')">
+        <img src="./IMG_2877_Guest.png" alt="遊客登入">
+      </button>
+
     </div>
   </div>
 </section>
+
 
 
 <!-- 登入成功後才顯示遊戲 -->
