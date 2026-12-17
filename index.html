@@ -1635,38 +1635,51 @@ body {
 
 <body>
 
-<!-- 獨立登入首頁：預設顯示 -->
+
+<!-- 財神歡樂城｜獨立登入首頁 -->
 <section id="authScreen" class="auth-screen">
   <div class="auth-wrap">
+
+    <!-- 品牌 -->
     <div class="auth-brand">
       <div class="god">🧧</div>
       <h1>財神歡樂城</h1>
       <p>CAISHEN ENTERTAINMENT</p>
     </div>
 
+    <!-- Email 登入表單 -->
     <div class="auth-card">
+
       <div class="auth-tabs">
-        <button id="loginTab" class="active" onclick="setAuthMode('login')">會員登入</button>
-        <button id="signupTab" onclick="setAuthMode('signup')">註冊帳號</button>
+        <button id="loginTab" class="active"
+          onclick="setAuthMode('login')">會員登入</button>
+        <button id="signupTab"
+          onclick="setAuthMode('signup')">註冊帳號</button>
       </div>
 
       <h2 id="authTitle">歡迎回來</h2>
-      <p class="auth-desc" id="authDesc">登入帳號，進入財神歡樂城</p>
+      <p class="auth-desc" id="authDesc">
+        登入帳號，進入財神歡樂城
+      </p>
 
       <form id="authForm">
+
         <div id="nicknameField" class="hidden">
           <label for="authNickname">玩家暱稱</label>
-          <input id="authNickname" type="text" maxlength="20"
-            placeholder="請輸入玩家暱稱" autocomplete="nickname">
+          <input id="authNickname" type="text"
+            maxlength="20" placeholder="請輸入玩家暱稱"
+            autocomplete="nickname">
         </div>
 
         <label for="authEmail">Email 電子郵件</label>
         <input id="authEmail" type="email"
-          placeholder="請輸入 Email" autocomplete="email" required>
+          placeholder="請輸入 Email"
+          autocomplete="email" required>
 
         <label for="authPassword">登入密碼</label>
         <input id="authPassword" type="password"
-          placeholder="請輸入密碼" autocomplete="current-password"
+          placeholder="請輸入密碼"
+          autocomplete="current-password"
           minlength="6" required>
 
         <div id="confirmPasswordField" class="hidden">
@@ -1676,29 +1689,64 @@ body {
             autocomplete="new-password" minlength="6">
         </div>
 
-        <button id="authSubmit" class="auth-submit" type="submit">登入</button>
+        <button id="authSubmit" class="auth-submit"
+          type="submit">登入</button>
       </form>
-      
-      <!-- Google 登入 -->
-      <button
-        type="button"
-        class="google-login-btn"
-        onclick="loginWithGoogle()">
-        <img
-          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-          alt="Google">
-        使用 Google 帳號登入
-      </button>
 
       <div id="authMessage" class="auth-message"></div>
+    </div>
+
+    <!-- 五種登入方式：底部橫向排列 -->
+    <div class="auth-methods">
+
+      <button class="auth-method email-method"
+        type="submit" form="authForm">
+        <img src="./IMG_2871.png" alt="">
+        <span>電子郵件登入</span>
+        <b>›</b>
+      </button>
+
+      <button class="auth-method"
+        type="button" onclick="loginWithGoogle()">
+        <img src="./IMG_2867.png" alt="">
+        <span>Google 登入</span>
+        <b>›</b>
+      </button>
+
+      <button class="auth-method"
+        type="button"
+        onclick="alert('Apple 登入功能尚待設定')">
+        <img src="./IMG_2868.png" alt="">
+        <span>Apple 登入</span>
+        <b>›</b>
+      </button>
+
+      <button class="auth-method"
+        type="button"
+        onclick="alert('LINE 登入功能尚待設定')">
+        <img src="./IMG_2869.png" alt="">
+        <span>LINE 登入</span>
+        <b>›</b>
+      </button>
+
+      <button class="auth-method"
+        type="button"
+        onclick="alert('遊客登入功能下一步接入 Supabase')">
+        <img src="./IMG_2866.png" alt="">
+        <span>遊客登入</span>
+        <b>›</b>
+      </button>
+
     </div>
 
     <div class="auth-foot">
       財神歡樂城 · 虛擬娛樂遊戲平台<br>
       虛擬金幣僅供遊戲娛樂使用，不可兌現
     </div>
+
   </div>
 </section>
+
 
 <!-- 登入成功後才顯示遊戲 -->
 <div id="gameApp" class="hidden">
