@@ -1614,93 +1614,38 @@ body {
 
 #authScreen .auth-wrap {
   width: 100%;
-  max-width: 1100px;
   height: 100%;
-  max-height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  box-sizing: border-box;
-}
-
-/* 品牌區 */
-#authScreen .auth-brand {
-  flex: 0 0 auto;
-  text-align: center;
-  margin: 0;
-}
-
-#authScreen .auth-brand .god {
-  font-size: 42px;
-}
-
-#authScreen .auth-brand h1 {
-  margin: 3px 0;
-  font-size: clamp(20px, 3vw, 30px);
-  color: #f3d17b;
-}
-
-#authScreen .auth-brand p {
-  margin: 0;
-  color: #b99450;
-  font-size: 9px;
-}
-
-/* 登入表單 */
-#authScreen .auth-card {
-  width: min(420px, 90%);
-  max-height: 42%;
-  overflow-y: auto;
-  box-sizing: border-box;
-  padding: 12px 18px;
-  margin: 0;
-}
-
-#authScreen .auth-card h2 {
-  margin: 5px 0;
-  font-size: 17px;
-}
-
-#authScreen .auth-card label {
-  display: block;
-  margin-top: 6px;
-}
-
-#authScreen .auth-card input {
-  width: 100%;
+  gap: 0;
+  padding: 12px 20px 35px;
   box-sizing: border-box;
 }
 
 /* 五種登入按鈕區 */
 #authScreen .auth-methods {
   width: 100%;
+  max-width: 850px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   flex: 0 0 auto;
+  align-items: center;
 }
 
-/* 單一按鈕：直接顯示圖片，不要黑金外框 */
+/* 五個登入圖片按鈕 */
 #authScreen .auth-method {
-  position: relative;
   width: 100%;
   min-width: 0;
   height: clamp(58px, 10vh, 82px);
   padding: 0;
-  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   border: none;
-  border-radius: 0;
   background: transparent;
-  color: #f4d58b;
-  font-size: clamp(9px, 1.1vw, 13px);
-  font-weight: 800;
   cursor: pointer;
   overflow: hidden;
 }
@@ -1709,16 +1654,8 @@ body {
 #authScreen .auth-method img {
   width: 100%;
   height: 100%;
-  flex: 1 1 auto;
-  min-width: 0;
   object-fit: contain;
   display: block;
-}
-
-/* 圖片已經是完整按鈕，不再另外顯示文字和箭頭 */
-#authScreen .auth-method span,
-#authScreen .auth-method b {
-  display: none;
 }
 
 /* 按下效果 */
@@ -1751,41 +1688,15 @@ body {
     font-size: 19px;
   }
 
-  #authScreen .auth-card {
-    width: min(380px, 75%);
-    max-height: 38%;
-    padding: 7px 12px;
-  }
-
   #authScreen .auth-method {
     height: 52px;
     padding: 3px;
     gap: 3px;
   }
 
-  #authScreen .auth-method img {
-  width: 100%;
-  height: 100%;
-  flex: 1 1 auto;
-  min-width: 0;
-  object-fit: contain;
-  }
-
-  #authScreen .auth-method span {
-    font-size: 9px;
-  }
-
-  #authScreen .auth-method b {
-    font-size: 15px;
-  }
-
   #authScreen .auth-foot {
     font-size: 8px;
   }
-}
-/* LINE 登入圖片微幅放大及上移 */
-#authScreen .auth-method img.line-login-image {
-  transform: translateY(-2px) scale(1.08);
 }
 
 </style>
@@ -1798,82 +1709,39 @@ body {
 <section id="authScreen" class="auth-screen">
   <div class="auth-wrap">
 
-    <!-- 品牌 -->
-    <div class="auth-brand">
-      <div class="god">🧧</div>
-      <h1>財神歡樂城</h1>
-      <p>CAISHEN ENTERTAINMENT</p>
-    </div>
-
-    <!-- Email 登入表單 -->
-    <div class="auth-card">
-
-      <div class="auth-tabs">
-        <button id="loginTab" class="active"
-          onclick="setAuthMode('login')">會員登入</button>
-        <button id="signupTab"
-          onclick="setAuthMode('signup')">註冊帳號</button>
-      </div>
-
-      <h2 id="authTitle">歡迎回來</h2>
-      <p class="auth-desc" id="authDesc">
-        登入帳號，進入財神歡樂城
-      </p>
-
-      <form id="authForm">
-
-        <div id="nicknameField" class="hidden">
-          <label for="authNickname">玩家暱稱</label>
-          <input id="authNickname" type="text"
-            maxlength="20" placeholder="請輸入玩家暱稱"
-            autocomplete="nickname">
-        </div>
-
-        <label for="authEmail">Email 電子郵件</label>
-        <input id="authEmail" type="email"
-          placeholder="請輸入 Email"
-          autocomplete="email" required>
-
-        <label for="authPassword">登入密碼</label>
-        <input id="authPassword" type="password"
-          placeholder="請輸入密碼"
-          autocomplete="current-password"
-          minlength="6" required>
-
-        <div id="confirmPasswordField" class="hidden">
-          <label for="authPasswordConfirm">確認密碼</label>
-          <input id="authPasswordConfirm" type="password"
-            placeholder="請再次輸入密碼"
-            autocomplete="new-password" minlength="6">
-        </div>
-
-        <button id="authSubmit" class="auth-submit"
-          type="submit">登入</button>
-      </form>
-
-      <div id="authMessage" class="auth-message"></div>
-    </div>
-
     <!-- 五種登入方式：底部橫向排列 -->
     <div class="auth-methods">
 
-      <!-- Google 登入 -->
-      <button
-        class="auth-method"
-        type="button"
-        onclick="loginWithGoogle()"
-      >
-        <img
-          src="./IMG_2883.png"
-          alt="Google 登入"
-        >
-      </button>
-    
-    </div>
-    
-    <div class="auth-foot">
-      財神歡樂城 · 虛擬娛樂遊戲平台<br>
-      虛擬金幣僅供遊戲娛樂使用，不可兌現
+    <!-- LINE -->
+    <button class="auth-method" type="button"
+      onclick="alert('LINE 登入功能尚待設定')">
+      <img src="./IMG_2878_LINE.png" alt="LINE 登入">
+    </button>
+  
+    <!-- Apple -->
+    <button class="auth-method" type="button"
+      onclick="alert('Apple 登入功能尚待設定')">
+      <img src="./IMG_2880_Apple.png" alt="Apple 登入">
+    </button>
+  
+    <!-- Google -->
+    <button class="auth-method" type="button"
+      onclick="loginWithGoogle()">
+      <img src="./IMG_2881_Google.png" alt="Google 登入">
+    </button>
+  
+    <!-- Email -->
+    <button class="auth-method email-method"
+      type="button" onclick="openMemberLogin()">
+      <img src="./IMG_2879_Email.png" alt="電子郵件登入">
+    </button>
+  
+    <!-- 遊客 -->
+    <button class="auth-method" type="button"
+      onclick="alert('遊客登入功能尚待設定')">
+      <img src="./IMG_2877_Guest.png" alt="遊客登入">
+    </button>
+  
     </div>
   </div>
 </section>
