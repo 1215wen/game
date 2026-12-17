@@ -1899,24 +1899,61 @@ async function loadPlayerData(){
    登入狀態與畫面
 ================================== */
 
+
 async function enterGame(user){
 
   if(!user) return;
 
-  currentUser = user;
+  const userId = user.id;
 
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("gameApp").classList.remove("hidden");
+  // 避免同一個玩家重複進入
+  if(enteringUserId === userId) return;
+  if(enteredUserId === userId) return;
 
-  setConnectionStatus("正在連接玩家資料...");
+  enteringUserId = userId;
 
-  await loadPlayerData();
+  try{
 
-  renderProfile();
+    currentUser = user;
 
-  showPage("home");
+    setConnectionStatus("正在連接玩家資料...");
+
+    await loadPlayerData();
+
+    renderProfile();
+
+    showPage("home");
+
+    document.getElementById("authScreen")
+      .classList.add("hidden");
+
+    document.getElementById("gameApp")
+      .classList.remove("hidden");
+
+    enteredUserId = userId;
+
+    console.log("玩家登入成功：",userId);
+
+  }catch(error){
+
+    console.error("進入遊戲失敗：",error);
+
+    enteredUserId = null;
+
+    returnToLogin();
+
+    showAuthMessage(
+      "登入成功，但讀取玩家資料失敗，請重新整理。"
+    );
+
+  }finally{
+
+    enteringUserId = null;
+
+  }
 
 }
+
 
 function returnToLogin(){
   currentUser = null;
@@ -1959,6 +1996,10 @@ try{
    自動恢復登入狀態
 ================================== */
 
+let authListenerRegistered = false;
+let enteringUserId = null;
+let enteredUserId = null;
+
 async function initializeAuth(){
 
   if(!supabaseReady || !supabaseClient){
@@ -1966,40 +2007,60 @@ async function initializeAuth(){
     return;
   }
 
+  // 避免重複註冊監聽器
+  if(!authListenerRegistered){
+
+    authListenerRegistered = true;
+
+    supabaseClient.auth.onAuthStateChange((event, session)=>{
+
+      queueMicrotask(()=>{
+
+        if(session && session.user){
+          enterGame(session.user);
+
+        }else if(event === "SIGNED_OUT"){
+
+          enteringUserId = null;
+          enteredUserId = null;
+
+          returnToLogin();
+        }
+
+      });
+
+    });
+
+  }
+
   try{
 
-    const {data,error} = await supabaseClient.auth.getSession();
+    // 先註冊監聽器，再讀取目前登入狀態
+    const {data,error} =
+      await supabaseClient.auth.getSession();
 
     if(error) throw error;
 
     if(data.session && data.session.user){
-      enterGame(data.session.user);
+
+      await enterGame(data.session.user);
+
     }else{
+
       returnToLogin();
     }
 
   }catch(error){
 
     console.error("讀取登入狀態失敗：",error);
+
     returnToLogin();
-    showAuthMessage("讀取登入狀態失敗，請重新登入。");
+
+    showAuthMessage(
+      "讀取登入狀態失敗，請重新登入。"
+    );
 
   }
-
-  // 監聽登入狀態變化
-  supabaseClient.auth.onAuthStateChange((event,session)=>{
-
-    queueMicrotask(()=>{
-
-      if(session && session.user){
-        enterGame(session.user);
-      }else if(event === "SIGNED_OUT"){
-        returnToLogin();
-      }
-
-    });
-
-  });
 
 }
 
