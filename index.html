@@ -1344,7 +1344,7 @@ body {
 
       <!-- LINE -->
       <button class="auth-method" type="button"
-        onclick="alert('LINE 登入功能尚待設定')">
+        onclick="lineLogin(this)"
         <img src="./IMG_2878_LINE.png" alt="LINE 登入">
       </button>
 
@@ -1766,6 +1766,47 @@ async function guestLogin(button){
   }
 
 }
+
+/* ==================================
+   財神歡樂城｜LINE 正式登入
+================================== */
+
+async function lineLogin(button) {
+
+  if (!supabaseClient) {
+    alert("系統尚未連線，請稍後再試。");
+    return;
+  }
+
+  if (button) button.disabled = true;
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithOAuth({
+
+        provider: "custom:line-login",
+
+        options: {
+          redirectTo: "https://1215wen.github.io/game/"
+        }
+
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+
+    console.error("LINE 登入失敗：", error);
+
+    alert("LINE 登入失敗：" + error.message);
+
+    if (button) button.disabled = false;
+
+  }
+
+}
+
 
 /* ==================================
    讀取 Supabase 正式玩家資料
