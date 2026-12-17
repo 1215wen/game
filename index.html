@@ -59,24 +59,25 @@ button {
 .auth-screen {
   position: fixed;
   inset: 0;
-  width: 100%;
+
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
-  min-height: 100%;
-  box-sizing: border-box;
 
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
 
   padding: 24px;
 
-  background:
-    url("https://1215wen.github.io/game/81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png")
-    center center / cover no-repeat;
+  background-image: url("https://1215wen.github.io/game/81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 
   overflow: hidden;
-  z-index: 999;
+  z-index: 1;
 }
 
 .auth-screen:before,
