@@ -29,7 +29,6 @@
 }
 
 body {
-  margin: 0;
   background:
     radial-gradient(ellipse at 50% 0%, #542716, transparent 55%),
     linear-gradient(145deg, #100806, #21100b);
@@ -450,84 +449,7 @@ input:focus {
   margin-top: 10px;
 }
 
-/* =========================================
-   底部功能導覽按鈕
-========================================= */
 
-
-/* =================================
-   底部中式金雕工具欄
-================================= */
-
-.bottom {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 20;
-
-  background-image:
-    url("./EF768B7C-50D1-45D8-B0BF-2EF3BCA2C089.png");
-
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  border: none;
-  box-shadow: none;
-
-  display: flex;
-  justify-content: center;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.nav {
-  width: 100%;
-  max-width: 900px;
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-
-  padding: 8px 7px;
-}
-
-.nav button {
-  position: relative;
-
-  border: none;
-  border-radius: 0;
-  background: transparent;
-
-  color: #c8ad83;
-  padding: 8px 2px;
-
-  box-shadow: none;
-  transition: .15s;
-}
-
-.nav button img {
-  display: block;
-  width: clamp(24px, 4vw, 38px);
-  height: clamp(24px, 4vw, 38px);
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-.nav button span {
-  display: none;
-}
-
-.nav button.active {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  filter: brightness(1.25);
-}
-
-.nav button:active {
-  transform: translateY(2px);
-}
 
 
 /* =========================================
@@ -679,10 +601,6 @@ footer {
     gap: 20px;
   }
 
-  .game-art {
-    height: 190px;
-  }
-
   .hero {
     min-height: 240px;
     padding: 35px;
@@ -709,18 +627,6 @@ footer {
 
   .hero .symbol {
     font-size: 58px;
-  }
-
-  .game-art {
-    height: 115px;
-  }
-
-  .game-info {
-    padding: 11px;
-  }
-
-  .game-info strong {
-    font-size: 15px;
   }
 
   .nav button {
@@ -954,26 +860,6 @@ body {
   flex-direction: column;
 }
 
-#gameApp .game-scroll .game-art {
-  flex: 1 1 auto;
-  min-height: 70px;
-  height: auto;
-  font-size: clamp(40px, 6vw, 65px);
-}
-
-#gameApp .game-scroll .game-info {
-  flex: 0 0 auto;
-  padding: 8px;
-}
-
-#gameApp .game-scroll .game-info strong {
-  font-size: 14px;
-}
-
-#gameApp .game-scroll .game-info .sub {
-  font-size: 10px;
-}
-
 #gameApp .scroll-hint {
   flex: 0 0 auto;
   padding-top: 4px;
@@ -1130,10 +1016,6 @@ body {
 
   #gameApp .lobby-games {
     padding: 7px;
-  }
-
-  #gameApp .game-scroll .game-info {
-    padding: 6px;
   }
 }
 
@@ -1349,14 +1231,6 @@ body {
   box-shadow: none;
 }
 
-#gameApp .nav button img {
-  display: block;
-  width: clamp(24px, 4vw, 38px);
-  height: clamp(24px, 4vw, 38px);
-  object-fit: contain;
-  margin: 0 auto;
-}
-
 /* =================================
    右上角圖片按鈕
 ================================= */
@@ -1410,14 +1284,6 @@ body {
   #gameApp .club-entry-image {
     height: 65%;
   }
-}
-
-/* 強制底部工具欄背景鋪滿 */
-#gameApp .bottom {
-  background: url("./EF768B7C-50D1-45D8-B0BF-2EF3BCA2C089.png") center / 100% 100% no-repeat !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  overflow: visible !important;
 }
 
 </style>
