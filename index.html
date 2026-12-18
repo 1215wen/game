@@ -405,85 +405,6 @@ h3 {
   gap: 14px;
 }
 
-.game-card {
-  position: relative;
-  border: 1px solid #d6a64e;
-  border-radius: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  background: linear-gradient(145deg, #422316, #1c100c);
-  box-shadow:
-    0 6px 0 #170b06,
-    0 10px 20px #0009,
-    inset 0 1px 0 #fff3;
-  transition: transform .18s, box-shadow .18s;
-}
-
-.game-card:active {
-  transform: translateY(4px) scale(.985);
-  box-shadow:
-    0 2px 0 #170b06,
-    0 5px 10px #0008;
-}
-
-.game-art {
-  position: relative;
-  height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  overflow: hidden;
-  border-bottom: 1px solid #c99a48;
-  text-shadow: 0 8px 18px #000b;
-}
-
-.game-art:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 45%,
-    rgba(0,0,0,.55)
-  );
-  pointer-events: none;
-}
-
-.game-art.niu {
-  background: radial-gradient(circle at 50% 40%, #a63c28, #3d100c 78%);
-}
-
-.game-art.baccarat {
-  background: radial-gradient(circle at 50% 40%, #258051, #09281d 78%);
-}
-
-.game-art.push {
-  background: radial-gradient(circle at 50% 40%, #a66a2c, #38190d 78%);
-}
-
-.game-art.three {
-  background: radial-gradient(circle at 50% 40%, #b94e2a, #45120c 78%);
-}
-
-.game-info {
-  padding: 14px;
-  background: linear-gradient(145deg, #3b2115, #1e110c);
-}
-
-.game-info strong {
-  display: block;
-  margin-bottom: 6px;
-  color: #ffe4a0;
-  font-size: 17px;
-  text-shadow: 0 2px 5px #000;
-}
-
-.game-info .sub {
-  color: #d5b993;
-  line-height: 1.6;
-}
-
 /* =========================================
    一般資訊卡片
 ========================================= */
@@ -1333,23 +1254,26 @@ body {
     margin-top: 10px;
     padding: 8px;
   }
-}/* =========================================
+}
+
+/* =========================================
    財神歡樂城｜新圖片與大廳配置
 ========================================= */
 
-/* 遊戲入口圖片 */
+/* =================================
+   遊戲入口圖片
+================================= */
 
 #gameApp .game-card {
   border: none;
   background: transparent;
   box-shadow: none;
   overflow: visible;
-  border-radius: 14px;
+  border-radius: 0;
 }
 
 #gameApp .game-card:active {
   transform: scale(.94);
-  box-shadow: none;
 }
 
 #gameApp .game-entry-image {
@@ -1359,17 +1283,11 @@ body {
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 5px 8px #0009);
 }
 
-/* 隱藏舊遊戲入口裝飾 */
-
-#gameApp .game-art,
-#gameApp .game-info {
-  display: none;
-}
-
-/* 俱樂部入口 */
+/* =================================
+   俱樂部入口
+================================= */
 
 #gameApp .lobby-club {
   position: relative;
@@ -1383,93 +1301,79 @@ body {
 }
 
 #gameApp .club-entry-image {
+  display: block;
   width: 100%;
   height: 68%;
   object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 8px 12px #000b);
 }
 
 #gameApp .club-content {
   width: 100%;
-  text-align: center;
   padding: 5px;
+  text-align: center;
 }
 
 #gameApp .club-content p {
   color: #ffe5b0;
 }
 
-/* 左下角房間按鈕 */
+/* =================================
+   底部圖片導航
+================================= */
 
-#gameApp .lobby-room-actions {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 7px 4px 3px;
+#gameApp .nav button {
+  padding: 0;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-
-#gameApp .room-action-btn {
-  min-width: 0;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid #f3ce78;
-  border-radius: 10px;
-  color: #ffe9b0;
-  background: linear-gradient(180deg, #75451f, #32170d);
-  box-shadow:
-    0 3px 0 #160904,
-    inset 0 1px 0 #ffffff40;
-}
-
-#gameApp .room-action-btn span {
-  font-size: 20px;
-  color: #ffdf88;
-}
-
-#gameApp .room-action-btn strong {
-  font-size: 13px;
-}
-
-#gameApp .room-action-btn:active {
-  transform: translateY(2px);
-}
-
-/* 底部圖片功能按鈕 */
 
 #gameApp .nav button img {
   display: block;
   width: clamp(24px, 4vw, 38px);
   height: clamp(24px, 4vw, 38px);
   object-fit: contain;
-  margin: 0 auto 2px;
+  margin: 0 auto;
 }
 
-/* 頂部圖片功能按鈕 */
+/* =================================
+   右上角圖片按鈕
+================================= */
 
 #gameApp .top-actions button {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  padding: 0;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #gameApp .top-actions button img {
-  width: 25px;
-  height: 25px;
+  display: block;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
 }
 
 #gameApp .top-actions button span {
-  font-size: 10px;
+  display: none;
 }
 
-/* 遊戲入口橫向滑動 */
+#gameApp .top-actions button:focus,
+#gameApp .nav button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* =================================
+   遊戲入口橫向滑動
+================================= */
 
 #gameApp .game-scroll {
   scrollbar-width: none;
@@ -1479,19 +1383,16 @@ body {
   display: none;
 }
 
+/* =================================
+   橫向小螢幕調整
+================================= */
+
 @media (orientation: landscape) and (max-height: 500px) {
-  #gameApp .lobby-room-actions {
-    padding-top: 3px;
-  }
-
-  #gameApp .room-action-btn {
-    min-height: 34px;
-  }
-
   #gameApp .club-entry-image {
     height: 65%;
   }
 }
+
 
 </style>
 </head>
@@ -1547,28 +1448,25 @@ body {
   <div class="top-actions">
 
     <button onclick="openSettings()" aria-label="設定">
-      <img src="./IMG_2895.webp" alt="">
-      <span>設定</span>
+      <img src="./IMG_2895.webp" alt="設定">
     </button>
-  
+
     <button onclick="showPage('notifications')" aria-label="信件">
-      <img src="./IMG_2897.webp" alt="">
-      <span>信件</span>
+      <img src="./IMG_2897.webp" alt="信件">
       <i id="mailBadge" class="mail-badge hidden">0</i>
     </button>
-  
+
     <button onclick="openCustomerService()" aria-label="客服">
-      <img src="./IMG_2896.webp" alt="">
-      <span>客服</span>
+      <img src="./IMG_2896.webp" alt="客服">
     </button>
-  
+
     <button onclick="shareGame()" aria-label="分享">
-      <img src="./IMG_2899.webp" alt="">
-      <span>分享</span>
+      <img src="./IMG_2899.webp" alt="分享">
     </button>
-  
+
   </div>
 </header>
+
 
 <main>
 
@@ -1805,39 +1703,29 @@ body {
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
 </div>
 
+
 <nav class="bottom">
   <div class="nav">
 
-    <button data-page="createRoom" onclick="showPage('createRoom')">
-      <span>＋</span>創建房間
-    </button>
-
-    <button data-page="joinRoom" onclick="showPage('joinRoom')">
-      <span>↪</span>加入房間
-    </button>
-
     <button data-page="ranking" onclick="showPage('ranking')">
-      <img src="./IMG_2892.webp" alt="">
-      排行榜
+      <img src="./IMG_2892.webp" alt="排行榜">
     </button>
 
     <button data-page="announcements" onclick="showPage('announcements')">
-      <img src="./IMG_2893.webp" alt="">
-      公告
+      <img src="./IMG_2893.webp" alt="公告">
     </button>
 
     <button data-page="historyPage" onclick="showPage('historyPage')">
-      <img src="./IMG_2894.webp" alt="">
-      戰績
+      <img src="./IMG_2894.webp" alt="戰績">
     </button>
 
     <button data-page="checkin" onclick="showPage('checkin')">
-      <img src="./IMG_2898.webp" alt="">
-      簽到
+      <img src="./IMG_2898.webp" alt="簽到">
     </button>
 
   </div>
 </nav>
+
 
 <!-- 設定彈窗 -->
 <div id="settingsModal" class="settings-modal hidden">
