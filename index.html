@@ -65,7 +65,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background-image: url("https://1215wen.github.io/game/81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png");
+  background-image: url("./41193F41-3642-47FC-A7D8-117F71B35125.jpeg");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -254,11 +254,8 @@ h3 {
   position: relative;
   isolation: isolate;
   background-image:
-    linear-gradient(
-      rgba(15, 5, 12, 0.08),
-      rgba(15, 5, 12, 0.38)
-    ),
-    url("./81A285F6-2FF8-4727-BB14-44C3DA1EE5BD.png");
+  linear-gradient(rgba(15, 5, 12, 0.08), rgba(15, 5, 12, 0.38)),
+  url("./918AC60A-A311-4BCF-8ABE-14060CFFE937.jpeg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -1336,6 +1333,164 @@ body {
     margin-top: 10px;
     padding: 8px;
   }
+}/* =========================================
+   財神歡樂城｜新圖片與大廳配置
+========================================= */
+
+/* 遊戲入口圖片 */
+
+#gameApp .game-card {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  border-radius: 14px;
+}
+
+#gameApp .game-card:active {
+  transform: scale(.94);
+  box-shadow: none;
+}
+
+#gameApp .game-entry-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 5px 8px #0009);
+}
+
+/* 隱藏舊遊戲入口裝飾 */
+
+#gameApp .game-art,
+#gameApp .game-info {
+  display: none;
+}
+
+/* 俱樂部入口 */
+
+#gameApp .lobby-club {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: none;
+  background: transparent;
+}
+
+#gameApp .club-entry-image {
+  width: 100%;
+  height: 68%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 12px #000b);
+}
+
+#gameApp .club-content {
+  width: 100%;
+  text-align: center;
+  padding: 5px;
+}
+
+#gameApp .club-content p {
+  color: #ffe5b0;
+}
+
+/* 左下角房間按鈕 */
+
+#gameApp .lobby-room-actions {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 7px 4px 3px;
+}
+
+#gameApp .room-action-btn {
+  min-width: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #f3ce78;
+  border-radius: 10px;
+  color: #ffe9b0;
+  background: linear-gradient(180deg, #75451f, #32170d);
+  box-shadow:
+    0 3px 0 #160904,
+    inset 0 1px 0 #ffffff40;
+}
+
+#gameApp .room-action-btn span {
+  font-size: 20px;
+  color: #ffdf88;
+}
+
+#gameApp .room-action-btn strong {
+  font-size: 13px;
+}
+
+#gameApp .room-action-btn:active {
+  transform: translateY(2px);
+}
+
+/* 底部圖片功能按鈕 */
+
+#gameApp .nav button img {
+  display: block;
+  width: clamp(24px, 4vw, 38px);
+  height: clamp(24px, 4vw, 38px);
+  object-fit: contain;
+  margin: 0 auto 2px;
+}
+
+/* 頂部圖片功能按鈕 */
+
+#gameApp .top-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+#gameApp .top-actions button img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+#gameApp .top-actions button span {
+  font-size: 10px;
+}
+
+/* 遊戲入口橫向滑動 */
+
+#gameApp .game-scroll {
+  scrollbar-width: none;
+}
+
+#gameApp .game-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameApp .lobby-room-actions {
+    padding-top: 3px;
+  }
+
+  #gameApp .room-action-btn {
+    min-height: 34px;
+  }
+
+  #gameApp .club-entry-image {
+    height: 65%;
+  }
 }
 
 </style>
@@ -1390,16 +1545,28 @@ body {
   </div>
 
   <div class="top-actions">
+
     <button onclick="openSettings()" aria-label="設定">
-      ⚙️ <span>設定</span>
+      <img src="./IMG_2895.webp" alt="">
+      <span>設定</span>
     </button>
+  
     <button onclick="showPage('notifications')" aria-label="信件">
-      ✉️ <span>信件</span>
+      <img src="./IMG_2897.webp" alt="">
+      <span>信件</span>
       <i id="mailBadge" class="mail-badge hidden">0</i>
     </button>
+  
     <button onclick="openCustomerService()" aria-label="客服">
-      🎧 <span>客服</span>
+      <img src="./IMG_2896.webp" alt="">
+      <span>客服</span>
     </button>
+  
+    <button onclick="shareGame()" aria-label="分享">
+      <img src="./IMG_2899.webp" alt="">
+      <span>分享</span>
+    </button>
+  
   </div>
 </header>
 
@@ -1421,6 +1588,19 @@ body {
       <div class="game-scroll" id="homeGames"></div>
 
       <div class="scroll-hint">← 左右滑動探索更多遊戲 →</div>
+      <div class="lobby-room-actions">
+
+        <button class="room-action-btn" onclick="showPage('createRoom')">
+          <span>＋</span>
+          <strong>創建房間</strong>
+        </button>
+
+        <button class="room-action-btn" onclick="showPage('joinRoom')">
+          <span>↪</span>
+          <strong>加入房間</strong>
+        </button>
+
+      </div>
     </div>
 
     <!-- 右側：大型俱樂部入口 -->
@@ -1629,27 +1809,31 @@ body {
   <div class="nav">
 
     <button data-page="createRoom" onclick="showPage('createRoom')">
-      <span>➕</span>創建房間
+      <span>＋</span>創建房間
     </button>
 
     <button data-page="joinRoom" onclick="showPage('joinRoom')">
-      <span>🚪</span>加入房間
+      <span>↪</span>加入房間
     </button>
 
     <button data-page="ranking" onclick="showPage('ranking')">
-      <span>🏆</span>排行榜
+      <img src="./IMG_2892.webp" alt="">
+      排行榜
     </button>
 
     <button data-page="announcements" onclick="showPage('announcements')">
-      <span>📢</span>公告
+      <img src="./IMG_2893.webp" alt="">
+      公告
     </button>
 
     <button data-page="historyPage" onclick="showPage('historyPage')">
-      <span>📜</span>戰績
+      <img src="./IMG_2894.webp" alt="">
+      戰績
     </button>
 
     <button data-page="checkin" onclick="showPage('checkin')">
-      <span>🎁</span>簽到
+      <img src="./IMG_2898.webp" alt="">
+      簽到
     </button>
 
   </div>
@@ -2299,28 +2483,40 @@ async function logout(){
 
 const games = [
   {
+    id: "dragon",
+    name: "龍虎",
+    desc: "龍虎對決",
+    image: "./IMG_2900.png"
+  },
+  {
     id: "niu",
     name: "妞妞",
-    icon: "🐮",
-    desc: "多人同桌 · 三格共用下注"
+    desc: "多人同桌",
+    image: "./IMG_2901.png"
   },
   {
     id: "baccarat",
     name: "百家樂",
-    icon: "🃏",
-    desc: "系統莊家 · 三格共用下注"
+    desc: "經典牌桌",
+    image: "./IMG_2902.png"
   },
   {
     id: "push",
     name: "推筒子",
-    icon: "🀄",
-    desc: "多人同桌 · 三格共用下注"
+    desc: "傳統骨牌",
+    image: "./IMG_2903.png"
   },
   {
-    id: "three",
-    name: "三寶",
-    icon: "🎴",
-    desc: "多人同桌 · 三格共用下注"
+    id: "black",
+    name: "黑粒仔",
+    desc: "天九牌玩法",
+    image: "./IMG_2907.png"
+  },
+  {
+    id: "sicbo",
+    name: "骰寶",
+    desc: "經典骰子遊戲",
+    image: "./IMG_2908.png"
   }
 ];
 
@@ -2345,14 +2541,12 @@ let members = [
 function gameCard(g) {
   return `
     <div class="game-card" onclick="openGame('${g.id}')">
-      <div class="game-art ${g.id}">
-        ${g.icon}
-      </div>
-
-      <div class="game-info">
-        <strong>${g.name}</strong>
-        <span class="sub">${g.desc}</span>
-      </div>
+      <img
+        class="game-entry-image"
+        src="${g.image}"
+        alt="${g.name}"
+        draggable="false"
+      >
     </div>
   `;
 }
@@ -2616,6 +2810,27 @@ function renderProfile() {
       email;
 
     setConnectionStatus("Supabase 已連線，帳號已登入。");
+  }
+}
+
+async function shareGame() {
+  const shareData = {
+    title: "財神歡樂城",
+    text: "歡迎加入財神歡樂城！",
+    url: "https://1215wen.github.io/game/"
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("遊戲連結已複製！");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("分享功能暫時無法使用。");
+    }
   }
 }
 
