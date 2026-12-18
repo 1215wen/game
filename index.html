@@ -121,6 +121,7 @@ button {
 }
 
 #authScreen .auth-method {
+  position: relative;
   width: 100%;
   height: clamp(100px, 23vh, 160px);
   padding: 0;
@@ -131,18 +132,6 @@ button {
   background: transparent;
   cursor: pointer;
   overflow: visible;
-}
-
-#authScreen .auth-method img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-#authScreen .auth-method {
-  position: relative;
-  cursor: pointer;
   transition: transform 0.12s ease, filter 0.12s ease;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -160,6 +149,10 @@ button {
 }
 
 #authScreen .auth-method img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
   pointer-events: none;
 }
 
