@@ -2141,7 +2141,12 @@ async function initializeAuth(){
   try{
 
     // LINE 登入回跳時先完成驗證
-    await completeLineLogin();
+    const lineLoginCompleted = await completeLineLogin();
+
+    // LINE 授權成功，解除登入畫面鎖定
+    if(lineLoginCompleted){
+      manualLoginScreen = false;
+    }
 
     const {data,error} =
       await supabaseClient.auth.getSession();
@@ -2150,9 +2155,7 @@ async function initializeAuth(){
 
     if(data.session && data.session.user){
 
-      if(!manualLoginScreen){
-        await enterGame(data.session.user);
-      }
+      await enterGame(data.session.user);
 
     }else{
 
