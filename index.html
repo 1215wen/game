@@ -1338,6 +1338,128 @@ body {
   }
 }
 
+/* ===== 財神歡樂城｜底部功能列 ===== */
+
+#gameApp .bottom {
+  flex: 0 0 76px;
+  height: 76px;
+  min-height: 76px;
+  width: 100%;
+  padding: 7px 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(
+    180deg,
+    #24170f 0%,
+    #100b08 100%
+  );
+  border-top: 1px solid #b58a3b;
+  box-shadow: 0 -4px 18px #0009;
+  z-index: 20;
+}
+
+#gameApp .nav {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+}
+
+/* 左側兩個連在一起的金色長按鈕 */
+#gameApp .nav-room-actions {
+  flex: 0 0 34%;
+  height: 100%;
+  display: flex;
+  gap: 3px;
+}
+
+#gameApp .nav-room-button {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 1px solid #f5d47d;
+  border-radius: 9px;
+  background: linear-gradient(
+    180deg,
+    #f8d77e 0%,
+    #c18a32 48%,
+    #80501b 100%
+  );
+  color: #351b08;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  box-shadow:
+    inset 0 1px 3px #fff9,
+    0 2px 5px #0009;
+}
+
+#gameApp .nav-room-button span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+#gameApp .nav-room-button b {
+  font-size: clamp(10px, 1.3vw, 13px);
+  white-space: nowrap;
+}
+
+/* 中間及右側功能：不使用獨立方框 */
+#gameApp .nav-feature {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e8c77d;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  box-shadow: none;
+}
+
+#gameApp .nav-feature span {
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1;
+}
+
+#gameApp .nav-feature b {
+  font-size: clamp(9px, 1.2vw, 12px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#gameApp .nav-feature.active {
+  color: #fff0b3;
+  text-shadow: 0 0 8px #e9b84d;
+}
+
+#gameApp .nav-room-button.active {
+  filter: brightness(1.15);
+}
+
+/* 橫向小螢幕 */
+@media (max-height: 500px) {
+  #gameApp .bottom {
+    flex-basis: 64px;
+    height: 64px;
+    min-height: 64px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1628,28 +1750,48 @@ body {
 <nav class="bottom">
   <div class="nav">
 
-    <button data-page="createRoom" onclick="showPage('createRoom')">
-      <span>➕</span>創建房間
+    <div class="nav-room-actions">
+      <button class="nav-room-button"
+        data-page="createRoom"
+        onclick="showPage('createRoom')">
+        <span>＋</span>
+        <b>創建房間</b>
+      </button>
+
+      <button class="nav-room-button"
+        data-page="joinRoom"
+        onclick="showPage('joinRoom')">
+        <span>↪</span>
+        <b>加入房間</b>
+      </button>
+    </div>
+
+    <button class="nav-feature"
+      data-page="ranking"
+      onclick="showPage('ranking')">
+      <span>🏆</span>
+      <b>排行榜</b>
     </button>
 
-    <button data-page="joinRoom" onclick="showPage('joinRoom')">
-      <span>🚪</span>加入房間
+    <button class="nav-feature"
+      data-page="announcements"
+      onclick="showPage('announcements')">
+      <span>📢</span>
+      <b>公告</b>
     </button>
 
-    <button data-page="ranking" onclick="showPage('ranking')">
-      <span>🏆</span>排行榜
+    <button class="nav-feature"
+      data-page="historyPage"
+      onclick="showPage('historyPage')">
+      <span>📜</span>
+      <b>戰績</b>
     </button>
 
-    <button data-page="announcements" onclick="showPage('announcements')">
-      <span>📢</span>公告
-    </button>
-
-    <button data-page="historyPage" onclick="showPage('historyPage')">
-      <span>📜</span>戰績
-    </button>
-
-    <button data-page="checkin" onclick="showPage('checkin')">
-      <span>🎁</span>簽到
+    <button class="nav-feature"
+      data-page="checkin"
+      onclick="showPage('checkin')">
+      <span>🎁</span>
+      <b>簽到</b>
     </button>
 
   </div>
