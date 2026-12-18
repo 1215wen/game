@@ -454,22 +454,28 @@ input:focus {
    底部功能導覽按鈕
 ========================================= */
 
+
+/* =================================
+   底部中式金雕工具欄
+================================= */
+
 .bottom {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 20;
-  background: linear-gradient(
-    180deg,
-    #4b2a17,
-    #25130c 45%,
-    #120906
-  );
-  border-top: 1px solid #e0b452;
-  box-shadow:
-    0 -5px 20px #000b,
-    inset 0 1px 0 #ffe5a044;
+
+  background-image:
+    url("./EF768B7C-50D1-45D8-B0BF-2EF3BCA2C089.png");
+
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: none;
+  box-shadow: none;
+
   display: flex;
   justify-content: center;
   padding-bottom: env(safe-area-inset-bottom);
@@ -478,55 +484,51 @@ input:focus {
 .nav {
   width: 100%;
   max-width: 900px;
+
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 5px;
+
   padding: 8px 7px;
 }
 
 .nav button {
   position: relative;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  background: linear-gradient(
-    180deg,
-    rgba(104, 64, 29, .45),
-    rgba(30, 15, 9, .5)
-  );
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+
   color: #c8ad83;
   padding: 8px 2px;
-  font-size: 11px;
-  font-weight: 700;
-  box-shadow: inset 0 1px 0 #ffffff12;
+
+  box-shadow: none;
   transition: .15s;
 }
 
-.nav button span {
+.nav button img {
   display: block;
-  font-size: 21px;
-  margin-bottom: 4px;
-  filter: drop-shadow(0 2px 3px #0008);
+  width: clamp(24px, 4vw, 38px);
+  height: clamp(24px, 4vw, 38px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.nav button span {
+  display: none;
 }
 
 .nav button.active {
-  color: #fff0b5;
-  border-color: #e4b653;
-  background: linear-gradient(
-    180deg,
-    #95642b,
-    #573315 55%,
-    #32190d
-  );
-  box-shadow:
-    0 3px 0 #170b06,
-    0 0 12px #e9bd6255,
-    inset 0 1px 0 #fff8;
-  text-shadow: 0 0 8px #ffdf91;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: brightness(1.25);
 }
 
 .nav button:active {
   transform: translateY(2px);
 }
+
 
 /* =========================================
    遊戲桌面
