@@ -1895,6 +1895,44 @@ async function lineLogin(button){
 
 }
 
+/* LINE 登入回跳驗證 */
+
+async function completeLineLogin(){
+
+  const params = new URLSearchParams(
+    window.location.hash.slice(1)
+  );
+
+  const tokenHash = params.get("line_token_hash");
+
+  if(!tokenHash) return false;
+
+  // 清除網址中的一次性登入憑證
+  window.history.replaceState(
+    null,
+    document.title,
+    window.location.pathname + window.location.search
+  );
+
+  const {data,error} =
+    await supabaseClient.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: "magiclink"
+    });
+
+  if(error) throw error;
+
+  if(!data.session || !data.user){
+    throw new Error("LINE 登入驗證未能建立登入狀態。");
+  }
+
+  console.log("LINE 登入驗證成功：",data.user.id);
+
+  return true;
+
+}
+
+
 
 
 /* ==================================
