@@ -1769,6 +1769,7 @@ async function guestLogin(button){
       }
 
       manualLoginScreen = false;
+      localStorage.removeItem("caishen_manual_login_screen");
 
       await enterGame(currentSession.user);
       return;
@@ -1801,6 +1802,7 @@ async function guestLogin(button){
         }
 
         manualLoginScreen = false;
+        localStorage.removeItem("caishen_manual_login_screen");
 
         await enterGame(data.user);
         return;
@@ -1833,6 +1835,7 @@ async function guestLogin(button){
     }
 
     manualLoginScreen = false;
+    localStorage.removeItem("caishen_manual_login_screen");
 
     console.log("遊客登入成功：",data.user.id);
 
@@ -1890,6 +1893,7 @@ async function lineLogin(button){
     }
 
     manualLoginScreen = false;
+    localStorage.removeItem("caishen_manual_login_screen");
 
     window.location.href =
       "https://sxlaqmijiqfiotwcikqn.supabase.co/functions/v1/line-auth?action=start";
@@ -1938,6 +1942,9 @@ async function completeLineLogin(){
   }
 
   console.log("LINE 登入驗證成功：",data.user.id);
+  
+  manualLoginScreen = false;
+  localStorage.removeItem("caishen_manual_login_screen");
 
   return true;
 
@@ -2096,6 +2103,7 @@ async function enterGame(user){
 function returnToLogin(){
 
   manualLoginScreen = true;
+  localStorage.setItem("caishen_manual_login_screen", "1");
 
   enteringUserId = null;
   enteredUserId = null;
@@ -2147,7 +2155,8 @@ try{
 let authListenerRegistered = false;
 let enteringUserId = null;
 let enteredUserId = null;
-let manualLoginScreen = false;
+let manualLoginScreen =
+  localStorage.getItem("caishen_manual_login_screen") === "1";
 
 const GUEST_REFRESH_TOKEN_KEY =
   "caishen_guest_refresh_token";
@@ -2204,21 +2213,25 @@ async function initializeAuth(){
 
     if(data.session && data.session.user){
 
-      await enterGame(data.session.user);
+      if(!manualLoginScreen){
+        await enterGame(data.session.user);
+      }else{
+        returnToLogin();
+      }
 
     }else{
 
       returnToLogin();
-    }
+     }
 
-  }catch(error){
+    }catch(error){
 
-    console.error("讀取登入狀態失敗：",error);
+      console.error("讀取登入狀態失敗：",error);
 
-    returnToLogin();
+      returnToLogin();
 
-    showAuthMessage(
-      "讀取登入狀態失敗，請重新登入。"
+      showAuthMessage(
+        "讀取登入狀態失敗，請重新登入。"
     );
 
   }
