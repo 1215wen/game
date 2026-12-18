@@ -2616,6 +2616,28 @@ renderNotifications();
 updateCoins();
 initializeAuth();
 
+/* ==================================
+   登入按鈕｜觸控按壓動畫
+================================== */
+
+document.querySelectorAll("#authScreen .auth-method").forEach(button => {
+
+  button.addEventListener("pointerdown", () => {
+    button.style.transform = "scale(0.88) translateY(6px)";
+    button.style.filter = "brightness(1.5) drop-shadow(0 0 18px gold)";
+  });
+
+  const releaseButton = () => {
+    button.style.transform = "";
+    button.style.filter = "";
+  };
+
+  button.addEventListener("pointerup", releaseButton);
+  button.addEventListener("pointercancel", releaseButton);
+  button.addEventListener("pointerleave", releaseButton);
+
+});
+
 </script>
 
 
