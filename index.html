@@ -1735,29 +1735,70 @@ async function guestLogin(button){
 
   try{
 
-    // 先檢查目前是否保留原本的登入狀態
-    const {data: sessionData, error: sessionError} =
+    // 先檢查目前 Session
+    const {data: sessionData,error: sessionError} =
       await supabaseClient.auth.getSession();
 
     if(sessionError) throw sessionError;
 
-    // 已有匿名帳號：直接恢復，不建立新帳號
+    const currentSession = sessionData.session;
+
+    // 目前已經是遊客帳號
     if(
-      sessionData.session &&
-      sessionData.session.user &&
-      sessionData.session.user.is_anonymous
+      currentSession &&
+      currentSession.user &&
+      currentSession.user.is_anonymous
     ){
 
-      console.log(
-        "恢復原遊客帳號：",
-        sessionData.session.user.id
-      );
+      if(currentSession.refresh_token){
+        localStorage.setItem(
+          GUEST_REFRESH_TOKEN_KEY,
+          currentSession.refresh_token
+        );
+      }
 
-      // 由登入狀態監聽器進入大廳
+      manualLoginScreen = false;
+
+      await enterGame(currentSession.user);
       return;
     }
 
-    // 沒有原本的匿名 Session，才建立新遊客帳號
+    // 嘗試恢復之前保存的遊客帳號
+    const savedRefreshToken =
+      localStorage.getItem(GUEST_REFRESH_TOKEN_KEY);
+
+    if(savedRefreshToken){
+
+      const {data,error} =
+        await supabaseClient.auth.refreshSession({
+          refresh_token: savedRefreshToken
+        });
+
+      if(error) throw error;
+
+      if(
+        data.session &&
+        data.user &&
+        data.user.is_anonymous
+      ){
+
+        if(data.session.refresh_token){
+          localStorage.setItem(
+            GUEST_REFRESH_TOKEN_KEY,
+            data.session.refresh_token
+          );
+        }
+
+        manualLoginScreen = false;
+
+        await enterGame(data.user);
+        return;
+      }
+
+      throw new Error("無法恢復原本的遊客帳號。");
+    }
+
+    // 沒有舊帳號，才建立新遊客
     const {data,error} =
       await supabaseClient.auth.signInAnonymously({
         options:{
@@ -1772,6 +1813,15 @@ async function guestLogin(button){
     if(!data || !data.user){
       throw new Error("未能建立遊客帳號。");
     }
+
+    if(data.session && data.session.refresh_token){
+      localStorage.setItem(
+        GUEST_REFRESH_TOKEN_KEY,
+        data.session.refresh_token
+      );
+    }
+
+    manualLoginScreen = false;
 
     console.log("遊客登入成功：",data.user.id);
 
@@ -1795,51 +1845,54 @@ async function guestLogin(button){
 ================================== */
 
 
-function lineLogin(button) {
-  if (!supabaseReady || !supabaseClient) {
+async function lineLogin(button){
+
+  if(!supabaseReady || !supabaseClient){
     alert("系統尚未連線，請稍後再試。");
     return;
   }
 
-  if (button) button.disabled = true;
+  if(button) button.disabled = true;
 
-  window.location.href =
-    "https://sxlaqmijiqfiotwcikqn.supabase.co/functions/v1/line-auth?action=start";
-}
+  try{
 
-/* LINE 登入成功後，完成 Supabase 驗證 */
+    const {data,error} =
+      await supabaseClient.auth.getSession();
 
-async function completeLineLogin() {
-  const params = new URLSearchParams(
-    window.location.hash.slice(1)
-  );
+    if(error) throw error;
 
-  const tokenHash = params.get("line_token_hash");
+    const session = data.session;
 
-  if (!tokenHash) return false;
+    // 如果目前是遊客，先保存原帳號憑證
+    if(
+      session &&
+      session.user &&
+      session.user.is_anonymous &&
+      session.refresh_token
+    ){
 
-  // 先清除網址中的一次性登入憑證
-  window.history.replaceState(
-    null,
-    document.title,
-    window.location.pathname + window.location.search
-  );
+      localStorage.setItem(
+        GUEST_REFRESH_TOKEN_KEY,
+        session.refresh_token
+      );
 
-  const { data, error } =
-    await supabaseClient.auth.verifyOtp({
-      token_hash: tokenHash,
-      type: "magiclink"
-    });
+    }
 
-  if (error) throw error;
+    manualLoginScreen = false;
 
-  if (!data.session || !data.user) {
-    throw new Error("LINE 登入驗證未能建立登入狀態。");
+    window.location.href =
+      "https://sxlaqmijiqfiotwcikqn.supabase.co/functions/v1/line-auth?action=start";
+
+  }catch(error){
+
+    console.error("LINE 登入失敗：",error);
+
+    alert("LINE 登入失敗："+error.message);
+
+    if(button) button.disabled = false;
+
   }
 
-  console.log("LINE 登入驗證成功：", data.user.id);
-
-  return true;
 }
 
 
@@ -1992,10 +2045,20 @@ async function enterGame(user){
 
 
 function returnToLogin(){
+
+  manualLoginScreen = true;
+
+  enteringUserId = null;
+  enteredUserId = null;
+
   currentUser = null;
 
-  document.getElementById("gameApp").classList.add("hidden");
-  document.getElementById("authScreen").classList.remove("hidden");
+  document.getElementById("gameApp")
+    .classList.add("hidden");
+
+  document.getElementById("authScreen")
+    .classList.remove("hidden");
+
 }
 
 /* ==================================
@@ -2035,6 +2098,10 @@ try{
 let authListenerRegistered = false;
 let enteringUserId = null;
 let enteredUserId = null;
+let manualLoginScreen = false;
+
+const GUEST_REFRESH_TOKEN_KEY =
+  "caishen_guest_refresh_token";
 
 async function initializeAuth(){
 
@@ -2043,17 +2110,19 @@ async function initializeAuth(){
     return;
   }
 
-  // 避免重複註冊監聽器
   if(!authListenerRegistered){
 
     authListenerRegistered = true;
 
-    supabaseClient.auth.onAuthStateChange((event, session)=>{
+    supabaseClient.auth.onAuthStateChange((event,session)=>{
 
       queueMicrotask(()=>{
 
         if(session && session.user){
-          enterGame(session.user);
+
+          if(!manualLoginScreen){
+            enterGame(session.user);
+          }
 
         }else if(event === "SIGNED_OUT"){
 
@@ -2070,9 +2139,10 @@ async function initializeAuth(){
   }
 
   try{
-    // 如果是 LINE 登入回跳，先完成驗證
+
+    // LINE 登入回跳時先完成驗證
     await completeLineLogin();
-    // 先註冊監聽器，再讀取目前登入狀態
+
     const {data,error} =
       await supabaseClient.auth.getSession();
 
@@ -2080,7 +2150,9 @@ async function initializeAuth(){
 
     if(data.session && data.session.user){
 
-      await enterGame(data.session.user);
+      if(!manualLoginScreen){
+        await enterGame(data.session.user);
+      }
 
     }else{
 
@@ -2113,23 +2185,33 @@ async function logout(){
     return;
   }
 
-  const confirmed = confirm("確定要返回登入畫面嗎？");
+  const confirmed = confirm("確定要登出財神歡樂城嗎？");
   if(!confirmed) return;
 
   try{
 
-    const {data, error} =
-      await supabaseClient.auth.getUser();
+    const {data,error} =
+      await supabaseClient.auth.getSession();
 
     if(error) throw error;
 
-    // 遊客：保留原本匿名帳號與登入 Session
-    if(data.user && data.user.is_anonymous){
+    const session = data.session;
+
+    // 遊客：保存憑證，不清除登入狀態
+    if(session && session.user.is_anonymous){
+
+      if(session.refresh_token){
+        localStorage.setItem(
+          GUEST_REFRESH_TOKEN_KEY,
+          session.refresh_token
+        );
+      }
+
       returnToLogin();
       return;
     }
 
-    // 一般帳號：維持原本登出方式
+    // LINE 或其他一般帳號：正常登出
     const {error: signOutError} =
       await supabaseClient.auth.signOut();
 
