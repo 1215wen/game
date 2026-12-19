@@ -889,62 +889,6 @@ body {
 
 
 
-#gameApp .nav {
-  width: 100%;
-  height: 100%;
-
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  gap: 4px;
-
-  padding: 0;
-  align-items: center;
-}
-
-#gameApp .nav button {
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-
-  padding: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: none;
-  outline: none;
-  border-radius: 0;
-
-  background: transparent;
-  box-shadow: none;
-
-  overflow: hidden;
-  touch-action: manipulation;
-}
-
-#gameApp .nav button img {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: center;
-
-  margin: 0;
-  padding: 0;
-
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-#gameApp .nav button:active {
-  filter: brightness(1.15);
-}
-
 
 /* 其他功能頁面 */
 
@@ -1550,33 +1494,6 @@ body {
 
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
 </div>
-
-
-<nav class="bottom">
-  <div class="nav">
-
-    <!-- 排行榜 -->
-    <button data-page="ranking" onclick="showPage('ranking')">
-      <img src="./0CA63B54-3658-460D-AF3E-B2E5C87521F3.png" alt="排行榜">
-    </button>
-
-    <!-- 公告 -->
-    <button data-page="announcements" onclick="showPage('announcements')">
-      <img src="./BC86FAE6-7589-4D04-9123-EF9563876F89.png" alt="公告">
-    </button>
-
-    <!-- 戰績 -->
-    <button data-page="historyPage" onclick="showPage('historyPage')">
-      <img src="./1E4EA638-41EF-4B64-B0CE-2A070985F3C7.png" alt="戰績">
-    </button>
-
-    <!-- 簽到 -->
-    <button data-page="checkin" onclick="showPage('checkin')">
-      <img src="./12DC31D7-63DE-4CE7-9216-893E0EDE9BC4.png" alt="簽到">
-    </button>
-
-  </div>
-</nav>
 
 
 <!-- 設定彈窗 -->
