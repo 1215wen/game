@@ -251,13 +251,7 @@ h3 {
 #home {
   position: relative;
   isolation: isolate;
-  background-image:
-  linear-gradient(rgba(15, 5, 12, 0.08), rgba(15, 5, 12, 0.38)),
-  url("./918AC60A-A311-4BCF-8ABE-14060CFFE937.jpeg");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-color: #180b12;
+  background: transparent;
   min-height: calc(100vh - 80px);
   border-radius: 16px;
   overflow: hidden;
@@ -714,6 +708,14 @@ body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+
+  background-image:
+    linear-gradient(rgba(15, 5, 12, 0.08), rgba(15, 5, 12, 0.38)),
+    url("./918AC60A-A311-4BCF-8ABE-14060CFFE937.jpeg");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: #180b12;
 }
 
 /* 頂部 */
@@ -791,8 +793,7 @@ body {
   padding: 10px 14px;
   border-radius: 0;
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
+  background: transparent;
 }
 
 /* 左右布局 */
