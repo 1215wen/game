@@ -1316,6 +1316,237 @@ body {
 }
 
 
+/* =====================================
+   新版上方玩家資訊欄
+===================================== */
+
+#gameApp header.topbar {
+  position: relative;
+  flex: 0 0 72px;
+  height: 72px;
+  min-height: 72px;
+  width: 100%;
+  padding: 5px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: 10;
+}
+
+/* 左側玩家資訊總容器 */
+
+#gameApp .player-hud {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 8px;
+}
+
+/* 頭像區 */
+
+#gameApp .avatar-area {
+  position: relative;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+}
+
+#gameApp .avatar-placeholder {
+  position: absolute;
+  inset: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #17191e;
+  font-size: 25px;
+}
+
+#gameApp .avatar-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 玩家資訊框 */
+
+#gameApp .player-info-frame {
+  position: relative;
+  flex: 0 1 165px;
+  width: 165px;
+  min-width: 105px;
+  height: 54px;
+}
+
+#gameApp .player-info-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#gameApp .player-info-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 13px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#gameApp #playerNickname {
+  color: #ffe3a0;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#gameApp #playerIdDisplay {
+  color: #d5c5a6;
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+
+/* 金幣圖示 */
+
+#gameApp .coin-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* 金幣餘額框 */
+
+#gameApp .coin-balance-frame {
+  position: relative;
+  flex: 0 1 115px;
+  width: 115px;
+  min-width: 75px;
+  height: 43px;
+}
+
+#gameApp .coin-balance-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#gameApp .coin-balance-frame > b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  color: #ffe5a0;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* 右側功能按鈕 */
+
+#gameApp .top-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+#gameApp .top-actions button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 40px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#gameApp .top-actions button img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+/* 小高度橫屏 */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #gameApp header.topbar {
+    flex-basis: 62px;
+    height: 62px;
+    min-height: 62px;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+
+  #gameApp .avatar-area {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  #gameApp .player-info-frame {
+    height: 46px;
+    flex-basis: 145px;
+  }
+
+  #gameApp .coin-icon {
+    flex-basis: 27px;
+    width: 27px;
+    height: 27px;
+  }
+
+  #gameApp .coin-balance-frame {
+    height: 37px;
+    flex-basis: 100px;
+  }
+
+  #gameApp .top-actions {
+    gap: 2px;
+  }
+
+  #gameApp .top-actions button {
+    flex-basis: 32px;
+    width: 32px;
+    height: 36px;
+  }
+
+  #gameApp .top-actions button img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
 </style>
 </head>
 <body>
@@ -1357,37 +1588,76 @@ body {
 <div id="gameApp" class="hidden">
 <div class="app">
 
+
 <header class="topbar">
-  <div class="logo">
-    財神歡樂城
-    <small>CAISHEN ENTERTAINMENT</small>
+
+  <!-- 左側玩家資訊 -->
+  <div class="player-hud">
+
+    <!-- 頭像 -->
+    <div class="avatar-area">
+      <div class="avatar-placeholder">👤</div>
+      <img
+        class="avatar-frame"
+        src="./BB1969B0-0C59-45B2-AE53-A2702DFAC081.png"
+        alt="頭像框"
+      >
+    </div>
+
+    <!-- 玩家資訊框 -->
+    <div class="player-info-frame">
+      <img
+        src="./3749A797-C74F-4A7D-9FF1-A6987204F856.png"
+        alt="玩家資訊框"
+      >
+      <div class="player-info-text">
+        <span id="playerNickname">會員</span>
+        <small id="playerIdDisplay">玩家編號：讀取中...</small>
+      </div>
+    </div>
+
+    <!-- 金幣圖示 -->
+    <img
+      class="coin-icon"
+      src="./355493B8-BAEB-4702-90EB-102B948D5A50.png"
+      alt="金幣"
+    >
+
+    <!-- 金幣餘額框 -->
+    <div class="coin-balance-frame">
+      <img
+        src="./58AF118A-0AE4-4F20-BB81-E50874A5F438.png"
+        alt="金幣餘額框"
+      >
+      <b id="coinDisplay">0</b>
+    </div>
+
   </div>
 
-  <div class="player-info">
-    <span>🪙 <b id="coinDisplay">0</b></span>
-  </div>
-
+  <!-- 右側功能按鈕 -->
   <div class="top-actions">
 
     <button onclick="shareGame()" aria-label="分享">
       <img src="./IMG_2899.webp" alt="分享">
     </button>
-    
+
     <button onclick="openCustomerService()" aria-label="客服">
       <img src="./IMG_2896.webp" alt="客服">
     </button>
-    
+
     <button onclick="showPage('notifications')" aria-label="信件">
       <img src="./IMG_2897.webp" alt="信件">
       <i id="mailBadge" class="mail-badge hidden">0</i>
     </button>
-    
+
     <button onclick="openSettings()" aria-label="設定">
       <img src="./IMG_2895.webp" alt="設定">
     </button>
 
   </div>
+
 </header>
+
 
 
 <main>
@@ -1961,6 +2231,7 @@ async function loadPlayerData(){
     }
 
     playerProfile = profile;
+    updatePlayerHeader();
 
     // 讀取正式錢包
     const {data:wallet,error:walletError} =
@@ -2509,14 +2780,39 @@ function playRound() {
 }
 
 
+
+function updatePlayerHeader() {
+
+  const nickname = document.getElementById("playerNickname");
+  const playerId = document.getElementById("playerIdDisplay");
+
+  if (nickname) {
+    nickname.textContent =
+      playerProfile?.display_name || "會員";
+  }
+
+  if (playerId) {
+    playerId.textContent =
+      "玩家編號：" + (playerProfile?.player_id || "--");
+  }
+
+}
+
 function updateCoins() {
 
-  document.getElementById("coinDisplay").textContent =
-    coins.toLocaleString();
+  const coinDisplay = document.getElementById("coinDisplay");
+  const profileCoins = document.getElementById("profileCoins");
 
-  document.getElementById("profileCoins").textContent =
-    coins.toLocaleString();
+  if (coinDisplay) {
+    coinDisplay.textContent = coins.toLocaleString();
+  }
+
+  if (profileCoins) {
+    profileCoins.textContent = coins.toLocaleString();
+  }
+
 }
+
 
 
 function renderTablePlayers() {
