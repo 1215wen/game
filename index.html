@@ -884,7 +884,7 @@ body {
 }
 
 /* =================================
-   底部工具欄｜黑金圖片導航
+   底部工具欄｜統一比例
 ================================= */
 
 #gameApp .bottom {
@@ -896,6 +896,7 @@ body {
   height: 90px;
   min-height: 90px;
 
+  background-color: transparent;
   background-image: url("./5C920DC7-B248-4A5E-A89C-AFD55DCE9C29.png");
   background-size: 100% 100%;
   background-position: center;
@@ -904,8 +905,8 @@ body {
   border: none;
   box-shadow: none;
 
-  padding: 6px 12px;
-  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  padding: 5px 12px;
+  padding-bottom: max(5px, env(safe-area-inset-bottom));
 
   box-sizing: border-box;
 
@@ -923,9 +924,9 @@ body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  gap: clamp(4px, 1vw, 12px);
+  gap: 4px;
 
-  padding: 0 2px;
+  padding: 0;
   align-items: center;
 }
 
@@ -1026,14 +1027,6 @@ body {
   #gameApp .player-info {
     padding: 6px 10px;
     font-size: 12px;
-  }
-
-  #gameApp .bottom {
-    flex-basis: 62px;
-    height: 62px;
-    min-height: 62px;
-    padding: 4px 10px;
-    padding-bottom: max(4px, env(safe-area-inset-bottom));
   }
 
   #gameApp #home {
