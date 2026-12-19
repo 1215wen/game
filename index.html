@@ -166,7 +166,6 @@ button {
 .app {
   max-width: 1450px;
   margin: auto;
-  padding-bottom: 100px;
 }
 
 /* 頂部標題列 */
@@ -628,10 +627,6 @@ footer {
   .hero .symbol {
     font-size: 58px;
   }
-
-  .nav button {
-    font-size: 10px;
-  }
 }
 
 /* 手機橫向 */
@@ -888,19 +883,20 @@ body {
   font-size: 11px;
 }
 
-/* 底部導覽列 */
-
+/* =================================
+   底部工具欄｜黑金圖片導航
+================================= */
 
 #gameApp .bottom {
   position: relative;
-  inset: auto;
   z-index: 20;
+
   flex: 0 0 90px;
   width: 100%;
   height: 90px;
   min-height: 90px;
 
-  background-image: url("./2895F577-7E54-47FF-93BA-F9C39996848E.jpeg");
+  background-image: url("./9C5F01F8-DBEE-433C-B254-9D936E3DEB9D.png");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -908,45 +904,72 @@ body {
   border: none;
   box-shadow: none;
 
-  padding: 5px 10px;
-  padding-bottom: max(5px, env(safe-area-inset-bottom));
+  padding: 6px 12px;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+
   box-sizing: border-box;
+
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
 }
 
 #gameApp .nav {
   width: 100%;
-  max-width: none;
   height: 100%;
+
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  padding: 2px 0;
+
+  gap: clamp(4px, 1vw, 12px);
+
+  padding: 0 2px;
+  align-items: center;
 }
 
 #gameApp .nav button {
+  width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 4px 2px;
+
+  padding: 0;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: transparent;
+  justify-content: center;
+
   border: none;
+  outline: none;
+  border-radius: 0;
+
+  background: transparent;
   box-shadow: none;
+
+  overflow: hidden;
+  touch-action: manipulation;
 }
 
 #gameApp .nav button img {
   display: block;
-  width: clamp(38px, 5.5vw, 58px);
-  height: clamp(38px, 5.5vw, 58px);
+
+  width: 100%;
+  height: 100%;
+
   object-fit: contain;
-  margin: 0 auto;
+  object-position: center;
+
+  margin: 0;
+  padding: 0;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-#gameApp .nav button span {
-  display: none;
+#gameApp .nav button:active {
+  filter: brightness(1.15);
 }
 
 
@@ -1009,6 +1032,8 @@ body {
     flex-basis: 62px;
     height: 62px;
     min-height: 62px;
+    padding: 4px 10px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
   }
 
   #gameApp #home {
@@ -1219,18 +1244,6 @@ body {
   color: #ffe5b0;
 }
 
-/* =================================
-   底部圖片導航
-================================= */
-
-#gameApp .nav button {
-  padding: 0;
-  border: none;
-  outline: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
 
 /* =================================
    右上角圖片按鈕
@@ -1577,20 +1590,24 @@ body {
 <nav class="bottom">
   <div class="nav">
 
+    <!-- 排行榜 -->
     <button data-page="ranking" onclick="showPage('ranking')">
-      <img src="./72BB2532-47ED-479E-A398-66A47F8FDA30.png" alt="排行榜">
+      <img src="./AA0DE9F7-D247-4D37-8EED-CC42E61E353B.png" alt="排行榜">
     </button>
 
+    <!-- 公告 -->
     <button data-page="announcements" onclick="showPage('announcements')">
-      <img src="./8794C086-9C17-4368-965A-FDF6225C9AEA.png" alt="公告">
+      <img src="./53AA7A4C-AC2C-4F4D-B139-86BB1BE194C5.png" alt="公告">
     </button>
 
+    <!-- 戰績 -->
     <button data-page="historyPage" onclick="showPage('historyPage')">
-      <img src="./D65BA781-F4AE-4C6C-9091-64098ED822D5.png" alt="戰績">
+      <img src="./585B6920-EC7B-4CA7-B535-41D4C8CF55E8.png" alt="戰績">
     </button>
 
+    <!-- 簽到 -->
     <button data-page="checkin" onclick="showPage('checkin')">
-      <img src="./2C9BE17C-5628-4C76-841E-C79AB27B3B4C.png" alt="簽到">
+      <img src="./000ABD5B-D414-4BBF-B47A-733BED18E7FB.png" alt="簽到">
     </button>
 
   </div>
