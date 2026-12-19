@@ -883,6 +883,38 @@ body {
   font-size: 11px;
 }
 
+/* =================================
+   底部工具欄
+================================= */
+<nav class="bottom">
+
+  <div class="toolbar-frame">
+    <img src="./5C920DC7-B248-4A5E-A89C-AFD55DCE9C29.png" alt="工具欄外框">
+  </div>
+
+  <div class="toolbar-buttons">
+
+    <button type="button" onclick="showPage('ranking')">
+      <img src="./0CA63B54-3658-460D-AF3E-B2E5C87521F3.png" alt="排行榜">
+    </button>
+
+    <button type="button" onclick="showPage('announcements')">
+      <img src="./BC86FAE6-7589-4D04-9123-EF9563876F89.png" alt="公告">
+    </button>
+
+    <button type="button" onclick="showPage('historyPage')">
+      <img src="./1E4EA638-41EF-4B64-B0CE-2A070985F3C7.png" alt="戰績">
+    </button>
+
+    <button type="button" onclick="showPage('checkin')">
+      <img src="./12DC31D7-63DE-4CE7-9216-893E0EDE9BC4.png" alt="簽到">
+    </button>
+
+  </div>
+
+</nav>
+
+
 /* 其他功能頁面 */
 
 #gameApp .page:not(#home) {
@@ -1202,53 +1234,52 @@ body {
   }
 }
 
+
 /* =====================================
-   正式底部工具欄｜全部保留原始比例
+   底部工具欄｜縮小自動適應
 ===================================== */
 
 #gameApp .bottom {
   position: relative;
   z-index: 20;
 
-  flex: 0 0 auto;
+  flex: 0 0 72px;
   width: 100%;
-  height: auto;
-  min-height: 0;
+  height: 72px;
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   padding: 0;
   margin: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
   background: transparent;
   border: none;
   box-shadow: none;
-
-  overflow: visible;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
-/* 工具框 */
+/* 工具欄外框 */
 
 #gameApp .toolbar-frame {
-  position: relative;
-  width: 100%;
-  height: auto;
+  position: absolute;
+  inset: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   pointer-events: none;
 }
 
 #gameApp .toolbar-frame img {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: none;
-  max-height: none;
-  object-fit: none;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 /* 四個按鈕排列 */
@@ -1258,26 +1289,17 @@ body {
   z-index: 2;
   inset: 0;
 
-  width: 100%;
-  height: 100%;
-
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   justify-items: center;
-
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
 }
 
 /* 按鈕本身 */
 
 #gameApp .toolbar-buttons button {
-  width: auto;
-  height: auto;
-  min-width: 0;
-  min-height: 0;
+  width: 100%;
+  height: 100%;
 
   display: flex;
   align-items: center;
@@ -1290,28 +1312,20 @@ body {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-
-  cursor: pointer;
-  overflow: visible;
-  touch-action: manipulation;
 }
 
-/* 按鈕圖片：原始尺寸 */
+/* 按鈕圖片 */
 
 #gameApp .toolbar-buttons button img {
   display: block;
 
   width: auto;
   height: auto;
+  max-width: 85%;
+  max-height: 85%;
 
-  max-width: none;
-  max-height: none;
-
-  object-fit: none;
+  object-fit: contain;
   object-position: center;
-
-  padding: 0;
-  margin: 0;
 
   pointer-events: none;
   user-select: none;
@@ -1323,6 +1337,7 @@ body {
 #gameApp .toolbar-buttons button:active {
   transform: scale(0.96);
 }
+
 
 </style>
 </head>
@@ -1606,33 +1621,6 @@ body {
 </section>
 
 </main>
-<nav class="bottom">
-
-  <div class="toolbar-frame">
-    <img src="./5C920DC7-B248-4A5E-A89C-AFD55DCE9C29.png" alt="工具欄外框">
-  </div>
-
-  <div class="toolbar-buttons">
-
-    <button type="button" onclick="showPage('ranking')">
-      <img src="./0CA63B54-3658-460D-AF3E-B2E5C87521F3.png" alt="排行榜">
-    </button>
-
-    <button type="button" onclick="showPage('announcements')">
-      <img src="./BC86FAE6-7589-4D04-9123-EF9563876F89.png" alt="公告">
-    </button>
-
-    <button type="button" onclick="showPage('historyPage')">
-      <img src="./1E4EA638-41EF-4B64-B0CE-2A070985F3C7.png" alt="戰績">
-    </button>
-
-    <button type="button" onclick="showPage('checkin')">
-      <img src="./12DC31D7-63DE-4CE7-9216-893E0EDE9BC4.png" alt="簽到">
-    </button>
-
-  </div>
-
-</nav>
 
 <footer>財神歡樂城 · 娛樂遊戲原型 · 虛擬金幣不可兌現</footer>
 </div>
