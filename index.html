@@ -1557,6 +1557,231 @@ body {
   color: #e8c477;
 }
 
+/* =========================================
+   玩家資料彈窗｜正式素材版
+========================================= */
+
+#gameApp .player-info-frame {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(5px);
+}
+
+.player-modal-panel {
+  position: relative;
+
+  width: min(520px, 92vw);
+  min-height: 300px;
+
+  padding: 55px 55px 35px;
+
+  background-image:
+    url("./0D966BF3-02EE-439C-9572-9CCF14ACEA55.png");
+
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-modal-title {
+  margin: 0 0 18px;
+  color: #ffe5a0;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 2px 5px #000;
+}
+
+/* 關閉 X */
+
+.player-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 27px;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.player-modal-close img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 玩家文字框 */
+
+.player-field {
+  position: relative;
+
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  margin: 5px 0;
+}
+
+.player-field > img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* 暱稱輸入 */
+
+.player-field input {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: #ffe5a0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* 儲存按鈕 */
+
+.player-save-button {
+  width: 100%;
+  height: 40px;
+
+  margin: 8px 0;
+
+  border: 1px solid #ffe5a0;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    180deg,
+    #fff0b0,
+    #d99b36
+  );
+
+  color: #351707;
+  font-weight: 900;
+}
+
+/* 玩家 ID */
+
+.player-id-field {
+  padding: 0 15px;
+}
+
+.player-id-field span {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-width: 0;
+
+  color: #ffe5a0;
+  font-size: 14px;
+  font-weight: 900;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-copy-button {
+  position: relative;
+  z-index: 2;
+
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+
+  padding: 3px;
+  border: none;
+  background: transparent;
+}
+
+.player-copy-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#nicknameStatus {
+  min-height: 16px;
+  margin: 3px 0;
+
+  color: #ffe5a0;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* 小高度橫屏 */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+  .player-modal-panel {
+    width: min(480px, 75vw);
+    min-height: 260px;
+    padding: 40px 48px 22px;
+  }
+
+  .player-modal-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .player-field {
+    height: 40px;
+  }
+
+  .player-save-button {
+    height: 34px;
+    margin: 5px 0;
+  }
+
+  .player-modal-close {
+    top: 18px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+  }
+
+}
+
 </style>
 </head>
 <body>
@@ -1615,16 +1840,14 @@ body {
     </div>
 
     <!-- 玩家資訊框 -->
-    <div class="player-info-frame">
-      <img
-        src="./1AA2CD3F-ECE0-4A92-8357-4C77337233A5.png"
-        alt="玩家資訊框"
-      >
-      <div class="player-info-text">
-        <span id="playerNickname">會員</span>
-        <small id="playerIdDisplay">ID：讀取中...</small>
-      </div>
-    </div>
+    <div
+      class="player-info-frame"
+      onclick="openPlayerModal()"
+      role="button"
+      tabindex="0"
+      aria-label="開啟玩家資料"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPlayerModal();}"
+    >
 
     <!-- 金幣餘額框 -->
     <div class="coin-balance-frame">
@@ -1733,61 +1956,6 @@ body {
   <h2>邀請通知</h2>
   <div id="notificationsList">
     <div class="empty">登入及通知功能完成後，這裡會顯示你的邀請。</div>
-  </div>
-</section>
-
-<section class="page" id="profile">
-  <h2>個人中心</h2>
-  <div class="card">
-    <div class="row">
-      <strong id="profileName">👤 會員</strong>
-      <span class="tag">已登入</span>
-    </div>
-    <!-- 暱稱修改區 -->
-    <div class="nickname-editor">
-      <label for="nicknameInput">玩家暱稱</label>
-      <input
-        id="nicknameInput"
-        type="text"
-        maxlength="10"
-        placeholder="請輸入新的暱稱"
-      >
-      <button type="button" onclick="saveNickname()">
-        儲存暱稱
-      </button>
-      <p id="nicknameStatus"></p>
-    </div>
-    <p class="sub" id="profileEmail"></p>
-    <p class="sub">ID：<b id="profilePlayerId">讀取中...</b></p>
-    <p class="sub">平台身分：<b id="profileRole">讀取中...</b></p>
-    <p class="sub" id="connectionStatus">正在檢查 Supabase 連線設定…</p>
-
-    <div class="stat-grid">
-      <div class="stat">
-        <span class="sub">正式錢包金幣</span>
-        <b id="profileCoins">10000</b>
-      </div>
-      <div class="stat">
-        <span class="sub">遊戲局數（本機）</span>
-        <b id="roundCount">0</b>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>遊戲紀錄</h3>
-    <div id="history" class="sub">目前沒有遊戲紀錄。</div>
-  </div>
-
-  <div class="notice">
-    本頁目前仍是前端原型。示範金幣不會寫入資料庫，也不能視為正式帳戶餘額。
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <h3>帳號設定</h3>
-    <p class="sub">目前登入帳號：<span id="accountEmail">--</span></p>
-    <button class="btn danger" style="width:100%;margin-top:8px"
-      onclick="logout()">登出帳號</button>
   </div>
 </section>
 
@@ -1937,18 +2105,84 @@ body {
         <span>🔊 音效</span>
         <span>設定中</span>
       </div>
-
-      <div class="settings-item">
-        <span>👤 個人資料</span>
-        <button onclick="closeSettings();showPage('profile')">
-          查看
-        </button>
-      </div>
     </div>
 
     <button class="settings-close" onclick="closeSettings()">
       關閉
     </button>
+
+  </div>
+</div>
+<!-- 財神歡樂城｜玩家資料彈窗 -->
+<div id="playerModal" class="player-modal hidden">
+
+  <div class="player-modal-panel">
+
+    <!-- 關閉按鈕 -->
+    <button
+      type="button"
+      class="player-modal-close"
+      onclick="closePlayerModal()"
+      aria-label="關閉"
+    >
+      <img
+        src="./B446F2C5-9A7F-4FFA-87DA-C0145AD8491E.png"
+        alt="關閉"
+      >
+    </button>
+
+    <h2 class="player-modal-title">玩家資料</h2>
+
+    <!-- 暱稱 -->
+    <div class="player-field">
+
+      <img
+        src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
+        alt=""
+      >
+
+      <input
+        id="nicknameInput"
+        type="text"
+        maxlength="10"
+        placeholder="請輸入玩家暱稱"
+      >
+
+    </div>
+
+    <button
+      type="button"
+      class="player-save-button"
+      onclick="saveNickname()"
+    >
+      儲存暱稱
+    </button>
+
+    <p id="nicknameStatus"></p>
+
+    <!-- 玩家 ID -->
+    <div class="player-field player-id-field">
+
+      <img
+        src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
+        alt=""
+      >
+
+      <span id="modalPlayerId">ID：讀取中...</span>
+
+      <button
+        type="button"
+        class="player-copy-button"
+        onclick="copyPlayerId()"
+        aria-label="複製玩家 ID"
+      >
+        <img
+          src="./5632E8DC-B938-4D84-B037-78A7FD2321F5.png"
+          alt="複製"
+        >
+      </button>
+
+    </div>
 
   </div>
 </div>
@@ -2228,9 +2462,6 @@ async function loadPlayerData(){
 
   setConnectionStatus("正在讀取玩家資料與錢包...");
 
-  document.getElementById("profilePlayerId").textContent = "讀取中...";
-  document.getElementById("profileRole").textContent = "讀取中...";
-
   try{
 
     // 讀取玩家基本資料
@@ -2273,15 +2504,6 @@ async function loadPlayerData(){
 
     walletLoaded = true;
 
-    document.getElementById("profilePlayerId").textContent =
-      profile.player_id || "--";
-
-    document.getElementById("profileRole").textContent =
-      profile.platform_role || "member";
-
-    document.getElementById("profileName").textContent =
-      "👤 "+(profile.display_name || "會員");
-
     setConnectionStatus("玩家資料及正式錢包讀取成功。");
 
     updateCoins();
@@ -2292,9 +2514,6 @@ async function loadPlayerData(){
 
     walletLoaded = false;
     coins = 0;
-
-    document.getElementById("profilePlayerId").textContent = "--";
-    document.getElementById("profileRole").textContent = "--";
 
     setConnectionStatus("資料讀取失敗："+error.message);
 
@@ -2328,8 +2547,6 @@ async function enterGame(user){
     setConnectionStatus("正在連接玩家資料...");
 
     await loadPlayerData();
-
-    renderProfile();
 
     showPage("home");
 
@@ -2663,7 +2880,6 @@ function showPage(id) {
 
   if (id === "club") renderMembers();
   if (id === "notifications") renderNotifications();
-  if (id === "profile") renderProfile();
 }
 
 
@@ -2686,6 +2902,66 @@ function closeSettings() {
   if (!modal) return;
 
   modal.classList.add("hidden");
+}
+/* ==================================
+   玩家資料彈窗
+================================== */
+
+function openPlayerModal() {
+
+  if (!currentUser || !playerProfile) {
+    alert("玩家資料尚未讀取完成，請稍後再試。");
+    return;
+  }
+
+  const modal = document.getElementById("playerModal");
+  const input = document.getElementById("nicknameInput");
+  const playerId = document.getElementById("modalPlayerId");
+  const status = document.getElementById("nicknameStatus");
+
+  input.value = playerProfile.display_name || "";
+  playerId.textContent = "ID：" + (playerProfile.player_id || "--");
+  status.textContent = "";
+
+  modal.classList.remove("hidden");
+}
+
+function closePlayerModal() {
+
+  document.getElementById("playerModal")
+    .classList.add("hidden");
+
+}
+
+async function copyPlayerId() {
+
+  if (!playerProfile || !playerProfile.player_id) {
+    alert("玩家 ID 尚未讀取完成。");
+    return;
+  }
+
+  const id = playerProfile.player_id;
+
+  try {
+
+    await navigator.clipboard.writeText(id);
+    alert("玩家 ID 已複製！");
+
+  } catch (error) {
+
+    const temp = document.createElement("textarea");
+    temp.value = id;
+
+    document.body.appendChild(temp);
+    temp.select();
+
+    const success = document.execCommand("copy");
+    temp.remove();
+
+    alert(success ? "玩家 ID 已複製！" : "複製失敗，請手動複製。");
+
+  }
+
 }
 
 
@@ -2816,6 +3092,7 @@ function updatePlayerHeader() {
 }
    
 async function saveNickname() {
+
   const input = document.getElementById("nicknameInput");
   const status = document.getElementById("nicknameStatus");
 
@@ -2831,7 +3108,7 @@ async function saveNickname() {
     return;
   }
 
-  if (newName.length > 10) {
+  if ([...newName].length > 10) {
     status.textContent = "暱稱最多 10 個字";
     return;
   }
@@ -2839,6 +3116,7 @@ async function saveNickname() {
   status.textContent = "正在儲存...";
 
   try {
+
     const { data, error } = await supabaseClient
       .from("profiles")
       .update({
@@ -2853,15 +3131,17 @@ async function saveNickname() {
     playerProfile.display_name = data.display_name;
 
     updatePlayerHeader();
-    renderProfile();
 
     input.value = data.display_name;
     status.textContent = "暱稱修改成功！";
 
   } catch (error) {
+
     console.error("暱稱修改失敗：", error);
     status.textContent = "儲存失敗，請檢查資料庫權限";
+
   }
+
 }
 
 function updateCoins() {
@@ -2924,47 +3204,6 @@ function renderMembers() {
         <span class="tag">${m.role}</span>
       </div>
     `).join("");
-}
-
-
-/* ==================================
-   個人中心
-================================== */
-
-function renderProfile() {
-
-  updateCoins();
-
-  document.getElementById("roundCount").textContent =
-    rounds;
-
-  document.getElementById("history").innerHTML =
-    history.length
-      ? history.slice(0, 15).map(x => `<p>• ${x}</p>`).join("")
-      : "目前沒有遊戲紀錄。";
-
-  if (currentUser) {
-
-    const email = currentUser.email || "未提供 Email";
-    const metadata = currentUser.user_metadata || {};
-
-    const displayName =
-      playerProfile?.display_name ||
-      metadata.display_name ||
-      email.split("@")[0] ||
-      "會員";
-
-    document.getElementById("profileName").textContent =
-      "👤 " + displayName;
-
-    document.getElementById("profileEmail").textContent =
-      email;
-
-    document.getElementById("accountEmail").textContent =
-      email;
-
-    setConnectionStatus("Supabase 已連線，帳號已登入。");
-  }
 }
 
 async function shareGame() {
