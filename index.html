@@ -1323,9 +1323,9 @@ body {
 
 #gameApp header.topbar {
   position: relative;
-  flex: 0 0 76px;
-  height: 76px;
-  min-height: 76px;
+  flex: 0 0 68px;
+  height: 68px;
+  min-height: 68px;
   width: 100%;
   padding: 0 10px 0 0;
 
@@ -1354,9 +1354,9 @@ body {
 
 #gameApp .avatar-area {
   position: relative;
-  flex: 0 0 70px;
-  width: 70px;
-  height: 70px;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
 }
 
 #gameApp .avatar-placeholder {
@@ -1383,9 +1383,9 @@ body {
 
 #gameApp .player-info-frame {
   position: relative;
-  flex: 0 0 222px;
-  width: 222px;
-  height: 74px;
+  flex: 0 0 198px;
+  width: 198px;
+  height: 66px;
 }
 
 #gameApp .player-info-frame > img {
@@ -1430,9 +1430,9 @@ body {
 
 #gameApp .coin-balance-frame {
   position: relative;
-  flex: 0 0 156px;
-  width: 156px;
-  height: 52px;
+  flex: 0 0 138px;
+  width: 138px;
+  height: 46px;
 }
 
 #gameApp .coin-balance-frame > img {
@@ -1494,9 +1494,9 @@ body {
 @media (orientation: landscape) and (max-height: 500px) {
 
   #gameApp header.topbar {
-    flex-basis: 76px;
-    height: 76px;
-    min-height: 76px;
+    flex-basis: 68px;
+    height: 68px;
+    min-height: 68px;
     padding: 0 10px 0 0;
     gap: 6px;
   }
@@ -1506,21 +1506,21 @@ body {
   }
 
   #gameApp .avatar-area {
-    flex-basis: 70px;
-    width: 70px;
-    height: 70px;
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
   }
 
   #gameApp .player-info-frame {
-    flex-basis: 222px;
-    width: 222px;
-    height: 74px;
+    flex-basis: 198px;
+    width: 198px;
+    height: 66px;
   }
 
   #gameApp .coin-balance-frame {
-    flex-basis: 156px;
-    width: 156px;
-    height: 52px;
+    flex-basis: 138px;
+    width: 138px;
+    height: 46px;
   }
 
 }
@@ -1590,7 +1590,7 @@ body {
       >
       <div class="player-info-text">
         <span id="playerNickname">會員</span>
-        <small id="playerIdDisplay">玩家編號：讀取中...</small>
+        <small id="playerIdDisplay">ID：讀取中...</small>
       </div>
     </div>
 
@@ -1712,7 +1712,7 @@ body {
       <span class="tag">已登入</span>
     </div>
     <p class="sub" id="profileEmail"></p>
-    <p class="sub">玩家編號：<b id="profilePlayerId">讀取中...</b></p>
+    <p class="sub">ID：<b id="profilePlayerId">讀取中...</b></p>
     <p class="sub">平台身分：<b id="profileRole">讀取中...</b></p>
     <p class="sub" id="connectionStatus">正在檢查 Supabase 連線設定…</p>
 
@@ -2764,7 +2764,7 @@ function updatePlayerHeader() {
 
   if (playerId) {
     playerId.textContent =
-      "玩家編號：" + (playerProfile?.player_id || "--");
+      "ID：" + (playerProfile?.player_id || "--");
   }
 
 }
