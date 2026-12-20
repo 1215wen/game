@@ -1808,7 +1808,7 @@ body {
   flex: 0 0 35px;
   width: 35px;
   height: 35px;
-  transform: translateX(50px);
+  transform: translateX(65px);
 
   padding: 3px;
   border: none;
@@ -3345,6 +3345,246 @@ document.querySelectorAll("#authScreen .auth-method").forEach(button => {
 
 });
 
+</script>
+
+
+<script>
+/* =========================================
+   財神歡樂城｜全站圖片透明外圍點擊範圍偵測
+   只排除圖片外圍透明留白
+   保留圖片內部中空區域的點擊
+========================================= */
+
+(function () {
+
+  const imageBoundsCache = new WeakMap();
+
+  // 取得圖片真正有內容的最外圍矩形
+  function getImageBounds(img) {
+
+    if (imageBoundsCache.has(img)) {
+      return imageBoundsCache.get(img);
+    }
+
+    if (!img.complete || !img.naturalWidth || !img.naturalHeight) {
+      return null;
+    }
+
+    try {
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+
+      const ctx = canvas.getContext("2d", {
+        willReadFrequently: true
+      });
+
+      ctx.drawImage(img, 0, 0);
+
+      const pixels = ctx.getImageData(
+        0, 0,
+        canvas.width,
+        canvas.height
+      ).data;
+
+      let minX = canvas.width;
+      let minY = canvas.height;
+      let maxX = -1;
+      let maxY = -1;
+
+      for (let y = 0; y < canvas.height; y++) {
+
+        for (let x = 0; x < canvas.width; x++) {
+
+          const alpha = pixels[(y * canvas.width + x) * 4 + 3];
+
+          if (alpha > 8) {
+
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+
+          }
+
+        }
+
+      }
+
+      if (maxX < 0 || maxY < 0) {
+        return null;
+      }
+
+      const result = {
+        left: minX,
+        top: minY,
+        right: maxX + 1,
+        bottom: maxY + 1
+      };
+
+      imageBoundsCache.set(img, result);
+
+      return result;
+
+    } catch (error) {
+
+      // 無法讀取圖片時，不影響原本按鈕功能
+      console.warn("圖片透明邊界讀取失敗：", img.src, error);
+
+      return null;
+
+    }
+
+  }
+
+
+  // 判斷點擊位置是否落在圖片有效內容範圍
+  function isInsideImageContent(img, x, y) {
+
+    const bounds = getImageBounds(img);
+
+    if (!bounds) return true;
+
+    const rect = img.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return true;
+
+    const style = getComputedStyle(img);
+    const fit = style.objectFit;
+
+    let drawWidth = rect.width;
+    let drawHeight = rect.height;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    if (fit === "contain" || fit === "scale-down") {
+
+      let scale = Math.min(
+        rect.width / img.naturalWidth,
+        rect.height / img.naturalHeight
+      );
+
+      if (fit === "scale-down") {
+        scale = Math.min(1, scale);
+      }
+
+      drawWidth = img.naturalWidth * scale;
+      drawHeight = img.naturalHeight * scale;
+
+      offsetX = (rect.width - drawWidth) / 2;
+      offsetY = (rect.height - drawHeight) / 2;
+
+    } else if (fit === "cover") {
+
+      const scale = Math.max(
+        rect.width / img.naturalWidth,
+        rect.height / img.naturalHeight
+      );
+
+      drawWidth = img.naturalWidth * scale;
+      drawHeight = img.naturalHeight * scale;
+
+      offsetX = (rect.width - drawWidth) / 2;
+      offsetY = (rect.height - drawHeight) / 2;
+
+    }
+
+    const left =
+      rect.left + offsetX +
+      bounds.left / img.naturalWidth * drawWidth;
+
+    const right =
+      rect.left + offsetX +
+      bounds.right / img.naturalWidth * drawWidth;
+
+    const top =
+      rect.top + offsetY +
+      bounds.top / img.naturalHeight * drawHeight;
+
+    const bottom =
+      rect.top + offsetY +
+      bounds.bottom / img.naturalHeight * drawHeight;
+
+    // 同時限制在圖片本身的顯示範圍內
+    const visibleLeft = Math.max(left, rect.left);
+    const visibleRight = Math.min(right, rect.right);
+    const visibleTop = Math.max(top, rect.top);
+    const visibleBottom = Math.min(bottom, rect.bottom);
+
+    return (
+      x >= visibleLeft &&
+      x <= visibleRight &&
+      y >= visibleTop &&
+      y <= visibleBottom
+    );
+
+  }
+
+
+  // 找出目前點擊的可操作按鈕
+  function getClickableElement(target) {
+
+    if (!(target instanceof Element)) return null;
+
+    return target.closest(
+      'button, a[href], [role="button"], [onclick]'
+    );
+
+  }
+
+
+  // 檢查點擊是否落在圖片透明外圍
+  function checkTransparentArea(event) {
+
+    const clickable = getClickableElement(event.target);
+
+    if (!clickable) return;
+
+    const img = clickable.querySelector("img");
+
+    // 純文字按鈕不處理
+    if (!img) return;
+
+    // 圖片尚未載入時不阻擋
+    if (!img.complete || !img.naturalWidth) return;
+
+    // 找不到座標的鍵盤操作保留原功能
+    if (
+      typeof event.clientX !== "number" ||
+      typeof event.clientY !== "number"
+    ) return;
+
+    const inside = isInsideImageContent(
+      img,
+      event.clientX,
+      event.clientY
+    );
+
+    if (!inside) {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+    }
+
+  }
+
+
+  // 在事件到達按鈕之前先檢查
+  document.addEventListener(
+    "pointerdown",
+    checkTransparentArea,
+    true
+  );
+
+  document.addEventListener(
+    "click",
+    checkTransparentArea,
+    true
+  );
+
+})();
 </script>
 
 
