@@ -137,11 +137,6 @@ button {
   touch-action: manipulation;
 }
 
-#authScreen .auth-method:active {
-  transform: scale(0.82) translateY(8px);
-  filter: brightness(1.5) drop-shadow(0 0 18px gold);
-}
-
 #authScreen .auth-method:focus-visible {
   outline: 2px solid #e8bd62;
   outline-offset: 5px;
@@ -331,14 +326,6 @@ h3 {
     0 7px 15px #0008,
     inset 0 1px 0 #ffffffcc;
   transition: transform .15s, box-shadow .15s, filter .15s;
-}
-
-.btn:active {
-  transform: translateY(3px);
-  box-shadow:
-    0 1px 0 #704014,
-    inset 0 2px 5px #0004;
-  filter: brightness(.95);
 }
 
 .btn.secondary {
@@ -1093,10 +1080,6 @@ body {
   border-radius: 0;
 }
 
-#gameApp .game-card:active {
-  transform: scale(.94);
-}
-
 #gameApp .game-entry-image {
   display: block;
   width: 90%;
@@ -1281,14 +1264,6 @@ body {
   user-select: none;
   -webkit-user-drag: none;
 }
-
-/* 按下效果 */
-
-#gameApp .toolbar-buttons button:active {
-  transform: scale(0.96);
-}
-
-
 
 /* =====================================
    上方玩家資訊欄｜正式等比例放大版
@@ -1865,6 +1840,38 @@ body {
     height: 34px;
     margin: 5px 0;
   }
+}
+   
+/* ==================================
+   財神歡樂城｜全站統一金色按壓效果
+================================== */
+
+/* 所有可操作元素 */
+#gameApp button,
+#gameApp [role="button"],
+#gameApp [onclick],
+#authScreen button,
+#authScreen [role="button"],
+#authScreen [onclick] {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.12s ease,
+    filter 0.12s ease,
+    opacity 0.12s ease;
+}
+
+/* 統一按下效果 */
+#gameApp button:active,
+#gameApp [role="button"]:active,
+#gameApp [onclick]:active,
+#authScreen button:active,
+#authScreen [role="button"]:active,
+#authScreen [onclick]:active {
+  transform: scale(0.92);
+  filter: brightness(1.35)
+          drop-shadow(0 0 8px gold)
+          drop-shadow(0 0 14px rgba(255, 190, 40, 0.8));
+  opacity: 0.95;
 }
 
 </style>
@@ -3344,29 +3351,7 @@ renderMembers();
 renderNotifications();
 updateCoins();
 initializeAuth();
-
-/* ==================================
-   登入按鈕｜觸控按壓動畫
-================================== */
-
-document.querySelectorAll("#authScreen .auth-method").forEach(button => {
-
-  button.addEventListener("pointerdown", () => {
-    button.style.transform = "scale(0.88) translateY(6px)";
-    button.style.filter = "brightness(1.5) drop-shadow(0 0 18px gold)";
-  });
-
-  const releaseButton = () => {
-    button.style.transform = "";
-    button.style.filter = "";
-  };
-
-  button.addEventListener("pointerup", releaseButton);
-  button.addEventListener("pointercancel", releaseButton);
-  button.addEventListener("pointerleave", releaseButton);
-
-});
-
+   
 </script>
 
 
