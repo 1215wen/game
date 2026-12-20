@@ -928,10 +928,20 @@ body {
     font-size: 7px;
   }
 
+  #gameApp .top-actions {
+    gap: 4px;
+  }
+
   #gameApp .top-actions button {
-    min-width: 48px;
-    padding: 5px;
-    font-size: 10px;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  #gameApp .top-actions button img {
+    width: 42px;
+    height: 42px;
   }
 
   #gameApp .player-info {
@@ -1470,34 +1480,47 @@ body {
   text-shadow: 0 1px 3px #000;
 }
 
-/* 右側功能按鈕 */
+/* =========================================
+   右側功能按鈕｜正式統一版
+   圖片大小 = 點擊範圍
+========================================= */
 
 #gameApp .top-actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
 }
 
 #gameApp .top-actions button {
   position: relative;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 32px;
-  width: 32px;
-  height: 36px;
-  min-width: 0;
+
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+
   padding: 0;
+  margin: 0;
+
   border: none;
+  outline: none;
+  border-radius: 0;
+
   background: transparent;
   box-shadow: none;
 }
 
 #gameApp .top-actions button img {
   display: block;
-  width: 30px;
-  height: 30px;
+
+  width: 42px;
+  height: 42px;
+
   object-fit: contain;
 }
 
