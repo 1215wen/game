@@ -1774,7 +1774,7 @@ body {
       <input
         id="nicknameInput"
         type="text"
-        maxlength="20"
+        maxlength="10"
         placeholder="請輸入新的暱稱"
       >
       <button type="button" onclick="saveNickname()">
@@ -2856,8 +2856,8 @@ async function saveNickname() {
     return;
   }
 
-  if (newName.length > 20) {
-    status.textContent = "暱稱最多 20 個字";
+  if (newName.length > 10) {
+    status.textContent = "暱稱最多 10 個字";
     return;
   }
 
