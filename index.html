@@ -985,60 +985,73 @@ body {
 }
 
 .settings-header {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #b88a3d;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+  z-index: 5;
 }
 
 .settings-header h2 {
   margin: 0;
-  font-size: 21px;
-  color: #ffe5a0;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .settings-header button {
   width: 36px;
   height: 36px;
-  border: 1px solid #ffe5a0;
-  border-radius: 50%;
-  background: linear-gradient(180deg,#e9bd62,#8e511d);
-  color: #351707;
-  font-weight: 900;
-  font-size: 18px;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  color: transparent;
+  font-size: 0;
 }
 
 .settings-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 5px;
+  gap: 8px;
+  padding: 10px 5px;
   border-bottom: 1px solid #ffffff20;
   color: #ffe5c0;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .settings-item button {
   border: 1px solid #e9b84f;
   border-radius: 8px;
-  padding: 7px 16px;
+  padding: 5px 12px;
   color: #351707;
   background: linear-gradient(180deg,#fff0b0,#d99b36);
   font-weight: 800;
+  font-size: 12px;
 }
 
 .settings-close {
   width: 100%;
   margin-top: 20px;
-  padding: 12px;
+  padding: 9px;
   border: 1px solid #ffe5a0;
   border-radius: 10px;
   color: #351707;
   background: linear-gradient(180deg,#fff0b0,#d99b36);
   font-weight: 900;
+  font-size: 14px;
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
@@ -1053,12 +1066,14 @@ body {
   }
 
   .settings-item {
-    padding: 8px 5px;
+    padding: 10px 5px;
+    font-size: 13px;
   }
 
   .settings-close {
-    margin-top: 10px;
-    padding: 8px;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 15px;
   }
 }
 
@@ -1881,10 +1896,12 @@ body {
 
   width: 38px;
   height: 38px;
-
   padding: 0;
+
   border: none;
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 .settings-modal-close img {
