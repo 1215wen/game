@@ -1318,18 +1318,16 @@ body {
 
 
 /* =====================================
-   上方玩家資訊欄｜左側貼齊版
+   上方玩家資訊欄｜正式等比例放大版
 ===================================== */
-
-/* 上方整體欄位 */
 
 #gameApp header.topbar {
   position: relative;
-  flex: 0 0 72px;
-  height: 72px;
-  min-height: 72px;
+  flex: 0 0 62px;
+  height: 62px;
+  min-height: 62px;
   width: 100%;
-  padding: 5px 14px 5px 0;
+  padding: 0 10px 0 0;
 
   display: flex;
   align-items: center;
@@ -1342,28 +1340,23 @@ body {
   z-index: 10;
 }
 
-/* 左側玩家資訊總容器 */
+/* 左側玩家資訊 */
 
 #gameApp .player-hud {
   display: flex;
   align-items: center;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
   gap: 4px;
 }
 
-
-/* =====================================
-   玩家資訊素材｜等比例放大
-===================================== */
-
-/* 頭像框 */
+/* 頭像框：正方形 */
 
 #gameApp .avatar-area {
   position: relative;
-  flex: 0 0 68px;
-  width: 68px;
-  height: 68px;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
 }
 
 #gameApp .avatar-placeholder {
@@ -1374,7 +1367,7 @@ body {
   justify-content: center;
   border-radius: 50%;
   background: #17191e;
-  font-size: 29px;
+  font-size: 25px;
 }
 
 #gameApp .avatar-frame {
@@ -1386,13 +1379,13 @@ body {
   pointer-events: none;
 }
 
-/* 玩家資訊框：3:1 */
+/* 玩家資訊框：嚴格 3:1 */
 
 #gameApp .player-info-frame {
   position: relative;
-  flex: 0 0 210px;
-  width: 210px;
-  height: 70px;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 60px;
 }
 
 #gameApp .player-info-frame > img {
@@ -1401,6 +1394,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
 }
 
 #gameApp .player-info-text {
@@ -1409,14 +1403,14 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 18px;
+  padding: 0 16px;
   overflow: hidden;
   pointer-events: none;
 }
 
 #gameApp #playerNickname {
   color: #ffe3a0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   white-space: nowrap;
   overflow: hidden;
@@ -1425,20 +1419,20 @@ body {
 
 #gameApp #playerIdDisplay {
   color: #d5c5a6;
-  font-size: 11px;
+  font-size: 10px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
-/* 金幣餘額框：3:1 */
+/* 金幣框：嚴格 3:1 */
 
 #gameApp .coin-balance-frame {
   position: relative;
-  flex: 0 0 150px;
-  width: 150px;
-  height: 50px;
+  flex: 0 0 126px;
+  width: 126px;
+  height: 42px;
 }
 
 #gameApp .coin-balance-frame > img {
@@ -1447,6 +1441,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
 }
 
 #gameApp .coin-balance-frame > b {
@@ -1455,9 +1450,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 5px 0 38px;
+  padding: 0 5px 0 32px;
   color: #ffe5a0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 900;
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
@@ -1469,7 +1464,7 @@ body {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 5px;
+  gap: 2px;
 }
 
 #gameApp .top-actions button {
@@ -1477,9 +1472,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 40px;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 36px;
   min-width: 0;
   padding: 0;
   border: none;
@@ -1489,55 +1484,46 @@ body {
 
 #gameApp .top-actions button img {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
 }
-
 
 /* 小高度橫屏 */
 
 @media (orientation: landscape) and (max-height: 500px) {
+
   #gameApp header.topbar {
     flex-basis: 62px;
     height: 62px;
     min-height: 62px;
-    padding: 4px 10px;
+    padding: 0 10px 0 0;
     gap: 6px;
   }
 
+  #gameApp .player-hud {
+    gap: 4px;
+  }
+
   #gameApp .avatar-area {
-    flex-basis: 44px;
-    width: 44px;
-    height: 44px;
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
   }
 
   #gameApp .player-info-frame {
-    height: 46px;
-    flex-basis: 145px;
+    flex-basis: 180px;
+    width: 180px;
+    height: 60px;
   }
 
   #gameApp .coin-balance-frame {
-    height: 37px;
-    flex-basis: 100px;
+    flex-basis: 126px;
+    width: 126px;
+    height: 42px;
   }
 
-  #gameApp .top-actions {
-    gap: 2px;
-  }
-
-  #gameApp .top-actions button {
-    flex-basis: 32px;
-    width: 32px;
-    height: 36px;
-  }
-
-  #gameApp .top-actions button img {
-    width: 30px;
-    height: 30px;
-  }
 }
-
 
 </style>
 </head>
