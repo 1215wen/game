@@ -1558,13 +1558,15 @@ body {
 }
 
 /* =========================================
-   玩家資料彈窗｜正式素材版
+   玩家資料彈窗｜整理修正版
 ========================================= */
 
 #gameApp .player-info-frame {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* 彈窗背景 */
 
 .player-modal {
   position: fixed;
@@ -1580,12 +1582,14 @@ body {
   backdrop-filter: blur(5px);
 }
 
+/* 彈窗主框 */
+
 .player-modal-panel {
   position: relative;
+  isolation: isolate;
 
   width: min(520px, 92vw);
   min-height: 300px;
-
   padding: 55px 55px 35px;
 
   background-image:
@@ -1601,20 +1605,26 @@ body {
   justify-content: center;
 }
 
+/* 標題 */
+
 .player-modal-title {
+  position: relative;
+  z-index: 2;
+
   margin: 0 0 18px;
+  transform: translateY(-15px);
+
   color: #ffe5a0;
   font-size: 22px;
   font-weight: 900;
   text-shadow: 0 2px 5px #000;
-  position: relative;
-  transform: translateY(15px);
 }
 
 /* 關閉 X */
 
 .player-modal-close {
   position: absolute;
+  z-index: 10;
   top: 24px;
   right: 27px;
 
@@ -1624,21 +1634,24 @@ body {
   padding: 0;
   border: none;
   background: transparent;
+  pointer-events: auto;
 }
 
 .player-modal-close img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  pointer-events: none;
 }
 
 /* 玩家文字框 */
 
 .player-field {
   position: relative;
+  z-index: 2;
 
   width: 100%;
-  max-width: none;
+  max-width: 100%;
   height: 72px;
   flex: 0 0 72px;
 
@@ -1646,7 +1659,11 @@ body {
   align-items: center;
 
   margin: 8px 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
+
+/* 文字框圖片 */
 
 .player-field > img {
   position: absolute;
@@ -1656,17 +1673,20 @@ body {
   height: 100%;
 
   object-fit: fill;
-
   pointer-events: none;
 }
 
-/* 暱稱輸入 */
+/* 暱稱輸入框 */
 
 .player-field input {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+
+  display: block;
+  box-sizing: border-box;
 
   width: 100%;
+  max-width: 100%;
   height: 100%;
 
   margin: 0;
@@ -1684,13 +1704,28 @@ body {
   text-align: center;
 }
 
-/* 儲存按鈕 */
+/* 暱稱區往下 */
+
+.player-field:not(.player-id-field) {
+  transform: translateY(10px);
+}
+
+/* 儲存暱稱按鈕 */
 
 .player-save-button {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 25%;
+  min-width: 90px;
   height: 40px;
 
   margin: 2px 0 8px;
+  padding: 0 5px;
 
   align-self: center;
 
@@ -1706,13 +1741,38 @@ body {
   color: #351707;
   font-weight: 900;
   font-size: inherit;
+
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
-/* 玩家 ID */
+/* 儲存狀態文字 */
+
+#nicknameStatus {
+  position: relative;
+  z-index: 6;
+
+  min-height: 16px;
+  margin: 3px 0;
+
+  color: #ffe5a0;
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 玩家 ID 區 */
 
 .player-id-field {
+  position: relative;
+  z-index: 1;
+
   padding: 0 42px;
+  transform: translateY(-45px);
 }
+
+/* ID 文字 */
 
 .player-id-field span {
   position: relative;
@@ -1729,11 +1789,15 @@ body {
   white-space: nowrap;
   text-overflow: ellipsis;
   text-align: center;
+
+  pointer-events: none;
 }
+
+/* 複製按鈕 */
 
 .player-copy-button {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 
   flex: 0 0 35px;
   width: 35px;
@@ -1742,30 +1806,16 @@ body {
   padding: 3px;
   border: none;
   background: transparent;
+
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .player-copy-button img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-#nicknameStatus {
-  min-height: 16px;
-  margin: 3px 0;
-
-  color: #ffe5a0;
-  font-size: 11px;
-  text-align: center;
-}
-/* 暱稱區往下 */
-.player-field:not(.player-id-field):first-of-type {
-  transform: translateY(10px);
-}
-
-/* ID 區往上 */
-.player-id-field {
-  transform: translateY(-45px);
+  pointer-events: none;
 }
 
 /* 小高度橫屏 */
@@ -1785,6 +1835,7 @@ body {
 
   .player-field {
     height: 40px;
+    flex-basis: 40px;
   }
 
   .player-save-button {
@@ -1798,7 +1849,6 @@ body {
     width: 32px;
     height: 32px;
   }
-
 }
 
 </style>
