@@ -1316,9 +1316,12 @@ body {
 }
 
 
+
 /* =====================================
-   新版上方玩家資訊欄
+   上方玩家資訊欄｜左側貼齊版
 ===================================== */
+
+/* 上方整體欄位 */
 
 #gameApp header.topbar {
   position: relative;
@@ -1326,12 +1329,12 @@ body {
   height: 72px;
   min-height: 72px;
   width: 100%;
-  padding: 5px 14px;
+  padding: 5px 14px 5px 0;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 
   background: transparent;
   border: none;
@@ -1344,39 +1347,29 @@ body {
 #gameApp .player-hud {
   display: flex;
   align-items: center;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
-  gap: 8px;
+  gap: 4px;
 }
-
-
-/* =====================================
-   上方玩家資訊欄｜iPhone 橫向版
-===================================== */
-
-
-/* =====================================
-   上方玩家資訊欄｜固定放大版
-===================================== */
 
 /* 頭像區 */
 
 #gameApp .avatar-area {
   position: relative;
-  flex: 0 0 66px;
-  width: 66px;
-  height: 66px;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
 }
 
 #gameApp .avatar-placeholder {
   position: absolute;
-  inset: 7px;
+  inset: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #17191e;
-  font-size: 29px;
+  font-size: 27px;
 }
 
 #gameApp .avatar-frame {
@@ -1392,10 +1385,10 @@ body {
 
 #gameApp .player-info-frame {
   position: relative;
-  flex: 0 0 200px;
-  width: 200px;
-  min-width: 200px;
-  height: 62px;
+  flex: 0 0 180px;
+  width: 180px;
+  min-width: 180px;
+  height: 56px;
 }
 
 #gameApp .player-info-frame > img {
@@ -1403,7 +1396,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
 }
 
 #gameApp .player-info-text {
@@ -1412,14 +1405,14 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 18px;
+  padding: 0 16px;
   overflow: hidden;
   pointer-events: none;
 }
 
 #gameApp #playerNickname {
   color: #ffe3a0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   white-space: nowrap;
   overflow: hidden;
@@ -1428,21 +1421,20 @@ body {
 
 #gameApp #playerIdDisplay {
   color: #d5c5a6;
-  font-size: 11px;
+  font-size: 10px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 /* 金幣餘額框 */
 
 #gameApp .coin-balance-frame {
   position: relative;
-  flex: 0 0 145px;
-  width: 145px;
-  min-width: 145px;
-  height: 54px;
+  flex: 0 0 125px;
+  width: 125px;
+  height: 46px;
 }
 
 #gameApp .coin-balance-frame > img {
@@ -1450,7 +1442,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
 }
 
 #gameApp .coin-balance-frame > b {
@@ -1459,9 +1451,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
+  padding: 0 5px 0 38px;
   color: #ffe5a0;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 900;
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
@@ -1497,6 +1489,7 @@ body {
   height: 34px;
   object-fit: contain;
 }
+
 
 /* 小高度橫屏 */
 
