@@ -1352,24 +1352,29 @@ body {
   gap: 4px;
 }
 
-/* 頭像區 */
+
+/* =====================================
+   玩家資訊素材｜等比例放大
+===================================== */
+
+/* 頭像框 */
 
 #gameApp .avatar-area {
   position: relative;
-  flex: 0 0 58px;
-  width: 58px;
-  height: 58px;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
 }
 
 #gameApp .avatar-placeholder {
   position: absolute;
-  inset: 6px;
+  inset: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #17191e;
-  font-size: 27px;
+  font-size: 29px;
 }
 
 #gameApp .avatar-frame {
@@ -1381,14 +1386,13 @@ body {
   pointer-events: none;
 }
 
-/* 玩家資訊框 */
+/* 玩家資訊框：3:1 */
 
 #gameApp .player-info-frame {
   position: relative;
-  flex: 0 0 180px;
-  width: 180px;
-  min-width: 180px;
-  height: 56px;
+  flex: 0 0 210px;
+  width: 210px;
+  height: 70px;
 }
 
 #gameApp .player-info-frame > img {
@@ -1405,14 +1409,14 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 18px;
   overflow: hidden;
   pointer-events: none;
 }
 
 #gameApp #playerNickname {
   color: #ffe3a0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 900;
   white-space: nowrap;
   overflow: hidden;
@@ -1421,20 +1425,20 @@ body {
 
 #gameApp #playerIdDisplay {
   color: #d5c5a6;
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 4px;
 }
 
-/* 金幣餘額框 */
+/* 金幣餘額框：3:1 */
 
 #gameApp .coin-balance-frame {
   position: relative;
-  flex: 0 0 125px;
-  width: 125px;
-  height: 46px;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 50px;
 }
 
 #gameApp .coin-balance-frame > img {
@@ -1453,7 +1457,7 @@ body {
   justify-content: center;
   padding: 0 5px 0 38px;
   color: #ffe5a0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   white-space: nowrap;
   text-shadow: 0 1px 3px #000;
