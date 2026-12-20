@@ -1667,10 +1667,14 @@ body {
 
 .player-field > img {
   position: absolute;
-  inset: 0;
+
+  top: 50%;
+  left: 0;
 
   width: 100%;
   height: 130%;
+
+  transform: translateY(-50%);
 
   object-fit: fill;
   pointer-events: none;
