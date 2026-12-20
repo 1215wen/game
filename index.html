@@ -957,7 +957,6 @@ body {
 /* =========================================
    財神歡樂城｜設定彈窗
 ========================================= */
-
 .settings-modal {
   position: fixed;
   inset: 0;
@@ -994,22 +993,6 @@ body {
 }
 
 .settings-header {
-  position: absolute;
-  top: 18px;
-  left: 20px;
-  right: 20px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 0;
-  padding: 0;
-  border: none;
-  z-index: 5;
-}
-
-.settings-header h2 {
   position: relative;
   z-index: 2;
 
@@ -1022,7 +1005,39 @@ body {
   text-shadow: 0 2px 5px #000;
 }
 
+.settings-header h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
 .settings-header button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  color: transparent;
+  font-size: 0;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 5px;
+  border-bottom: 1px solid #ffffff20;
+  color: #ffe5c0;
+  font-size: 13px;
+}
+
+.settings-item button {
   position: absolute;
   z-index: 10;
 
@@ -1038,59 +1053,37 @@ body {
   pointer-events: auto;
 }
 
-.settings-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 5px;
-  border-bottom: 1px solid #ffffff20;
-  color: #ffe5c0;
-  font-size: 13px;
-}
-
-.settings-item button {
-  border: 1px solid #e9b84f;
-  border-radius: 8px;
-  padding: 5px 12px;
-  color: #351707;
-  background: linear-gradient(180deg,#fff0b0,#d99b36);
-  font-weight: 800;
-  font-size: 12px;
-}
-
 .settings-close {
-  width: 100%;
-  margin-top: 20px;
-  padding: 9px;
-  border: 1px solid #ffe5a0;
-  border-radius: 10px;
-  color: #351707;
-  background: linear-gradient(180deg,#fff0b0,#d99b36);
-  font-weight: 900;
-  font-size: 14px;
+  position: absolute;
+  z-index: 10;
+
+  top: 35px;
+  right: 30px;
+
+  width: 58px;
+  height: 58px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
   .settings-panel {
-    max-height: 90dvh;
-    padding: 48px 24px 18px;
+    width: min(480px, 75vw);
+    min-height: 260px;
+    padding: 40px 48px 22px;
   }
 
   .settings-header {
-    margin-bottom: 8px;
-    padding-bottom: 8px;
+    font-size: 18px;
+    margin-bottom: 10px;
   }
 
   .settings-item {
     padding: 10px 5px;
     font-size: 13px;
-  }
-
-  .settings-close {
-    min-height: 42px;
-    padding: 8px 12px;
-    font-size: 15px;
   }
 }
 
