@@ -1499,8 +1499,10 @@ body {
   isolation: isolate;
 
   width: min(520px, 92vw);
-  min-height: 300px;
-  padding: 85px 55px 35px;
+  height: 420px;
+  min-height: 420px;
+
+  padding: 0;
   box-sizing: border-box;
 
   background-image:
@@ -1509,11 +1511,6 @@ body {
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
 }
 
 /* 共用彈窗標題 */
@@ -1522,12 +1519,12 @@ body {
   position: absolute;
   z-index: 2;
 
-  top: 45px;
+  top: 65px;
   left: 0;
   width: 100%;
 
   margin: 0;
-  transform: translateY(2px);
+  transform: none;
 
   text-align: center;
 
@@ -1771,6 +1768,33 @@ body {
   font-size: 13px;
 }
 
+/* 玩家資料內容獨立定位 */
+
+.player-modal-content {
+  position: absolute;
+
+  top: 135px;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 設定內容獨立定位 */
+
+.settings-content {
+  position: absolute;
+
+  top: 135px;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 /* ==================================
    小高度橫屏｜共用彈窗
@@ -1781,12 +1805,13 @@ body {
   .player-modal-panel,
   .settings-panel {
     width: min(480px, 75vw);
-    min-height: 260px;
-    padding: 65px 48px 22px;
+    height: 300px;
+    min-height: 300px;
+    padding: 0;
   }
 
   .player-modal-title {
-    top: 35px;
+    top: 65px;
     font-size: 18px;
     margin: 0;
   }
@@ -2131,25 +2156,29 @@ body {
       >
     </button>
 
-    <!-- 標題 -->
+        <!-- 獨立標題 -->
     <h2 class="player-modal-title">遊戲設定</h2>
 
-    <div class="settings-body">
-      <div class="settings-item">
-        <span>🎵 音樂</span>
-        <span>設定中</span>
+    <!-- 設定內容區 -->
+    <div class="settings-content">
+
+      <div class="settings-body">
+        <div class="settings-item">
+          <span>🎵 音樂</span>
+          <span>設定中</span>
+        </div>
+
+        <div class="settings-item">
+          <span>🔊 音效</span>
+          <span>設定中</span>
+        </div>
       </div>
 
-      <div class="settings-item">
-        <span>🔊 音效</span>
-        <span>設定中</span>
-      </div>
+      <button class="settings-close" onclick="logout()">
+        登出
+      </button>
+
     </div>
-
-    <button class="settings-close" onclick="logout()">
-      登出
-    </button>
-
   </div>
 </div>
 <!-- 財神歡樂城｜玩家資料彈窗 -->
@@ -2170,60 +2199,70 @@ body {
       >
     </button>
 
-    <h2 class="player-modal-title">玩家資料</h2>
+    <!-- 標題區 -->
+    <h2 class="player-modal-title">
+      玩家資料
+    </h2>
 
-    <!-- 暱稱 -->
-    <div class="player-field">
+    <!-- 玩家資料內容區 -->
+    <div class="player-modal-content">
 
-      <img
-        src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
-        alt=""
-      >
+      <!-- 暱稱輸入框 -->
+      <div class="player-field">
+        <img
+          src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
+          alt=""
+        >
 
-      <input
-        id="nicknameInput"
-        type="text"
-        maxlength="10"
-        placeholder="請輸入玩家暱稱"
-      >
+        <input
+          id="nicknameInput"
+          type="text"
+          maxlength="10"
+          placeholder="請輸入玩家暱稱"
+        >
+      </div>
 
-    </div>
-
-    <button
-      type="button"
-      class="player-save-button"
-      onclick="saveNickname()"
-    >
-      修改暱稱
-    </button>
-
-    <p id="nicknameStatus"></p>
-
-    <!-- 玩家 ID -->
-    <div class="player-field player-id-field">
-
-      <img
-        src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
-        alt=""
-      >
-
-      <span id="modalPlayerId">ID：讀取中...</span>
-
+      <!-- 修改暱稱按鈕 -->
       <button
         type="button"
-        class="player-copy-button"
-        onclick="copyPlayerId()"
-        aria-label="複製玩家 ID"
+        class="player-save-button"
+        onclick="saveNickname()"
       >
-        <img
-          src="./5632E8DC-B938-4D84-B037-78A7FD2321F5.png"
-          alt="複製"
-        >
+        修改暱稱
       </button>
+
+      <!-- 修改結果提示 -->
+      <p id="nicknameStatus"></p>
+
+      <!-- 玩家 ID -->
+      <div class="player-field player-id-field">
+
+        <img
+          src="./776FEFA7-81A3-4AD1-8B41-5D7C96FBC3FB.png"
+          alt=""
+        >
+
+        <span id="modalPlayerId">ID：讀取中...</span>
+
+        <!-- 複製 ID -->
+        <button
+          type="button"
+          class="player-copy-button"
+          onclick="copyPlayerId()"
+          aria-label="複製玩家 ID"
+        >
+          <img
+            src="./5632E8DC-B938-4D84-B037-78A7FD2321F5.png"
+            alt="複製"
+          >
+        </button>
+
+      </div>
 
     </div>
 
   </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
