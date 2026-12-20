@@ -1680,12 +1680,13 @@ body {
   color: #ffe5a0;
   font-size: 15px;
   font-weight: 800;
+  text-align: center;
 }
 
 /* 儲存按鈕 */
 
 .player-save-button {
-  width: 60%;
+  width: 40%;
   height: 40px;
 
   margin: 2px 0 8px;
@@ -1726,6 +1727,7 @@ body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  text-align: center;
 }
 
 .player-copy-button {
@@ -1754,6 +1756,15 @@ body {
   color: #ffe5a0;
   font-size: 11px;
   text-align: center;
+}
+/* 暱稱區往下 */
+.player-field:not(.player-id-field):first-of-type {
+  transform: translateY(10px);
+}
+
+/* ID 區往上 */
+.player-id-field {
+  transform: translateY(-20px);
 }
 
 /* 小高度橫屏 */
