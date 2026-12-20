@@ -961,10 +961,12 @@ body {
 .settings-modal {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 10000;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   padding: 15px;
   background: rgba(0,0,0,.78);
   backdrop-filter: blur(5px);
@@ -972,16 +974,23 @@ body {
 
 .settings-panel {
   position: relative;
-  width: min(480px, 90vw);
-  max-height: 85dvh;
-  overflow-y: auto;
-  padding: 55px 30px 30px;
-  border: none;
-  border-radius: 0;
-  background:
-    url("./0D966BF3-02EE-439C-9572-9CCF14ACEA55.png")
-    center / 100% 100% no-repeat;
-  box-shadow: none;
+  isolation: isolate;
+
+  width: min(520px, 92vw);
+  min-height: 300px;
+  padding: 55px 55px 35px;
+
+  background-image:
+    url("./0D966BF3-02EE-439C-9572-9CCF14ACEA55.png");
+
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .settings-header {
@@ -1001,24 +1010,32 @@ body {
 }
 
 .settings-header h2 {
-  margin: 0;
-  padding: 0;
-  font-size: 20px;
-  line-height: 1.2;
+  position: relative;
+  z-index: 2;
+
+  margin: 0 0 18px;
+  transform: translateY(2px);
+
+  color: #ffe5a0;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 2px 5px #000;
 }
 
 .settings-header button {
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  z-index: 10;
+
+  top: 35px;
+  right: 30px;
+
+  width: 58px;
+  height: 58px;
+
   padding: 0;
-
   border: none;
-  border-radius: 0;
   background: transparent;
-  box-shadow: none;
-
-  color: transparent;
-  font-size: 0;
+  pointer-events: auto;
 }
 
 .settings-item {
@@ -2231,18 +2248,10 @@ body {
   <div class="settings-panel">
 
     <div class="settings-header">
-      <h2>遊戲設定</h2>
-    
-      <button
-        type="button"
-        class="settings-modal-close"
-        onclick="closeSettings()"
-        aria-label="關閉"
-      >
-        <img
-          src="./B446F2C5-9A7F-4FFA-87DA-C0145AD8491E.png"
-          alt="關閉"
-        >
+      <h2 class="player-modal-title">遊戲設定</h2>
+      <button type="button" class="player-modal-close"
+        onclick="closeSettings()" aria-label="關閉">
+        <img src="./B446F2C5-9A7F-4FFA-87DA-C0145AD8491E.png" alt="關閉">
       </button>
     </div>
 
