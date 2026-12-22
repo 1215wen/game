@@ -981,18 +981,17 @@ body {
 ================================= */
 
 #gameApp .lobby-club {
+  position: relative;
+
   min-width: 0;
   min-height: 0;
   overflow: hidden;
 
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 
   padding: 0;
-  gap: 0;
-
   border: none;
   background: transparent;
 }
@@ -1000,24 +999,35 @@ body {
 /* 俱樂部主圖 */
 
 #gameApp .club-entry-image {
+  position: absolute;
+  inset: 0;
+
   display: block;
   width: 100%;
-  height: auto;
-  flex: 1 1 0;
+  height: 100%;
 
   object-fit: contain;
+  object-position: center;
+
   cursor: pointer;
 }
 
 /* 更多俱樂部按鈕 */
 
 #gameApp .club-more-image {
-  display: block;
+  position: absolute;
+  z-index: 2;
+
+  left: 50%;
+  bottom: 0;
+
   width: 100%;
   height: auto;
-  flex: 0 0 auto;
 
   object-fit: contain;
+
+  transform: translateX(-50%);
+
   cursor: pointer;
 }
 
