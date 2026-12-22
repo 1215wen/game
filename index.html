@@ -846,28 +846,6 @@ body {
   font-size: 9px;
 }
 
-/* 右側俱樂部 */
-
-#gameApp .lobby-club {
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  background-position: center;
-  background-size: cover;
-}
-
-#gameApp .club-content {
-  padding: 10px;
-}
-
-#gameApp .club-content h2 {
-  font-size: clamp(23px, 3.5vw, 38px);
-}
-
-#gameApp .club-content p {
-  font-size: 11px;
-}
-
 /* 其他功能頁面 */
 
 #gameApp .page:not(#home) {
@@ -977,7 +955,7 @@ body {
 }
 
 /* =================================
-   俱樂部入口
+   右側俱樂部入口
 ================================= */
 
 #gameApp .lobby-club {
@@ -987,9 +965,7 @@ body {
   min-height: 0;
   overflow: hidden;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 
   padding: 0;
   border: none;
@@ -1021,6 +997,7 @@ body {
   left: 50%;
   bottom: 0;
 
+  display: block;
   width: 100%;
   height: auto;
 
