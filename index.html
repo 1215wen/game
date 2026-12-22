@@ -1008,6 +1008,90 @@ body {
   color: #ffe5b0;
 }
 
+/* ==================================
+   俱樂部｜全螢幕彈窗
+================================== */
+
+#gameApp .club-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, .92);
+  backdrop-filter: blur(6px);
+}
+
+#gameApp .club-modal.hidden {
+  display: none;
+}
+
+#gameApp .club-modal-panel {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  box-sizing: border-box;
+  overflow: auto;
+
+  background: #180b08;
+}
+
+/* 俱樂部標題 */
+
+#gameApp .club-modal-panel > h2 {
+  margin: 0;
+  padding: 25px 70px 15px;
+
+  color: #ffe5a0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+/* 關閉圖示 */
+
+#gameApp .club-modal-close {
+  position: absolute;
+  z-index: 10;
+
+  top: 20px;
+  right: 20px;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+#gameApp .club-modal-close img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 俱樂部內容 */
+
+#gameApp .club-modal-content {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 25px 30px;
+}
+
 
 /* =================================
    右上角圖片按鈕
@@ -1962,15 +2046,23 @@ body {
 
     <!-- 右側：大型俱樂部入口 -->
     <div class="lobby-club">
-      <div class="club-decoration">🏯</div>
+    
+      <img
+        class="club-entry-image"
+        src="./B3E41B56-CB0A-4BAA-875D-1F7F0E1C818A.png"
+        alt="財神俱樂部"
+      >
+    
       <div class="club-content">
         <span class="club-label">CLUB CENTER</span>
         <h2>俱樂部</h2>
         <p>與好友建立專屬遊戲天地</p>
-        <button class="btn" onclick="showPage('club')">
+    
+        <button class="btn" onclick="openClubModal()">
           進入俱樂部
         </button>
       </div>
+    
     </div>
 
   </div>
@@ -1982,39 +2074,80 @@ body {
   <div class="grid" id="allGames"></div>
 </section>
 
-<section class="page" id="club">
-  <h2>俱樂部</h2>
-  <div class="card">
-    <div class="row">
-      <strong>🏆 我的俱樂部</strong>
-      <span class="tag">示範畫面</span>
-    </div>
-    <p class="sub">正式俱樂部資料將在完成登入與資料讀取後接入。</p>
-    <div class="stat-grid">
-      <div class="stat">
-        <span class="sub">俱樂部成員</span>
-        <b id="memberCount">3</b>
+<!-- 財神歡樂城｜俱樂部全螢幕彈窗 -->
+<div id="clubModal" class="club-modal hidden">
+
+  <div class="club-modal-panel">
+
+    <!-- 關閉按鈕 -->
+    <button
+      type="button"
+      class="club-modal-close"
+      onclick="closeClubModal()"
+      aria-label="關閉"
+    >
+      <img
+        src="./B446F2C5-9A7F-4FFA-87DA-C0145AD8491E.png"
+        alt="關閉"
+      >
+    </button>
+
+    <h2>財神俱樂部</h2>
+
+    <div class="club-modal-content">
+
+      <div class="card">
+        <div class="row">
+          <strong>🏆 我的俱樂部</strong>
+          <span class="tag">示範畫面</span>
+        </div>
+
+        <p class="sub">
+          正式俱樂部資料將在完成登入與資料讀取後接入。
+        </p>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="sub">俱樂部成員</span>
+            <b id="memberCount">3</b>
+          </div>
+
+          <div class="stat">
+            <span class="sub">今日遊戲局數</span>
+            <b>--</b>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <span class="sub">今日遊戲局數</span>
-        <b>--</b>
+
+      <div class="card">
+        <h3>邀請玩家加入俱樂部</h3>
+        <p class="sub">目前尚未連接正式邀請功能。</p>
+
+        <input
+          id="inviteId"
+          placeholder="登入及權限功能完成後啟用"
+          disabled
+        >
+
+        <button class="btn secondary" disabled>
+          發送邀請
+        </button>
       </div>
+
+      <div class="card">
+        <h3>俱樂部成員</h3>
+        <div id="members"></div>
+      </div>
+
+      <div class="notice">
+        目前顯示的是原型示範資料，不是 Supabase 的正式會員資料。
+      </div>
+
     </div>
+
   </div>
 
-  <div class="card">
-    <h3>邀請玩家加入俱樂部</h3>
-    <p class="sub">目前尚未連接正式邀請功能。</p>
-    <input id="inviteId" placeholder="登入及權限功能完成後啟用" disabled>
-    <button class="btn secondary" disabled>發送邀請</button>
-  </div>
-
-  <div class="card">
-    <h3>俱樂部成員</h3>
-    <div id="members"></div>
-  </div>
-  <div class="notice">目前顯示的是原型示範資料，不是 Supabase 的正式會員資料。</div>
-</section>
+</div>
 
 <section class="page" id="notifications">
   <h2>邀請通知</h2>
@@ -3018,6 +3151,18 @@ function closePlayerModal() {
   document.getElementById("playerModal")
     .classList.add("hidden");
 
+}
+
+/* ==================================
+   俱樂部全螢幕彈窗
+================================== */
+
+function openClubModal() {
+  document.getElementById("clubModal").classList.remove("hidden");
+}
+
+function closeClubModal() {
+  document.getElementById("clubModal").classList.add("hidden");
 }
 
 async function copyPlayerId() {
