@@ -998,16 +998,6 @@ body {
   object-fit: contain;
 }
 
-#gameApp .club-content {
-  width: 100%;
-  padding: 5px;
-  text-align: center;
-}
-
-#gameApp .club-content p {
-  color: #ffe5b0;
-}
-
 /* ==================================
    俱樂部｜全螢幕彈窗
 ================================== */
@@ -2044,8 +2034,8 @@ body {
       <div class="game-scroll" id="homeGames"></div>
     </div>
 
-    <!-- 右側：大型俱樂部入口 -->
-    <div class="lobby-club">
+    <!-- 右側：俱樂部圖示入口 -->
+    <div class="lobby-club" onclick="openClubModal()">
     
       <img
         class="club-entry-image"
@@ -2053,18 +2043,7 @@ body {
         alt="財神俱樂部"
       >
     
-      <div class="club-content">
-        <span class="club-label">CLUB CENTER</span>
-        <h2>俱樂部</h2>
-        <p>與好友建立專屬遊戲天地</p>
-    
-        <button class="btn" onclick="openClubModal()">
-          進入俱樂部
-        </button>
-      </div>
-    
     </div>
-
   </div>
 </section>
 
