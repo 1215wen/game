@@ -972,41 +972,37 @@ body {
   background: transparent;
 }
 
-/* 俱樂部主圖 */
+/* 俱樂部主圖：底層 */
 
 #gameApp .club-entry-image {
   position: absolute;
   z-index: 1;
 
-  top: 0;
-  left: 0;
+  inset: 0;
 
-  display: block;
   width: 100%;
   height: 100%;
 
   object-fit: contain;
   object-position: center;
 
-  transform: scale(1.15);
-
   cursor: pointer;
 }
 
-/* 更多俱樂部按鈕 */
+/* 更多俱樂部：上層覆蓋 */
 
 #gameApp .club-more-image {
   position: absolute;
   z-index: 2;
 
   left: 50%;
-  bottom: 4%;
+  bottom: 0;
 
-  display: block;
-  width: 90%;
-  height: auto;
+  width: 100%;
+  height: 100%;
 
   object-fit: contain;
+  object-position: center;
 
   transform: translateX(-50%);
 
