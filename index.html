@@ -1544,8 +1544,33 @@ body {
 
   background: transparent;
   box-shadow: none;
+
+  transition:
+    transform 0.16s ease,
+    filter 0.16s ease;
 }
 
+/* 滑鼠移入 */
+@media (hover: hover) {
+  #gameApp .top-actions button:hover {
+    transform: translateY(-2px);
+
+    filter:
+      brightness(1.15)
+      drop-shadow(0 2px 5px rgba(230, 183, 91, 0.45));
+  }
+}
+
+/* 按下回饋 */
+#gameApp .top-actions button:active {
+  transform: scale(0.90);
+
+  filter:
+    brightness(1.25)
+    drop-shadow(0 0 7px rgba(255, 205, 100, 0.8));
+}
+
+/* 功能圖示 */
 #gameApp .top-actions button img {
   display: block;
 
@@ -1553,6 +1578,10 @@ body {
   height: 42px;
 
   object-fit: contain;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* 小高度橫屏 */
