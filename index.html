@@ -3541,7 +3541,7 @@ initializeAuth();
 
           const alpha = pixels[(y * canvas.width + x) * 4 + 3];
 
-          if (alpha > 8) {
+          if (alpha > 0) {
 
             if (x < minX) minX = x;
             if (y < minY) minY = y;
@@ -3743,15 +3743,8 @@ initializeAuth();
     }
 
   }
-
-
-  // 在事件到達按鈕之前先檢查
-  document.addEventListener(
-    "pointerdown",
-    checkTransparentArea,
-    true
-  );
-
+  // 只在 click 階段判斷透明區域
+  // 保留原本觸控回饋及有效圖片的 onclick
   document.addEventListener(
     "click",
     checkTransparentArea,
