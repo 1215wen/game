@@ -1520,8 +1520,9 @@ body {
   color: #e8c477;
 }
    
+
 /* ==================================
-   財神歡樂城｜全站統一金色按壓效果
+   財神歡樂城｜全站商業級互動系統
 ================================== */
 
 /* 所有可操作元素 */
@@ -1532,24 +1533,65 @@ body {
 #authScreen [role="button"],
 #authScreen [onclick] {
   -webkit-tap-highlight-color: transparent;
+
   transition:
-    transform 0.12s ease,
-    filter 0.12s ease,
-    opacity 0.12s ease;
+    filter 0.14s ease,
+    opacity 0.14s ease,
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
 }
 
-/* 統一按下效果 */
+/* 按鈕按下：立體回饋 */
 #gameApp button:active,
+#authScreen button:active {
+  filter:
+    brightness(1.18)
+    drop-shadow(0 0 5px rgba(255, 204, 90, 0.85));
+
+  opacity: 0.94;
+}
+
+/* 圖片入口及其他可點擊元素 */
 #gameApp [role="button"]:active,
 #gameApp [onclick]:active,
-#authScreen button:active,
 #authScreen [role="button"]:active,
 #authScreen [onclick]:active {
-  filter: brightness(1.35)
-          drop-shadow(0 0 8px gold)
-          drop-shadow(0 0 14px rgba(255, 190, 40, 0.8));
+  filter:
+    brightness(1.18)
+    drop-shadow(0 0 5px rgba(255, 204, 90, 0.85));
 
-  opacity: 0.95;
+  opacity: 0.94;
+}
+
+/* 鍵盤操作焦點 */
+#gameApp button:focus-visible,
+#gameApp [role="button"]:focus-visible,
+#authScreen button:focus-visible,
+#authScreen [role="button"]:focus-visible {
+  outline: 2px solid #f6d58a;
+  outline-offset: 3px;
+}
+
+/* 禁用狀態 */
+#gameApp button:disabled,
+#authScreen button:disabled,
+#gameApp [aria-disabled="true"],
+#authScreen [aria-disabled="true"] {
+  opacity: 0.4;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+/* 減少動態效果的系統設定 */
+@media (prefers-reduced-motion: reduce) {
+  #gameApp button,
+  #gameApp [role="button"],
+  #gameApp [onclick],
+  #authScreen button,
+  #authScreen [role="button"],
+  #authScreen [onclick] {
+    transition: none;
+  }
 }
 
 /* ==================================
