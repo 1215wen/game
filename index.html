@@ -1318,6 +1318,11 @@ body {
    右側俱樂部入口
 ================================= */
 
+
+/* =================================
+   右側俱樂部入口｜精緻互動
+================================= */
+
 #gameApp .lobby-club {
   position: relative;
 
@@ -1352,9 +1357,17 @@ body {
   transform-origin: center center;
 
   cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+  user-select: none;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.18s ease;
 }
 
-/* 更多俱樂部：上層覆蓋 */
+/* 更多俱樂部按鈕 */
 
 #gameApp .club-more-image {
   position: absolute;
@@ -1364,16 +1377,55 @@ body {
   bottom: 0;
 
   display: block;
-  width: 60%;
+  width: clamp(145px, 58%, 250px);
   height: auto;
 
   object-fit: contain;
   object-position: center;
 
   transform: translateX(-50%);
+  transform-origin: center bottom;
 
   cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+  user-select: none;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.18s ease;
 }
+
+/* 滑鼠移入：金色質感 */
+
+@media (hover: hover) {
+  #gameApp .club-entry-image:hover,
+  #gameApp .club-more-image:hover {
+    filter:
+      brightness(1.12)
+      drop-shadow(0 0 10px rgba(255, 198, 86, 0.35));
+  }
+}
+
+/* 主圖按壓 */
+
+#gameApp .club-entry-image:active {
+  filter: brightness(1.18);
+
+  transform: translateY(35px) scale(1.32);
+}
+
+/* 更多俱樂部按壓 */
+
+#gameApp .club-more-image:active {
+  filter:
+    brightness(1.2)
+    drop-shadow(0 0 12px rgba(255, 198, 86, 0.65));
+
+  transform: translateX(-50%) scale(0.95);
+}
+
 
 /* ==================================
    俱樂部｜全螢幕彈窗
