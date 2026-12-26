@@ -650,10 +650,58 @@ input:focus {
   max-width: 1100px;
 }
 
-/* 遊戲桌面避免不必要的高度 */
+
+/* =================================
+   遊戲房間｜桌面與下注區比例
+================================= */
+
 #gameApp #tablePage .game-table {
   box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: clamp(12px, 2vh, 20px);
+
+  min-height: 0;
+  padding: clamp(14px, 2.8vh, 24px)
+           clamp(10px, 1.8vw, 18px);
+
+  margin: clamp(10px, 2vh, 18px) 0;
+
+  border-width: clamp(5px, 0.65vw, 8px);
 }
+
+/* 莊家區 */
+#gameApp #tablePage .dealer {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 三格下注區平均排列 */
+#gameApp #tablePage .bet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 10px);
+}
+
+/* 下注格高度隨螢幕調整 */
+#gameApp #tablePage .bet-zone {
+  min-width: 0;
+  min-height: clamp(88px, 15vh, 120px);
+  padding: 8px 5px;
+}
+
+/* 下注格文字 */
+#gameApp #tablePage .bet-zone strong {
+  font-size: clamp(11px, 1.2vw, 13px);
+}
+
+#gameApp #tablePage .bet-zone .amount {
+  font-size: clamp(10px, 1.1vw, 12px);
+}
+
 
 /* 籌碼區避免擠壓 */
 #gameApp #tablePage .chips {
