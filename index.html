@@ -3593,72 +3593,102 @@ initializeAuth();
     if (!rect.width || !rect.height) return true;
 
     const style = getComputedStyle(img);
+
     const fit = style.objectFit;
+    const position = style.objectPosition;
+
+    const naturalWidth = img.naturalWidth;
+    const naturalHeight = img.naturalHeight;
 
     let drawWidth = rect.width;
     let drawHeight = rect.height;
-    let offsetX = 0;
-    let offsetY = 0;
 
     if (fit === "contain" || fit === "scale-down") {
 
       let scale = Math.min(
-        rect.width / img.naturalWidth,
-        rect.height / img.naturalHeight
+        rect.width / naturalWidth,
+        rect.height / naturalHeight
       );
 
       if (fit === "scale-down") {
         scale = Math.min(1, scale);
       }
 
-      drawWidth = img.naturalWidth * scale;
-      drawHeight = img.naturalHeight * scale;
-
-      offsetX = (rect.width - drawWidth) / 2;
-      offsetY = (rect.height - drawHeight) / 2;
+      drawWidth = naturalWidth * scale;
+      drawHeight = naturalHeight * scale;
 
     } else if (fit === "cover") {
 
       const scale = Math.max(
-        rect.width / img.naturalWidth,
-        rect.height / img.naturalHeight
+        rect.width / naturalWidth,
+        rect.height / naturalHeight
       );
 
-      drawWidth = img.naturalWidth * scale;
-      drawHeight = img.naturalHeight * scale;
+      drawWidth = naturalWidth * scale;
+      drawHeight = naturalHeight * scale;
 
-      offsetX = (rect.width - drawWidth) / 2;
-      offsetY = (rect.height - drawHeight) / 2;
+    } else if (fit === "none") {
+
+      drawWidth = naturalWidth;
+      drawHeight = naturalHeight;
 
     }
 
+    // 計算 object-position
+    function getPositionOffset(value, containerSize, imageSize) {
+
+      const parts = value.split(" ");
+
+      let part = parts[0] || "50%";
+
+      if (part === "center") part = "50%";
+      if (part === "left" || part === "top") part = "0%";
+      if (part === "right" || part === "bottom") part = "100%";
+
+      if (part.endsWith("%")) {
+        return (
+          containerSize - imageSize
+        ) * parseFloat(part) / 100;
+      }
+
+      return parseFloat(part) || 0;
+
+    }
+
+    const offsetX = getPositionOffset(
+      position,
+      rect.width,
+      drawWidth
+    );
+
+    const offsetY = getPositionOffset(
+      position,
+      rect.height,
+      drawHeight
+    );
+
+    // 圖片有效內容的實際螢幕座標
     const left =
       rect.left + offsetX +
-      bounds.left / img.naturalWidth * drawWidth;
+      bounds.left / naturalWidth * drawWidth;
 
     const right =
       rect.left + offsetX +
-      bounds.right / img.naturalWidth * drawWidth;
+      bounds.right / naturalWidth * drawWidth;
 
     const top =
       rect.top + offsetY +
-      bounds.top / img.naturalHeight * drawHeight;
+      bounds.top / naturalHeight * drawHeight;
 
     const bottom =
       rect.top + offsetY +
-      bounds.bottom / img.naturalHeight * drawHeight;
-
-    // 同時限制在圖片本身的顯示範圍內
-    const visibleLeft = Math.max(left, rect.left);
-    const visibleRight = Math.min(right, rect.right);
-    const visibleTop = Math.max(top, rect.top);
-    const visibleBottom = Math.min(bottom, rect.bottom);
+      bounds.bottom / naturalHeight * drawHeight;
 
     return (
-      x >= visibleLeft &&
-      x <= visibleRight &&
-      y >= visibleTop &&
-      y <= visibleBottom
+      x >= Math.max(left, rect.left) &&
+      x <= Math.min(right, rect.right) &&
+      y >= Math.max(top, rect.top) &&
+      y <= Math.min(bottom, rect.bottom)
     );
 
   }
