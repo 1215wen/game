@@ -1369,12 +1369,15 @@ body {
 
 /* 更多俱樂部按鈕 */
 
+/* 更多俱樂部按鈕 */
+
 #gameApp .club-more-image {
   position: absolute;
   z-index: 2;
 
   left: 50%;
-  bottom: 0;
+  top: 0;
+  bottom: auto;
 
   display: block;
   width: clamp(145px, 58%, 250px);
@@ -1844,7 +1847,7 @@ body {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 #gameApp .top-actions button {
@@ -1854,10 +1857,10 @@ body {
   align-items: center;
   justify-content: center;
 
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
 
   padding: 0;
   margin: 0;
@@ -1898,8 +1901,8 @@ body {
 #gameApp .top-actions button img {
   display: block;
 
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
 
   object-fit: contain;
 
@@ -4100,15 +4103,14 @@ initializeAuth();
 
 
   // 判斷點擊位置是否落在圖片有效內容範圍
-  function isInsideImageContent(img, x, y) {
+    // 取得圖片真正可見內容的螢幕座標
+  function getImageContentRect(img) {
 
     const bounds = getImageBounds(img);
-
-    if (!bounds) return true;
+    if (!bounds) return null;
 
     const rect = img.getBoundingClientRect();
-
-    if (!rect.width || !rect.height) return true;
+    if (!rect.width || !rect.height) return null;
 
     const style = getComputedStyle(img);
 
@@ -4152,11 +4154,9 @@ initializeAuth();
 
     }
 
-    // 計算 object-position
     function getPositionOffset(value, containerSize, imageSize) {
 
       const parts = value.split(" ");
-
       let part = parts[0] || "50%";
 
       if (part === "center") part = "50%";
@@ -4170,7 +4170,6 @@ initializeAuth();
       }
 
       return parseFloat(part) || 0;
-
     }
 
     const offsetX = getPositionOffset(
@@ -4185,7 +4184,6 @@ initializeAuth();
       drawHeight
     );
 
-    // 圖片有效內容的實際螢幕座標
     const left =
       rect.left + offsetX +
       bounds.left / naturalWidth * drawWidth;
@@ -4202,14 +4200,136 @@ initializeAuth();
       rect.top + offsetY +
       bounds.bottom / naturalHeight * drawHeight;
 
+    return {
+      left: Math.max(left, rect.left),
+      right: Math.min(right, rect.right),
+      top: Math.max(top, rect.top),
+      bottom: Math.min(bottom, rect.bottom)
+    };
+  }
+
+
+  // 判斷點擊位置是否落在圖片有效內容範圍
+  function isInsideImageContent(img, x, y) {
+
+    const visibleRect = getImageContentRect(img);
+
+    if (!visibleRect) return true;
+
     return (
-      x >= Math.max(left, rect.left) &&
-      x <= Math.min(right, rect.right) &&
-      y >= Math.max(top, rect.top) &&
-      y <= Math.min(bottom, rect.bottom)
+      x >= visibleRect.left &&
+      x <= visibleRect.right &&
+      y >= visibleRect.top &&
+      y <= visibleRect.bottom
+    );
+  }
+
+
+  // 讓更多俱樂部按鈕貼齊主圖實際可見的下邊界
+  function updateClubMorePosition() {
+
+    const club = document.querySelector(
+      "#gameApp .lobby-club"
     );
 
+    const mainImage = document.querySelector(
+      "#gameApp .club-entry-image"
+    );
+
+    const moreImage = document.querySelector(
+      "#gameApp .club-more-image"
+    );
+
+    if (
+      !club ||
+      !mainImage ||
+      !moreImage ||
+      !mainImage.complete ||
+      !mainImage.naturalWidth ||
+      !moreImage.complete ||
+      !moreImage.naturalWidth
+    ) return;
+
+    const mainBounds = getImageContentRect(mainImage);
+    const moreBounds = getImageBounds(moreImage);
+
+    if (!mainBounds || !moreBounds) return;
+
+    const clubRect = club.getBoundingClientRect();
+    const moreRect = moreImage.getBoundingClientRect();
+
+    if (!moreRect.height) return;
+
+    // 主圖可見下邊界，不能超出俱樂部容器
+    const targetBottom = Math.min(
+      mainBounds.bottom,
+      clubRect.bottom
+    );
+
+    // 扣除更多俱樂部圖片本身上方的透明空白
+    const transparentTop =
+      moreBounds.top /
+      moreImage.naturalHeight *
+      moreRect.height;
+
+    const topPosition =
+      targetBottom -
+      clubRect.top -
+      transparentTop;
+
+    moreImage.style.top =
+      `${Math.max(0, topPosition)}px`;
   }
+
+
+  // 圖片載入及版面尺寸改變時重新定位
+  function initializeClubMorePosition() {
+
+    const club = document.querySelector(
+      "#gameApp .lobby-club"
+    );
+
+    const mainImage = document.querySelector(
+      "#gameApp .club-entry-image"
+    );
+
+    const moreImage = document.querySelector(
+      "#gameApp .club-more-image"
+    );
+
+    if (!club || !mainImage || !moreImage) return;
+
+    mainImage.addEventListener(
+      "load",
+      updateClubMorePosition
+    );
+
+    moreImage.addEventListener(
+      "load",
+      updateClubMorePosition
+    );
+
+    window.addEventListener(
+      "resize",
+      updateClubMorePosition
+    );
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(
+        updateClubMorePosition
+      );
+
+      observer.observe(club);
+      observer.observe(mainImage);
+      observer.observe(moreImage);
+    }
+
+    requestAnimationFrame(
+      updateClubMorePosition
+    );
+  }
+
+  initializeClubMorePosition();
 
 
   // 找出目前點擊的可操作按鈕
