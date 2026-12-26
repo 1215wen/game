@@ -3683,7 +3683,9 @@ initializeAuth();
 
     if (!clickable) return;
 
-    const img = clickable.querySelector("img");
+    const img = clickable.matches("img")
+      ? clickable
+      : clickable.querySelector("img");
 
     // 純文字按鈕不處理
     if (!img) return;
