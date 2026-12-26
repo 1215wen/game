@@ -3739,6 +3739,27 @@ initializeAuth();
 
     if (!inside) {
 
+      // 更多俱樂部的透明區域，不應阻擋下方主圖
+      if (img.classList.contains("club-more-image")) {
+
+        const mainImage = document.querySelector(
+          "#gameApp .club-entry-image"
+        );
+
+        if (
+          mainImage &&
+          mainImage.complete &&
+          mainImage.naturalWidth &&
+          isInsideImageContent(
+            mainImage,
+            event.clientX,
+            event.clientY
+          )
+        ) {
+          openClubModal();
+        }
+      }
+
       event.preventDefault();
       event.stopPropagation();
 
