@@ -624,6 +624,71 @@ input:focus {
   font-size: 12px;
   line-height: 1.7;
 }
+   
+/* =================================
+   遊戲房間｜操作與結果提示
+================================= */
+
+#gameApp #tablePage h2,
+#gameApp #tablePage h3 {
+  color: #ffe5a0;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+#gameApp #tablePage h3 {
+  font-weight: 900;
+}
+
+/* 遊戲房間操作按鈕 */
+#gameApp #tablePage > .btn {
+  min-height: 44px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* 下注及示範局按鈕按壓 */
+#gameApp #tablePage > .btn:active {
+  transform: translateY(2px) scale(0.985);
+  filter: brightness(1.15);
+}
+
+/* 下注結果提示框 */
+#gameApp #gameResult {
+  min-height: 42px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid rgba(214, 174, 94, 0.65);
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(80, 49, 25, 0.96),
+      rgba(29, 16, 11, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 180, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+
+  color: #ffe5b0;
+  font-weight: 700;
+}
+
+/* 遊戲房間統計文字 */
+#gameApp #tablePage .row .sub {
+  color: #e8d2a8;
+  font-size: 12px;
+}
+
+#gameApp #tablePage .row .sub b {
+  color: #ffe19a;
+  font-size: 15px;
+  font-weight: 900;
+}
 
 .stat-grid {
   display: grid;
