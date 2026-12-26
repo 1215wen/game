@@ -629,6 +629,66 @@ input:focus {
    遊戲房間｜操作與結果提示
 ================================= */
 
+
+/* =================================
+   遊戲房間｜版面高度與內容溢出
+================================= */
+
+#gameApp #tablePage {
+  box-sizing: border-box;
+  padding: 12px 18px 20px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* 遊戲房間內容寬度 */
+#gameApp #tablePage > * {
+  max-width: 1100px;
+}
+
+/* 遊戲桌面避免不必要的高度 */
+#gameApp #tablePage .game-table {
+  box-sizing: border-box;
+}
+
+/* 籌碼區避免擠壓 */
+#gameApp #tablePage .chips {
+  align-items: center;
+}
+
+/* 橫屏矮高度 */
+@media (orientation: landscape) and (max-height: 600px) {
+  #gameApp #tablePage {
+    padding: 8px 14px 14px;
+  }
+
+  #gameApp #tablePage .game-table {
+    margin: 10px 0;
+    padding: 14px 10px;
+    min-height: 230px;
+  }
+
+  #gameApp #tablePage .dealer {
+    margin-bottom: 12px;
+  }
+
+  #gameApp #tablePage .bet-zone {
+    min-height: 95px;
+  }
+
+  #gameApp #tablePage h2 {
+    margin: 5px 0 10px;
+  }
+
+  #gameApp #tablePage h3 {
+    margin-bottom: 8px;
+  }
+}
+
 #gameApp #tablePage h2,
 #gameApp #tablePage h3 {
   color: #ffe5a0;
