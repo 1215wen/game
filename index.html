@@ -1328,6 +1328,32 @@ body {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
+   
+  /* 底部工具列｜目前頁面選取狀態 */
+
+  #gameApp .toolbar-buttons button {
+    position: relative;
+    transition:
+      transform 0.16s ease,
+      filter 0.16s ease,
+      opacity 0.16s ease;
+  }
+
+  /* 目前所在頁面 */
+  #gameApp .toolbar-buttons button.active {
+    filter:
+      brightness(1.3)
+      drop-shadow(0 0 5px rgba(255, 218, 130, 0.9))
+      drop-shadow(0 0 11px rgba(224, 163, 55, 0.65));
+
+    transform: translateY(-3px);
+  }
+
+  /* 按下回饋 */
+  #gameApp .toolbar-buttons button:active {
+    transform: scale(0.94);
+  }
+
 }
 
 /* =====================================
@@ -2396,19 +2422,19 @@ body {
 
   <div class="toolbar-buttons">
 
-    <button type="button" onclick="showPage('ranking')">
+    <button type="button" data-page="ranking" onclick="showPage('ranking')">
       <img src="./40B7F70B-2456-4CDB-B56B-B71514D8D061.png" alt="排行榜">
     </button>
 
-    <button type="button" onclick="showPage('announcements')">
+    <button type="button" data-page="announcements" onclick="showPage('announcements')">
       <img src="./BC86FAE6-7589-4D04-9123-EF9563876F89.png" alt="公告">
     </button>
 
-    <button type="button" onclick="showPage('historyPage')">
+    <button type="button" data-page="historyPage" onclick="showPage('historyPage')">
       <img src="./1E4EA638-41EF-4B64-B0CE-2A070985F3C7.png" alt="戰績">
     </button>
 
-    <button type="button" onclick="showPage('checkin')">
+    <button type="button" data-page="checkin" onclick="showPage('checkin')">
       <img src="./12DC31D7-63DE-4CE7-9216-893E0EDE9BC4.png" alt="簽到">
     </button>
 
@@ -3218,7 +3244,7 @@ document.getElementById("allGames").innerHTML =
   games.map(gameCard).join("");
 
 
-function showPage(id) {
+ {
 
   if (!currentUser) {
     returnToLogin();
@@ -3234,7 +3260,9 @@ function showPage(id) {
 
   page.classList.add("active");
 
-  document.querySelectorAll(".nav button").forEach(button => {
+  document.querySelectorAll(
+    ".nav button, .toolbar-buttons button"
+  ).forEach(button => {
     button.classList.toggle(
       "active",
       button.dataset.page === id
