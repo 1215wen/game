@@ -991,7 +991,7 @@ body {
   transform: translateY(35px) scale(1.35);
   transform-origin: center center;
 
-  cursor: pointer;
+  pointer-events: none;
 }
 
 /* 更多俱樂部：上層覆蓋 */
@@ -1011,6 +1011,40 @@ body {
 
   transform: translate(-50%, 72px);
 
+  pointer-events: none;
+}
+
+/* 俱樂部主圖點擊區 */
+
+#gameApp .club-entry-hit {
+  position: absolute;
+  z-index: 3;
+
+  top: 12%;
+  left: 10%;
+  width: 80%;
+  height: 72%;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 更多俱樂部點擊區 */
+#gameApp .club-more-hit {
+  position: absolute;
+  z-index: 4;
+
+  left: 25%;
+  bottom: 0;
+
+  width: 50%;
+  height: 22%;
+
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
 }
 
@@ -2052,22 +2086,36 @@ body {
 
     <!-- 右側：俱樂部入口 -->
     <div class="lobby-club">
-    
-      <!-- 俱樂部主圖 -->
+
+      <!-- 俱樂部主圖：只顯示 -->
       <img
         class="club-entry-image"
         src="./94FED966-C9C8-426D-B961-FC5C04FC5260.png"
         alt="財神俱樂部"
-        onclick="openClubModal()"
       >
     
-      <!-- 更多俱樂部按鈕 -->
+      <!-- 主圖獨立點擊區 -->
+      <button
+        type="button"
+        class="club-entry-hit"
+        onclick="openClubModal()"
+        aria-label="進入財神俱樂部"
+      ></button>
+    
+      <!-- 更多俱樂部：只顯示 -->
       <img
         class="club-more-image"
         src="./89DD63E2-B0FA-45C3-9E2E-3FE642D7DFD2.png"
         alt="更多俱樂部"
-        onclick="openClubModal()"
       >
+    
+      <!-- 更多俱樂部獨立點擊區 -->
+      <button
+        type="button"
+        class="club-more-hit"
+        onclick="openClubModal()"
+        aria-label="更多俱樂部"
+      ></button>
     
     </div>
   </div>
